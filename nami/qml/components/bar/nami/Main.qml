@@ -116,7 +116,7 @@ Item {
             minHeight: 3
             count: Math.max(0, Math.floor((room + spacing) / (barWidth + spacing)))
             visible: Prefs.s.gapBars && count > 0
-            running: visible && Ryoku.Media.playing === true
+            running: visible && AudioWatch.sounding
             // dark reads on light wallpapers, light on dark ones, accent follows
             // the theme; auto measures what is really behind this gap
             readonly property bool auto: Prefs.s.gapColor === "auto"

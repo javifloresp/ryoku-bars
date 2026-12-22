@@ -75,7 +75,7 @@ Row {
                 visible: Prefs.s.islandBars
                 count: 5
                 height: 14
-                running: visible && root.playing && parent.parent.visible
+                running: visible && AudioWatch.sounding && parent.parent.visible
             }
             Glyph {
                 anchors.verticalCenter: parent.verticalCenter

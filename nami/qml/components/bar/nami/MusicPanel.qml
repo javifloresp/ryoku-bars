@@ -147,7 +147,7 @@ Item {
             spacing: 3
             minHeight: 3
             visible: Prefs.s.panelWave
-            running: visible && root.visible && root.playing
+            running: visible && root.visible && AudioWatch.sounding
             color: Ryoku.Theme.primary
         }
 

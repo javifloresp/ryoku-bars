@@ -19,7 +19,11 @@ Singleton {
     property int tries: 0
     property var held: []
     readonly property var waits: [8, 30, 120]
-    readonly property bool watching: users > 0 && Ryoku.Media.playing === true && Ryoku.AudioBars.analysing
+    // Whether something is sounding. The player's word is not enough: Chromium can
+    // say "paused" while a tab plays, so an open playback stream counts too. At
+    // rest the bars are flat anyway.
+    readonly property bool sounding: Ryoku.Media.playing === true || Ryoku.Audio.streams.length > 0
+    readonly property bool watching: users > 0 && sounding && Ryoku.AudioBars.analysing
 
     // the feed is back: every Bars says again whether it needs it
     signal resumed()
@@ -89,7 +93,7 @@ Singleton {
         function reopenAudio(): void { root.restart("a mano"); }
         // what the watch sees, for when the bars look dead
         function audioState(): string {
-            return JSON.stringify({ users: root.users, playing: Ryoku.Media.playing, active: Ryoku.AudioBars.active,
+            return JSON.stringify({ users: root.users, playing: Ryoku.Media.playing, sounding: root.sounding, active: Ryoku.AudioBars.active,
                 analysing: Ryoku.AudioBars.analysing, silent: Ryoku.AudioBars.silent, energy: Ryoku.AudioBars.energy,
                 peak: Math.max(0, ...Ryoku.AudioBars.levels), flatSeconds: root.flatSeconds, tries: root.tries });
         }
