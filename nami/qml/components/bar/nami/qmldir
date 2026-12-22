@@ -1,0 +1,25 @@
+singleton Motion 1.0 Motion.qml
+singleton Prefs 1.0 Prefs.qml
+Flare 1.0 Flare.qml
+Hanging 1.0 Hanging.qml
+StateLayer 1.0 StateLayer.qml
+Glyph 1.0 Glyph.qml
+Tile 1.0 Tile.qml
+Slider 1.0 Slider.qml
+Workspaces 1.0 Workspaces.qml
+Island 1.0 Island.qml
+Status 1.0 Status.qml
+TrayRow 1.0 TrayRow.qml
+MusicPanel 1.0 MusicPanel.qml
+QuickPanel 1.0 QuickPanel.qml
+CalendarPanel 1.0 CalendarPanel.qml
+NotifPanel 1.0 NotifPanel.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
+AiPanel 1.0 AiPanel.qml
+Bars 1.0 Bars.qml
+singleton AudioWatch 1.0 AudioWatch.qml
+singleton Disks 1.0 Disks.qml
+SysPanel 1.0 SysPanel.qml
+BtPanel 1.0 BtPanel.qml
+SysChip 1.0 SysChip.qml
+IconChip 1.0 IconChip.qml

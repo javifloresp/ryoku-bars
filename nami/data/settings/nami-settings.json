@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Nami",
+      "icon": "top_panel_open",
+      "sections": [
+        {
+          "id": "islands",
+          "title": "Islas"
+        },
+        {
+          "id": "panels",
+          "title": "Paneles"
+        },
+        {
+          "id": "motion",
+          "title": "Movimiento"
+        },
+        {
+          "id": "music",
+          "title": "Música"
+        },
+        {
+          "id": "modules",
+          "title": "Qué se muestra"
+        }
+      ],
+      "rows": [
+        {
+          "id": "islandHeight",
+          "section": "islands",
+          "label": "Alto de las islas",
+          "control": "slider",
+          "key": "islandHeight",
+          "min": 26,
+          "max": 46,
+          "step": 1,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "id": "islandRadius",
+          "section": "islands",
+          "label": "Redondez",
+          "control": "slider",
+          "key": "islandRadius",
+          "min": 0,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "id": "flare",
+          "section": "islands",
+          "label": "Curva donde tocan el borde",
+          "control": "slider",
+          "key": "flare",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "id": "edgeGap",
+          "section": "islands",
+          "label": "Separación de las orillas",
+          "control": "slider",
+          "key": "edgeGap",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "id": "opacity",
+          "section": "islands",
+          "label": "Opacidad del fondo",
+          "control": "slider",
+          "key": "opacity",
+          "min": 50,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "id": "panelPad",
+          "section": "panels",
+          "label": "Margen de los lados",
+          "control": "slider",
+          "key": "panelPad",
+          "min": 4,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "id": "panelGap",
+          "section": "panels",
+          "label": "Espacio bajo la isla",
+          "control": "slider",
+          "key": "panelGap",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 4
+        },
+        {
+          "id": "panelRadius",
+          "section": "panels",
+          "label": "Redondez de los paneles",
+          "control": "slider",
+          "key": "panelRadius",
+          "min": 6,
+          "max": 34,
+          "step": 1,
+          "unit": "px",
+          "default": 22
+        },
+        {
+          "id": "speed",
+          "section": "motion",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "default": "normal",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ]
+        },
+        {
+          "id": "bounce",
+          "section": "motion",
+          "label": "Rebote al abrir",
+          "control": "toggle",
+          "key": "bounce",
+          "default": true
+        },
+        {
+          "id": "islandBars",
+          "section": "music",
+          "label": "Barritas en la isla",
+          "control": "toggle",
+          "key": "islandBars",
+          "default": true
+        },
+        {
+          "id": "panelWave",
+          "section": "music",
+          "label": "Onda en el panel de música",
+          "control": "toggle",
+          "key": "panelWave",
+          "default": true
+        },
+        {
+          "id": "gapBars",
+          "section": "music",
+          "label": "Barras entre las islas",
+          "control": "toggle",
+          "key": "gapBars",
+          "default": true
+        },
+        {
+          "id": "gapHeight",
+          "section": "music",
+          "label": "Altura de las barras entre islas",
+          "control": "slider",
+          "key": "gapHeight",
+          "min": 6,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 32
+        },
+        {
+          "id": "gapGain",
+          "section": "music",
+          "label": "Fuerza de las barras entre islas",
+          "control": "slider",
+          "key": "gapGain",
+          "min": 100,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "default": 180
+        },
+        {
+          "id": "gapOpacity",
+          "section": "music",
+          "label": "Intensidad de las barras entre islas",
+          "control": "slider",
+          "key": "gapOpacity",
+          "min": 15,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 85
+        },
+        {
+          "id": "gapColor",
+          "section": "music",
+          "label": "Color de las barras entre islas",
+          "control": "segmented",
+          "key": "gapColor",
+          "default": "auto",
+          "options": [
+            {
+              "label": "Automático",
+              "value": "auto"
+            },
+            {
+              "label": "Acento",
+              "value": "accent"
+            },
+            {
+              "label": "Oscuro",
+              "value": "dark"
+            },
+            {
+              "label": "Claro",
+              "value": "light"
+            }
+          ]
+        },
+        {
+          "id": "vizResponse",
+          "section": "music",
+          "label": "Respuesta",
+          "control": "segmented",
+          "key": "vizResponse",
+          "default": "normal",
+          "options": [
+            {
+              "label": "Suave",
+              "value": "soft"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Viva",
+              "value": "lively"
+            }
+          ]
+        },
+        {
+          "id": "showDate",
+          "section": "modules",
+          "label": "Fecha junto a la hora",
+          "control": "toggle",
+          "key": "showDate",
+          "default": true
+        },
+        {
+          "id": "showMusic",
+          "section": "modules",
+          "label": "Música en la isla central",
+          "control": "toggle",
+          "key": "showMusic",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador y temperatura",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showGpu",
+          "section": "modules",
+          "label": "Gráfica (uso y temperatura)",
+          "control": "toggle",
+          "key": "showGpu",
+          "default": true
+        },
+        {
+          "id": "showDisk",
+          "section": "modules",
+          "label": "Discos",
+          "control": "toggle",
+          "key": "showDisk",
+          "default": true
+        },
+        {
+          "id": "diskBar",
+          "section": "modules",
+          "label": "Discos en la barra",
+          "control": "segmented",
+          "key": "diskBar",
+          "default": "all",
+          "options": [
+            {
+              "label": "Cada disco",
+              "value": "all"
+            },
+            {
+              "label": "Solo el del sistema",
+              "value": "system"
+            }
+          ]
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Clima",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "showUpdates",
+          "section": "modules",
+          "label": "Aviso de actualizaciones de Ryoku",
+          "control": "toggle",
+          "key": "showUpdates",
+          "default": true
+        },
+        {
+          "id": "showTray",
+          "section": "modules",
+          "label": "Bandeja de apps",
+          "control": "toggle",
+          "key": "showTray",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

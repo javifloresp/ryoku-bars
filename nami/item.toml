@@ -1,0 +1,39 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "nami"
+name = "Nami"
+version = "0.1.0"
+summary = "Una barra pegada al top con movimiento suave y una isla central."
+description = "Nami es una franja pegada al borde superior que se funde con la pantalla por esquinas cóncavas. Workspaces como puntos que se estiran, una isla central con la hora y la música que se abre al pasar el cursor, y estado a la derecha. Todo el movimiento usa una sola familia de curvas; nada se encoge al presionar."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "minimal"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+# If it touches anything sensitive, such as keybinds, the network, a browser or someone's files,
+# say so here in one plain sentence each. `ryostore test` tells you which ones it found.
+[access]
+settings = "Cambia el volumen del sistema con la rueda sobre el control de volumen."
+
+[shell]
+entry = "qml/components/bar/nami/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+barScreenshots = []
+
+# The dock and launcher are found from their folders under qml/components/.
+
+[[provides.preset]]
+id = "nami-default"
+name = "Nami"
+file = "data/presets/nami-default.json"
+
+[[provides.settings]]
+id = "nami-settings"
+name = "Nami"
+file = "data/settings/nami-settings.json"
