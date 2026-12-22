@@ -28,6 +28,7 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 | Barra | | Estado |
 |---|---|---|
 | [**Nami**](nami/) 波 | Tres islas que cuelgan del borde de arriba | En uso diario en Hyprland, Ryoku 2.0.7 |
+| [**Kizami**](kizami/) 刻み | Tres vigas unidas por cortes escalonados, sobre una regla que sigue el sonido | Nueva, en Hyprland, Ryoku 2.0.7 |
 
 **Nami** deja casi vacío el borde de arriba. Haz clic en una isla y su panel crece desde ella.
 
@@ -35,6 +36,23 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **Centro.** La hora, lo que suena y el consumo de Claude.
 - **Derecha.** Clima, Bluetooth, actualizaciones, procesador, gráfica, discos, red, volumen y notificaciones.
 - **En medio.** Barras de audio que se mueven con lo que suena y se aclaran u oscurecen según el fondo.
+
+<img src="docs/media/kizami-bar.png" alt="Kizami: tres vigas oscuras, la del centro más alta, unidas por cortes en zigzag con una clavija en cada uno" width="100%" />
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/kizami-music.png" alt="La ventana de música de Kizami, con el mismo escalón que la barra" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/kizami-calendar.png" alt="La ventana del calendario de Kizami, con el mes y el clima" width="100%" /></td>
+  </tr>
+</table>
+
+**Kizami** está cortada como las uniones de la carpintería japonesa y se dibuja en el estilo que elegiste en Ryoku. La ventana de cada módulo se despliega debajo de él.
+
+- **Izquierda.** Lanzador, escritorios numerados y la canción.
+- **Centro.** Hora, fecha y clima.
+- **Derecha.** Bandeja, Bluetooth, actualizaciones, consumo de Claude, procesador, gráfica, disco, red, volumen y notificaciones.
+- **En el canto.** Una regla que se levanta con el sonido y se ilumina bajo la ventana abierta.
+- **A tu gusto.** Arrastra los módulos a otro lugar o al otro lado.
 
 ## // Instalar
 
@@ -46,6 +64,8 @@ cd ryoku-bars/nami
 ryostore test .
 ryoku-shell barstyle nami
 ```
+
+Para Kizami, usa `kizami` en vez de `nami` en las últimas tres líneas.
 
 Para volver: `ryoku-shell barstyle <nombre>`. Para actualizar: `git pull` y otra vez `ryostore test .`.
 
@@ -63,16 +83,20 @@ Los paneles son `music`, `calendar`, `ai`, `sys`, `quick`, `bt` y `notifs`.
 
 Si las barras de audio se quedan planas con música, Nami vuelve a abrir la captura sola a los 8 segundos.
 
+Kizami tiene los mismos tres comandos, con `kizami` en vez de `nami`. Sus paneles son `music`, `calendar`, `ai`, `sys` y `notifs`.
+
 ## // Ajustes
 
 En Ryoku Settings → Desktop → Subshell settings → Nami: tamaño y redondez de las islas, opacidad, velocidad y rebote,
 las barras de audio, y qué muestra cada isla.
 
+En Subshell settings → Kizami: ancho, opacidad, velocidad, la regla, qué muestra la barra y el interruptor para mover los módulos.
+
 ## // Qué toca
 
-- Captura con `grim` la franja detrás de la barra para elegir el color de las barras de audio. La imagen no se guarda.
-- Lee los discos con `lsblk`, y los monta o desmonta con `udisksctl` cuando lo pides.
-- Muestra y descarta notificaciones, y cambia volumen, red y Bluetooth.
+- Nami captura con `grim` la franja detrás de la barra para elegir el color de las barras de audio. La imagen no se guarda.
+- Leen los discos con `lsblk`, y los montan con `udisksctl` cuando lo pides. Nami también los desmonta.
+- Muestran y descartan notificaciones, y cambian el volumen. Nami también cambia la red y el Bluetooth.
 - El consumo de Claude solo sale con el plugin `claude-uso`, que no viene incluido.
 
 ## // Arte y licencia

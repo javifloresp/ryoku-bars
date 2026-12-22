@@ -1,0 +1,24 @@
+singleton Prefs 1.0 Prefs.qml
+singleton AudioWatch 1.0 AudioWatch.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
+singleton Disks 1.0 Disks.qml
+Board 1.0 Board.qml
+Plate 1.0 Plate.qml
+Ruler 1.0 Ruler.qml
+Ticks 1.0 Ticks.qml
+KiMarks 1.0 KiMarks.qml
+Dither 1.0 Dither.qml
+Barcode 1.0 Barcode.qml
+Chip 1.0 Chip.qml
+Reading 1.0 Reading.qml
+Tag 1.0 Tag.qml
+Divider 1.0 Divider.qml
+Workspaces 1.0 Workspaces.qml
+TrayRow 1.0 TrayRow.qml
+Sheet 1.0 Sheet.qml
+Heading 1.0 Heading.qml
+MusicPanel 1.0 MusicPanel.qml
+CalendarPanel 1.0 CalendarPanel.qml
+SysPanel 1.0 SysPanel.qml
+AiPanel 1.0 AiPanel.qml
+NotifPanel 1.0 NotifPanel.qml

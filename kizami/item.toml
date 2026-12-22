@@ -1,0 +1,37 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "kizami"
+name = "Kizami"
+version = "0.1.0"
+summary = "Una barra grabada, con una regla que sigue el sonido y ventanas del mismo corte."
+description = "Kizami son tres vigas cerca del borde superior, la del centro más alta, unidas por cortes en zigzag y dibujadas en el estilo de Ryoku. Su canto es una regla que se levanta con lo que suena y se ilumina bajo la ventana abierta. Música, sistema, Claude y avisos se despliegan debajo del módulo que presionas."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "lithic"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen del sistema y el modo no molestar cuando los usas en la barra."
+commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, y lee el consumo de Claude con el plugin claude-uso si lo tienes."
+notifications = "Muestra el historial de notificaciones y descarta las que indiques."
+
+[shell]
+entry = "qml/components/bar/kizami/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "kizami-default"
+name = "Kizami"
+file = "data/presets/kizami-default.json"
+
+[[provides.settings]]
+id = "kizami-settings"
+name = "Kizami"
+file = "data/settings/kizami-settings.json"
