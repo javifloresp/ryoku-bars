@@ -2,6 +2,7 @@ singleton Prefs 1.0 Prefs.qml
 singleton AudioWatch 1.0 AudioWatch.qml
 singleton ClaudeUsage 1.0 ClaudeUsage.qml
 singleton Disks 1.0 Disks.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml
 Board 1.0 Board.qml
 Plate 1.0 Plate.qml
 Ruler 1.0 Ruler.qml
@@ -22,3 +23,5 @@ CalendarPanel 1.0 CalendarPanel.qml
 SysPanel 1.0 SysPanel.qml
 AiPanel 1.0 AiPanel.qml
 NotifPanel 1.0 NotifPanel.qml
+TsubaMark 1.0 TsubaMark.qml
+TsubaPanel 1.0 TsubaPanel.qml

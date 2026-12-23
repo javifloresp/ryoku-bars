@@ -50,7 +50,7 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 
 - **Izquierda.** Lanzador, escritorios numerados y la canción.
 - **Centro.** Hora, fecha y clima.
-- **Derecha.** Bandeja, Bluetooth, actualizaciones, consumo de Claude, procesador, gráfica, disco, red, volumen y notificaciones.
+- **Derecha.** Bandeja, Bluetooth, actualizaciones, agentes de Tsuba, consumo de Claude, procesador, gráfica, disco, red, volumen y notificaciones.
 - **En el canto.** Una regla que se levanta con el sonido y se ilumina bajo la ventana abierta.
 - **A tu gusto.** Arrastra los módulos a otro lugar o al otro lado.
 

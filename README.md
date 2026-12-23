@@ -50,7 +50,7 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 
 - **Left.** Launcher, numbered workspaces and the song.
 - **Middle.** Time, date and weather.
-- **Right.** Tray, Bluetooth, updates, Claude usage, processor, graphics card, disk, network, volume and notifications.
+- **Right.** Tray, Bluetooth, updates, Tsuba's agents, Claude usage, processor, graphics card, disk, network, volume and notifications.
 - **Along the edge.** A ruler that rises with the sound and lights up under the open window.
 - **Yours to arrange.** Drag the modules to another place or to the other side.
 

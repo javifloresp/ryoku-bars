@@ -15,7 +15,7 @@ screenshots = []
 
 [access]
 settings = "Cambia el volumen del sistema y el modo no molestar cuando los usas en la barra."
-commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, y lee el consumo de Claude con el plugin claude-uso si lo tienes."
+commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que presiones."
 notifications = "Muestra el historial de notificaciones y descarta las que indiques."
 
 [shell]

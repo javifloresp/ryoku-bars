@@ -52,6 +52,7 @@ Singleton {
             property bool showAi: true
             // the folder of the Claude account to read; empty lets the plugin pick
             property string claudeFolder: ""
+            property bool showTsuba: true
             property bool showSystem: true
             property bool showGpu: true
             property bool showDisk: true

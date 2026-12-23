@@ -8,7 +8,7 @@ import "Kerf.js" as Kerf
 Item {
     id: root
     property int page: 1
-    property int pages: 7
+    property int pages: 8
     property string place: ""
     property string gloss: ""
     property string code: ""

@@ -152,6 +152,14 @@
           "default": true
         },
         {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
           "id": "showSystem",
           "section": "modules",
           "label": "Procesador",

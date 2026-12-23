@@ -21,7 +21,7 @@ Item {
     property Item origin: null
     // the window was already open, so it changes shape instead of unfolding
     property bool morph: false
-    readonly property var chips: ({ music: musicChip, calendar: dateChip, sys: sysChip, ai: aiChip, notifs: bellChip })
+    readonly property var chips: ({ music: musicChip, calendar: dateChip, sys: sysChip, ai: aiChip, notifs: bellChip, tsuba: tsubaChip })
 
     function toggle(key) {
         const chip = root.chips[key];
@@ -54,7 +54,7 @@ Item {
 
     // ---- where each module stands ----
     readonly property var slots: Array.from(modules.children).filter(c => c.key !== undefined)
-    readonly property var home: ({ left: ["workspaces", "music"], right: ["tray", "bluetooth", "updates", "claude", "system", "volume", "notices"] })
+    readonly property var home: ({ left: ["workspaces", "music"], right: ["tray", "bluetooth", "updates", "tsuba", "claude", "system", "volume", "notices"] })
     // the saved order; a module it does not name goes back to its own side
     readonly property var order: {
         const all = root.home.left.concat(root.home.right), seen = [];
@@ -480,6 +480,42 @@ Item {
                 }
             }
             Slot {
+                key: "tsuba"
+                has: Prefs.s.showTsuba && TsubaAgents.present
+                ruled: true
+                Chip {
+                    id: tsubaChip
+                    readonly property int waiting: TsubaAgents.waiting.length
+                    anchors.verticalCenter: parent.verticalCenter
+                    implicitHeight: 36
+                    gap: 11
+                    hot: root.shown && root.popup === "tsuba"
+                    onActivated: root.toggle("tsuba")
+                    onSecondary: { root.close(); TsubaAgents.open(null); }
+                    TsubaMark { anchors.verticalCenter: parent.verticalCenter; idle: tsubaChip.waiting + TsubaAgents.working.length + TsubaAgents.finished.length === 0 }
+                    CutRect {
+                        visible: tsubaChip.waiting > 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: call.width + 18
+                        height: 24
+                        cut: 4
+                        fill: Lithic.gold
+                        Text {
+                            id: call
+                            anchors.centerIn: parent
+                            text: tsubaChip.waiting + (tsubaChip.waiting > 1 ? " te esperan" : " te espera")
+                            color: Lithic.onGold
+                            font.family: Lithic.font.sans
+                            font.pixelSize: 13
+                            font.weight: Font.DemiBold
+                            renderType: Text.NativeRendering
+                        }
+                    }
+                    Reading { visible: TsubaAgents.working.length > 0; tag: "Trabajan"; value: String(TsubaAgents.working.length) }
+                    Reading { visible: TsubaAgents.finished.length > 0; tag: "Listos"; value: String(TsubaAgents.finished.length) }
+                }
+            }
+            Slot {
                 key: "claude"
                 has: Prefs.s.showAi && ClaudeUsage.session !== null
                 Chip {
@@ -617,7 +653,8 @@ Item {
             calendar: { body: calendarPanel, page: 2, place: "Calendario", gloss: "暦", code: "CALENDARIO", width: 440 },
             ai: { body: aiPanel, page: 3, place: "Claude", gloss: "知能", code: "CLAUDE", width: 440 },
             sys: { body: sysPanel, page: 4, place: "Sistema", gloss: "系統", code: "SISTEMA", width: 480 },
-            notifs: { body: notifPanel, page: 7, place: "Avisos", gloss: "通知", code: "AVISOS", width: 480 }
+            notifs: { body: notifPanel, page: 7, place: "Avisos", gloss: "通知", code: "AVISOS", width: 480 },
+            tsuba: { body: tsubaPanel, page: 8, place: "Tsuba", gloss: "鍔", code: "TSUBA", width: 440 }
         })
         readonly property var now: pages[root.popup] || pages.music
         readonly property real middleOf: root.origin ? bar.x + root.origin.parent.x + root.origin.x + root.origin.width / 2 : root.width / 2
@@ -667,6 +704,7 @@ Item {
             CalendarPanel { id: calendarPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "calendar" }
             AiPanel { id: aiPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "ai" }
             SysPanel { id: sysPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "sys" }
+            TsubaPanel { id: tsubaPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "tsuba"; onDone: root.close() }
             NotifPanel { id: notifPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "notifs"; onDone: root.close() }
         }
     }
