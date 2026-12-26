@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "shoji",
+    "launcher": "shoji-launcher",
+    "notification": "shoji-notification",
+    "osd": "shoji-osd"
+  },
+  "settings": {}
+}

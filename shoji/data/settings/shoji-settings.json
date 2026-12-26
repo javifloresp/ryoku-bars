@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Shoji",
+      "icon": "grid_on",
+      "sections": [
+        {
+          "id": "paper",
+          "title": "Papel"
+        },
+        {
+          "id": "motion",
+          "title": "Movimiento"
+        },
+        {
+          "id": "modules",
+          "title": "Qué se muestra"
+        },
+        {
+          "id": "claude",
+          "title": "Claude"
+        }
+      ],
+      "rows": [
+        {
+          "id": "paper",
+          "section": "paper",
+          "label": "Color",
+          "control": "segmented",
+          "key": "paper",
+          "default": "wall",
+          "options": [
+            {
+              "label": "Con el fondo",
+              "value": "wall"
+            },
+            {
+              "label": "Papel washi",
+              "value": "washi"
+            },
+            {
+              "label": "Farol",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "section": "motion",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "default": "normal",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ]
+        },
+        {
+          "id": "lattice",
+          "section": "motion",
+          "label": "La celosía se enciende con el sonido",
+          "control": "toggle",
+          "key": "lattice",
+          "default": true
+        },
+        {
+          "id": "soundGain",
+          "section": "motion",
+          "label": "Fuerza del sonido",
+          "control": "slider",
+          "key": "soundGain",
+          "min": 50,
+          "max": 300,
+          "step": 10,
+          "unit": "%",
+          "default": 160
+        },
+        {
+          "id": "showMusic",
+          "section": "modules",
+          "label": "Música",
+          "control": "toggle",
+          "key": "showMusic",
+          "default": true
+        },
+        {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showGpu",
+          "section": "modules",
+          "label": "Gráfica",
+          "control": "toggle",
+          "key": "showGpu",
+          "default": true
+        },
+        {
+          "id": "showDisk",
+          "section": "modules",
+          "label": "Disco",
+          "control": "toggle",
+          "key": "showDisk",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Clima",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        },
+        {
+          "id": "showNetwork",
+          "section": "modules",
+          "label": "Red",
+          "control": "toggle",
+          "key": "showNetwork",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "showUpdates",
+          "section": "modules",
+          "label": "Actualizaciones de Ryoku",
+          "control": "toggle",
+          "key": "showUpdates",
+          "default": true
+        },
+        {
+          "id": "showTray",
+          "section": "modules",
+          "label": "Bandeja",
+          "control": "toggle",
+          "key": "showTray",
+          "default": true
+        },
+        {
+          "id": "claudeFolder",
+          "section": "claude",
+          "label": "Carpeta de la cuenta (vacío: la más reciente)",
+          "control": "text",
+          "key": "claudeFolder",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

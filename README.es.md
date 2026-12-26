@@ -30,7 +30,8 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 | [**Nami**](nami/) 波 | Tres islas que cuelgan del borde de arriba | En uso diario en Hyprland, Ryoku 2.0.7 |
 | [**Kizami**](kizami/) 刻み | Tres vigas unidas por cortes escalonados, sobre una regla que sigue el sonido | En Hyprland, Ryoku 2.0.7 |
 | [**Emaki**](emaki/) 絵巻 | Una hoja negra que baja del borde y se quema con la música | En Hyprland, Ryoku 2.0.7 |
-| [**Tsuki**](tsuki/) 月 | Un agujero negro en medio del borde, con los módulos en islas a cada lado | Nueva, en Hyprland, Ryoku 2.1 |
+| [**Tsuki**](tsuki/) 月 | Un agujero negro en medio del borde, con los módulos en islas a cada lado | En Hyprland, Ryoku 2.1 |
+| [**Shoji**](shoji/) 障子 | Una celosía de madera y papel que se enciende con la música | Nueva, en Hyprland, Ryoku 2.1 |
 
 **Nami** deja casi vacío el borde de arriba. Haz clic en una isla y su panel crece desde ella.
 
@@ -86,6 +87,21 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **Cada ventana se abre dentro del agujero,** que crece hasta contenerla.
 - **También trae** lanzador, avisos, volumen y la paleta «Tsuki Luna».
 
+<img src="docs/media/shoji-bar.png" alt="Shoji: un marco oscuro con los módulos en paneles y, entre ellos, una celosía de cuadros encendidos" width="100%" />
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/shoji-doors.png" alt="El calendario de Shoji detrás de dos puertas de papel que se abren" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/shoji-launcher.png" alt="El lanzador de Shoji, con los resultados en paneles" width="100%" /></td>
+  </tr>
+</table>
+
+**Shoji** lleva el nombre de las puertas corredizas de papel de las casas japonesas.
+
+- **La celosía es el sonido.** Sus cuadros se encienden desde la hora hacia afuera. En silencio no se redibuja nada.
+- **Cada ventana baja cerrada** y abre sus puertas.
+- **También trae** lanzador, avisos, volumen y la paleta «Shoji Papel».
+
 ## // Instalar
 
 Necesitas Ryoku 2.0 o posterior con Hyprland.
@@ -97,7 +113,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-Para otra barra, usa su nombre, como `kizami`, `emaki` o `tsuki`, en vez de `nami` en las últimas tres líneas.
+Para otra barra, usa su nombre, como `kizami`, `emaki`, `tsuki` o `shoji`, en vez de `nami` en las últimas tres líneas.
 
 Para volver: `ryoku-shell barstyle <nombre>`. Para actualizar: `git pull` y otra vez `ryostore test .`.
 
@@ -117,7 +133,7 @@ Si las barras de audio se quedan planas con música, Nami vuelve a abrir la capt
 
 Kizami tiene los mismos tres comandos, con `kizami` en vez de `nami`. Sus paneles son `music`, `calendar`, `ai`, `sys` y `notifs`.
 
-Emaki y Tsuki también los tienen, con `emaki` y `tsuki`. Suman el panel `tsuba`.
+Emaki, Tsuki y Shoji también los tienen, cada una con su nombre. Suman el panel `tsuba`.
 
 ## // Ajustes
 
@@ -129,6 +145,8 @@ En Subshell settings → Kizami: ancho, opacidad, velocidad, la regla, qué mues
 En Subshell settings → Emaki: el papel (quemado, claro o con los colores del fondo), el ancho, la velocidad, la fuerza del fuego y qué muestra la barra.
 
 En Subshell settings → Tsuki: el color del disco (con el fondo, fuego o luna), la velocidad, la fuerza del sonido y qué muestra la barra.
+
+En Subshell settings → Shoji: el papel (con el fondo, washi o farol), la velocidad, la fuerza del sonido y qué muestra la barra.
 
 ## // Qué toca
 

@@ -1,0 +1,36 @@
+singleton Prefs 1.0 Prefs.qml
+singleton SjInk 1.0 SjInk.qml
+singleton AudioWatch 1.0 AudioWatch.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
+singleton Disks 1.0 Disks.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml
+singleton Heard 1.0 Heard.qml
+singleton SjFind 1.0 SjFind.qml
+singleton Notices 1.0 Notices.qml
+AiPanel 1.0 AiPanel.qml
+Board 1.0 Board.qml
+CalendarPanel 1.0 CalendarPanel.qml
+Doors 1.0 Doors.qml
+Finder 1.0 Finder.qml
+Lattice 1.0 Lattice.qml
+Level 1.0 Level.qml
+MusicPanel 1.0 MusicPanel.qml
+Notice 1.0 Notice.qml
+NotifPanel 1.0 NotifPanel.qml
+SjCells 1.0 SjCells.qml
+SjCover 1.0 SjCover.qml
+SjHead 1.0 SjHead.qml
+SjKey 1.0 SjKey.qml
+SjLine 1.0 SjLine.qml
+SjMark 1.0 SjMark.qml
+SjPane 1.0 SjPane.qml
+SjPress 1.0 SjPress.qml
+SjRead 1.0 SjRead.qml
+SjRound 1.0 SjRound.qml
+SjTag 1.0 SjTag.qml
+SjText 1.0 SjText.qml
+SjWindow 1.0 SjWindow.qml
+Spaces 1.0 Spaces.qml
+SysPanel 1.0 SysPanel.qml
+TrayRow 1.0 TrayRow.qml
+TsubaPanel 1.0 TsubaPanel.qml

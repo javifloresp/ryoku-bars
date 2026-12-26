@@ -1,0 +1,61 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "shoji"
+name = "Shoji"
+version = "0.1.0"
+summary = "Una celosía de madera y papel en el borde de arriba, que se enciende con la música."
+description = "Shoji es un marco oscuro con los módulos en paneles. Entre ellos hay una celosía cuyos cuadros se encienden con lo que suena, y la hora va en una ventana de papel iluminado. Las ventanas bajan cerradas y se abren como puertas corredizas."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "music", "japanese"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen del sistema y el modo no molestar cuando los usas en la barra."
+commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que presiones."
+notifications = "Muestra el historial de notificaciones y descarta las que indiques."
+
+[shell]
+entry = "qml/components/bar/shoji/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+shared = ["qml/components/launcher/shoji-launcher/settings.json"]
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "shoji-default"
+name = "Shoji"
+file = "data/presets/shoji-default.json"
+
+[[provides.launcher]]
+id = "shoji-launcher"
+name = "Shoji"
+description = "Una ventana baja con la búsqueda y abre sus puertas."
+entry = "qml/components/launcher/shoji-launcher/Main.qml"
+
+[[provides.notification]]
+id = "shoji-notification"
+name = "Shoji"
+description = "Cada aviso es una ventana chica cuyos cuadros de luz se apagan mientras le queda tiempo."
+entry = "qml/components/notification/shoji-notification/Main.qml"
+
+[[provides.osd]]
+id = "shoji-osd"
+name = "Shoji"
+description = "El volumen y el brillo encienden los cuadros de una celosía chica."
+entry = "qml/components/osd/shoji-osd/Main.qml"
+
+[[provides.colorscheme]]
+id = "shoji-papel"
+name = "Shoji Papel"
+file = "data/colorschemes/shoji-papel.json"
+
+[[provides.settings]]
+id = "shoji-settings"
+name = "Shoji"
+file = "data/settings/shoji-settings.json"

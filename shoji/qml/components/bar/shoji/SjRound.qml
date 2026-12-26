@@ -1,0 +1,18 @@
+import QtQuick
+import Lithic
+
+// A square button with soft corners; the main one is lit paper.
+Rectangle {
+    id: root
+    signal clicked()
+    property string icon: ""
+    property bool main: false
+    width: 44
+    height: 40
+    radius: 12
+    opacity: enabled ? 1 : 0.4
+    color: main ? SjInk.sel : hover.hovered ? SjInk.lift : SjInk.field
+    Glyph { anchors.centerIn: parent; name: root.icon; size: 21; ink: root.main ? SjInk.inkOnSel : SjInk.fg }
+    HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.clicked() }
+}
