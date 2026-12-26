@@ -1,0 +1,61 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "emaki"
+name = "Emaki"
+version = "0.1.0"
+summary = "Una hoja de papel que baja del borde y se quema con la música."
+description = "Emaki es una hoja negra que sale del borde superior. Lo que suena la va quemando por abajo, y cada ventana es la misma hoja que baja más. Los módulos se escriben en tinta, con su kanji y su nombre, y la hora va dentro de un ensō."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "music", "japanese"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen del sistema y el modo no molestar cuando los usas en la barra."
+commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que presiones."
+notifications = "Muestra el historial de notificaciones y descarta las que indiques."
+
+[shell]
+entry = "qml/components/bar/emaki/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+shared = ["qml/components/launcher/emaki-launcher/settings.json"]
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "emaki-default"
+name = "Emaki"
+file = "data/presets/emaki-default.json"
+
+[[provides.launcher]]
+id = "emaki-launcher"
+name = "Emaki"
+description = "La hoja de Emaki baja con la búsqueda escrita en ella."
+entry = "qml/components/launcher/emaki-launcher/Main.qml"
+
+[[provides.notification]]
+id = "emaki-notification"
+name = "Emaki"
+description = "Cada aviso es una hoja que se quema mientras le queda tiempo."
+entry = "qml/components/notification/emaki-notification/Main.qml"
+
+[[provides.osd]]
+id = "emaki-osd"
+name = "Emaki"
+description = "El volumen y el brillo pintan un ensō en una hoja chica."
+entry = "qml/components/osd/emaki-osd/Main.qml"
+
+[[provides.colorscheme]]
+id = "emaki-tinta"
+name = "Emaki Tinta"
+file = "data/colorschemes/emaki-tinta.json"
+
+[[provides.settings]]
+id = "emaki-settings"
+name = "Emaki"
+file = "data/settings/emaki-settings.json"

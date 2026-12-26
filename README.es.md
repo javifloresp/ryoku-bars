@@ -28,7 +28,8 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 | Barra | | Estado |
 |---|---|---|
 | [**Nami**](nami/) 波 | Tres islas que cuelgan del borde de arriba | En uso diario en Hyprland, Ryoku 2.0.7 |
-| [**Kizami**](kizami/) 刻み | Tres vigas unidas por cortes escalonados, sobre una regla que sigue el sonido | Nueva, en Hyprland, Ryoku 2.0.7 |
+| [**Kizami**](kizami/) 刻み | Tres vigas unidas por cortes escalonados, sobre una regla que sigue el sonido | En Hyprland, Ryoku 2.0.7 |
+| [**Emaki**](emaki/) 絵巻 | Una hoja negra que baja del borde y se quema con la música | Nueva, en Hyprland, Ryoku 2.0.7 |
 
 **Nami** deja casi vacío el borde de arriba. Haz clic en una isla y su panel crece desde ella.
 
@@ -54,6 +55,21 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **En el canto.** Una regla que se levanta con el sonido y se ilumina bajo la ventana abierta.
 - **A tu gusto.** Arrastra los módulos a otro lugar o al otro lado.
 
+<img src="docs/media/emaki-bar.png" alt="Emaki: una hoja de papel negro con los módulos escritos en tinta y la orilla de abajo quemándose" width="100%" />
+
+<table>
+  <tr>
+    <td width="42%" valign="top"><img src="docs/media/emaki-music.png" alt="La ventana de música de Emaki: la misma hoja, que baja más" width="100%" /></td>
+    <td width="58%" valign="top"><img src="docs/media/emaki-launcher.png" alt="El lanzador de Emaki, con la búsqueda escrita en la hoja" width="100%" /></td>
+  </tr>
+</table>
+
+**Emaki** está escrita en tinta: cada módulo es un kanji con su nombre, y la hora va dentro de un ensō.
+
+- **El fuego es el sonido.** Lo que suena fuerte se come más papel. En silencio no se redibuja nada.
+- **Cada ventana es la misma hoja,** que baja más debajo del módulo que presionas.
+- **También trae** lanzador, avisos, volumen y una paleta de colores para el escritorio.
+
 ## // Instalar
 
 Necesitas Ryoku 2.0 o posterior con Hyprland.
@@ -65,7 +81,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-Para Kizami, usa `kizami` en vez de `nami` en las últimas tres líneas.
+Para otra barra, usa su nombre, como `kizami` o `emaki`, en vez de `nami` en las últimas tres líneas.
 
 Para volver: `ryoku-shell barstyle <nombre>`. Para actualizar: `git pull` y otra vez `ryostore test .`.
 
@@ -85,12 +101,16 @@ Si las barras de audio se quedan planas con música, Nami vuelve a abrir la capt
 
 Kizami tiene los mismos tres comandos, con `kizami` en vez de `nami`. Sus paneles son `music`, `calendar`, `ai`, `sys` y `notifs`.
 
+Emaki también los tiene, con `emaki`. Suma el panel `tsuba`.
+
 ## // Ajustes
 
 En Ryoku Settings → Desktop → Subshell settings → Nami: tamaño y redondez de las islas, opacidad, velocidad y rebote,
 las barras de audio, y qué muestra cada isla.
 
 En Subshell settings → Kizami: ancho, opacidad, velocidad, la regla, qué muestra la barra y el interruptor para mover los módulos.
+
+En Subshell settings → Emaki: el papel (quemado, claro o con los colores del fondo), el ancho, la velocidad, la fuerza del fuego y qué muestra la barra.
 
 ## // Qué toca
 
@@ -103,6 +123,6 @@ En Subshell settings → Kizami: ancho, opacidad, velocidad, la regla, qué mues
 
 El código es [GPL-3.0](LICENSE). La portada sale de
 [*La gran ola de Kanagawa*](https://www.metmuseum.org/art/collection/search/45434) de Hokusai, de dominio público, del
-Metropolitan Museum of Art. Las tipografías son Fraunces y JetBrainsMono Nerd Font, bajo la OFL.
+Metropolitan Museum of Art. Las tipografías son Fraunces, JetBrainsMono Nerd Font y Yuji Boku, bajo la OFL.
 
 Las islas de Nami le deben mucho a zenith-shell y a end4-pC; el código es propio.

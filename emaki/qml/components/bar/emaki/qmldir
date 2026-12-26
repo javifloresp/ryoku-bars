@@ -1,0 +1,31 @@
+singleton EmFind 1.0 EmFind.qml
+singleton Prefs 1.0 Prefs.qml
+singleton EmInk 1.0 EmInk.qml
+singleton AudioWatch 1.0 AudioWatch.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
+singleton Disks 1.0 Disks.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml
+singleton Notices 1.0 Notices.qml
+EmText 1.0 EmText.qml
+EmTag 1.0 EmTag.qml
+EmKanji 1.0 EmKanji.qml
+EmWord 1.0 EmWord.qml
+EmPress 1.0 EmPress.qml
+EmLine 1.0 EmLine.qml
+EmHead 1.0 EmHead.qml
+EmGlyph 1.0 EmGlyph.qml
+Enso 1.0 Enso.qml
+Paper 1.0 Paper.qml
+Burn 1.0 Burn.qml
+Notice 1.0 Notice.qml
+Level 1.0 Level.qml
+Numerals 1.0 Numerals.qml
+TrayRow 1.0 TrayRow.qml
+Board 1.0 Board.qml
+MusicPanel 1.0 MusicPanel.qml
+CalendarPanel 1.0 CalendarPanel.qml
+SysPanel 1.0 SysPanel.qml
+AiPanel 1.0 AiPanel.qml
+NotifPanel 1.0 NotifPanel.qml
+TsubaPanel 1.0 TsubaPanel.qml
+Finder 1.0 Finder.qml

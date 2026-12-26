@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "emaki",
+    "launcher": "emaki-launcher",
+    "notification": "emaki-notification",
+    "osd": "emaki-osd"
+  },
+  "settings": {}
+}
