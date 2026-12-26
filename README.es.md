@@ -29,7 +29,8 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 |---|---|---|
 | [**Nami**](nami/) 波 | Tres islas que cuelgan del borde de arriba | En uso diario en Hyprland, Ryoku 2.0.7 |
 | [**Kizami**](kizami/) 刻み | Tres vigas unidas por cortes escalonados, sobre una regla que sigue el sonido | En Hyprland, Ryoku 2.0.7 |
-| [**Emaki**](emaki/) 絵巻 | Una hoja negra que baja del borde y se quema con la música | Nueva, en Hyprland, Ryoku 2.0.7 |
+| [**Emaki**](emaki/) 絵巻 | Una hoja negra que baja del borde y se quema con la música | En Hyprland, Ryoku 2.0.7 |
+| [**Tsuki**](tsuki/) 月 | Un agujero negro en medio del borde, con los módulos en islas a cada lado | Nueva, en Hyprland, Ryoku 2.1 |
 
 **Nami** deja casi vacío el borde de arriba. Haz clic en una isla y su panel crece desde ella.
 
@@ -70,6 +71,21 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **Cada ventana es la misma hoja,** que baja más debajo del módulo que presionas.
 - **También trae** lanzador, avisos, volumen y una paleta de colores para el escritorio.
 
+<img src="docs/media/tsuki-bar.png" alt="Tsuki: un agujero negro con la hora en su sombra y un disco de luz, entre islas oscuras con los módulos" width="100%" />
+
+<table>
+  <tr>
+    <td width="61%" valign="top"><img src="docs/media/tsuki-launcher.png" alt="El lanzador de Tsuki: el agujero crece con la búsqueda adentro" width="100%" /></td>
+    <td width="39%" valign="top"><img src="docs/media/tsuki-notices.png" alt="Tres avisos de Tsuki, cada uno con un anillo de luz que marca el tiempo que le queda" width="100%" /></td>
+  </tr>
+</table>
+
+**Tsuki** es *luna* en japonés. La hora vive en la sombra del agujero.
+
+- **El disco es el sonido.** Gira y se enciende con la música. En silencio no se redibuja nada.
+- **Cada ventana se abre dentro del agujero,** que crece hasta contenerla.
+- **También trae** lanzador, avisos, volumen y la paleta «Tsuki Luna».
+
 ## // Instalar
 
 Necesitas Ryoku 2.0 o posterior con Hyprland.
@@ -81,7 +97,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-Para otra barra, usa su nombre, como `kizami` o `emaki`, en vez de `nami` en las últimas tres líneas.
+Para otra barra, usa su nombre, como `kizami`, `emaki` o `tsuki`, en vez de `nami` en las últimas tres líneas.
 
 Para volver: `ryoku-shell barstyle <nombre>`. Para actualizar: `git pull` y otra vez `ryostore test .`.
 
@@ -101,7 +117,7 @@ Si las barras de audio se quedan planas con música, Nami vuelve a abrir la capt
 
 Kizami tiene los mismos tres comandos, con `kizami` en vez de `nami`. Sus paneles son `music`, `calendar`, `ai`, `sys` y `notifs`.
 
-Emaki también los tiene, con `emaki`. Suma el panel `tsuba`.
+Emaki y Tsuki también los tienen, con `emaki` y `tsuki`. Suman el panel `tsuba`.
 
 ## // Ajustes
 
@@ -111,6 +127,8 @@ las barras de audio, y qué muestra cada isla.
 En Subshell settings → Kizami: ancho, opacidad, velocidad, la regla, qué muestra la barra y el interruptor para mover los módulos.
 
 En Subshell settings → Emaki: el papel (quemado, claro o con los colores del fondo), el ancho, la velocidad, la fuerza del fuego y qué muestra la barra.
+
+En Subshell settings → Tsuki: el color del disco (con el fondo, fuego o luna), la velocidad, la fuerza del sonido y qué muestra la barra.
 
 ## // Qué toca
 

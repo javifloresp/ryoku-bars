@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "tsuki",
+    "launcher": "tsuki-launcher",
+    "notification": "tsuki-notification",
+    "osd": "tsuki-osd"
+  },
+  "settings": {}
+}

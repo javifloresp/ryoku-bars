@@ -1,0 +1,61 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "tsuki"
+name = "Tsuki"
+version = "0.1.0"
+summary = "Un agujero negro en el borde de arriba, con los módulos en islas a cada lado."
+description = "Tsuki pone un agujero negro en medio del borde superior, con la hora en su sombra. La música enciende y hace girar su disco de luz, y al abrir una ventana el agujero crece hasta contenerla. Los módulos van en islas oscuras a la izquierda y a la derecha."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "music", "japanese"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen del sistema y el modo no molestar cuando los usas en la barra."
+commands = "Lee los discos con lsblk, los monta con udisksctl si lo pides, lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que presiones."
+notifications = "Muestra el historial de notificaciones y descarta las que indiques."
+
+[shell]
+entry = "qml/components/bar/tsuki/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+shared = ["qml/components/launcher/tsuki-launcher/settings.json"]
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "tsuki-default"
+name = "Tsuki"
+file = "data/presets/tsuki-default.json"
+
+[[provides.launcher]]
+id = "tsuki-launcher"
+name = "Tsuki"
+description = "El agujero crece con la búsqueda adentro."
+entry = "qml/components/launcher/tsuki-launcher/Main.qml"
+
+[[provides.notification]]
+id = "tsuki-notification"
+name = "Tsuki"
+description = "Cada aviso es una isla con un anillo de luz que se consume mientras le queda tiempo."
+entry = "qml/components/notification/tsuki-notification/Main.qml"
+
+[[provides.osd]]
+id = "tsuki-osd"
+name = "Tsuki"
+description = "El volumen y el brillo llenan el anillo de un agujero chico."
+entry = "qml/components/osd/tsuki-osd/Main.qml"
+
+[[provides.colorscheme]]
+id = "tsuki-luna"
+name = "Tsuki Luna"
+file = "data/colorschemes/tsuki-luna.json"
+
+[[provides.settings]]
+id = "tsuki-settings"
+name = "Tsuki"
+file = "data/settings/tsuki-settings.json"
