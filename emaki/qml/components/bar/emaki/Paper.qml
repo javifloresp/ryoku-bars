@@ -27,7 +27,7 @@ ShaderEffect {
     property vector4d lv3
     readonly property color paper: EmInk.paper
     readonly property color ink: EmInk.ink
-    fragmentShader: "paper.frag.qsb"
+    fragmentShader: Qt.resolvedUrl("paper.frag.qsb")
 
     readonly property bool listening: visible && Prefs.s.fire && AudioWatch.sounding && !Lithic.reduceMotion
     onListeningChanged: Ryoku.AudioBars.setActive(root, listening)

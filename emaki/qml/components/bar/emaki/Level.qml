@@ -74,7 +74,7 @@ Item {
                 property var source: stroke
                 property real level: root.level
                 property real lit: root.off ? 0.25 : 1
-                fragmentShader: "ring.frag.qsb"
+                fragmentShader: Qt.resolvedUrl("ring.frag.qsb")
             }
             EmKanji { width: parent.width; y: 88; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 36; text: root.kind === "brightness" ? "光" : root.off ? "黙" : root.kind === "mic" ? "声" : "音" }
             EmText { width: parent.width; y: 135; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 15; text: root.off ? "Silencio" : Math.round(root.value * 100) + " %" }

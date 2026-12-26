@@ -17,7 +17,7 @@ ShaderEffect {
     readonly property vector2d size: Qt.vector2d(width, height)
     readonly property vector4d box: Qt.vector4d(sheet.x + sheet.width / 2, sheet.y + sheet.height / 2, sheet.width / 2, sheet.height / 2)
     readonly property color paper: EmInk.paper
-    fragmentShader: "burn.frag.qsb"
+    fragmentShader: Qt.resolvedUrl("burn.frag.qsb")
     Behavior on hot { NumberAnimation { duration: 220 } }
     Timer { interval: 33; repeat: true; running: root.moving && !root.calm; onTriggered: root.t += 0.033 }
 }
