@@ -180,7 +180,8 @@ Item {
                     y: 17
                     width: 280
                     EmTag { width: parent.width; height: 13; text: root.said.app + " · " + age.text }
-                    EmText { width: parent.width; topPadding: 2; font.pixelSize: 16; text: root.said.title; color: root.said.waits ? EmInk.alarm : EmInk.ink }
+                    // a question is read whole
+                    EmText { width: parent.width; topPadding: 2; font.pixelSize: 16; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 4 : 1; text: root.said.title; color: root.said.waits ? EmInk.alarm : EmInk.ink }
                     EmText { width: parent.width; topPadding: 1; visible: text !== ""; quiet: true; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 8 : 2; text: root.said.body }
                     Item { width: 1; height: 7 }
                     Flow {

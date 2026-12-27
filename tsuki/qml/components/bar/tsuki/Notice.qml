@@ -168,7 +168,8 @@ Item {
                 width: 280
                 opacity: 1 - Math.min(1, island.shut * 2)
                 TsTag { width: parent.width; text: root.said.app + " · " + age.text }
-                TsText { width: parent.width; topPadding: 1; font.pixelSize: 15; font.weight: Font.DemiBold; text: root.said.title; color: root.said.waits ? TsInk.amber : TsInk.fg }
+                // a question is read whole
+                TsText { width: parent.width; topPadding: 1; font.pixelSize: 15; font.weight: Font.DemiBold; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 4 : 1; text: root.said.title; color: root.said.waits ? TsInk.amber : TsInk.fg }
                 TsText { width: parent.width; topPadding: 2; visible: text !== ""; color: TsInk.fg2; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 8 : 2; text: root.said.body }
                 Item { width: 1; height: 9 }
                 Flow {

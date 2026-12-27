@@ -165,7 +165,8 @@ Item {
                 y: 13
                 width: 280
                 SjTag { width: parent.width; text: root.said.app + " · " + age.text }
-                SjText { width: parent.width; topPadding: 1; font.pixelSize: 15; font.weight: Font.DemiBold; text: root.said.title; color: root.said.waits ? SjInk.amber : SjInk.fg }
+                // a question is read whole
+                SjText { width: parent.width; topPadding: 1; font.pixelSize: 15; font.weight: Font.DemiBold; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 4 : 1; text: root.said.title; color: root.said.waits ? SjInk.amber : SjInk.fg }
                 SjText { width: parent.width; topPadding: 2; visible: text !== ""; color: SjInk.fg2; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 8 : 2; text: root.said.body }
                 Item { width: 1; height: 9 }
                 Flow {
