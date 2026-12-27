@@ -28,8 +28,9 @@ Item {
         implicitHeight: root.modelData ? root.modelData.height : 1440
         exclusionMode: ExclusionMode.Normal
         exclusiveZone: Prefs.s.topGap + board.plate.height
-        WlrLayershell.layer: WlrLayer.Top
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        // over a full-screen window, and with the keyboard, only while it searches
+        WlrLayershell.layer: board.finding ? WlrLayer.Overlay : WlrLayer.Top
+        WlrLayershell.keyboardFocus: board.finding ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         WlrLayershell.namespace: "kizami-bar"
 
         mask: Region {

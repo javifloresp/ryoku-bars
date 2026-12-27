@@ -3,6 +3,13 @@ singleton AudioWatch 1.0 AudioWatch.qml
 singleton ClaudeUsage 1.0 ClaudeUsage.qml
 singleton Disks 1.0 Disks.qml
 singleton TsubaAgents 1.0 TsubaAgents.qml
+singleton KiFind 1.0 KiFind.qml
+singleton Notices 1.0 Notices.qml
+Splice 1.0 Splice.qml
+Gauge 1.0 Gauge.qml
+Finder 1.0 Finder.qml
+Notice 1.0 Notice.qml
+Level 1.0 Level.qml
 Board 1.0 Board.qml
 Plate 1.0 Plate.qml
 Ruler 1.0 Ruler.qml

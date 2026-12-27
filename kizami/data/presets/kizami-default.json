@@ -1,6 +1,9 @@
 {
   "components": {
-    "bar": "kizami"
+    "bar": "kizami",
+    "launcher": "kizami-launcher",
+    "notification": "kizami-notification",
+    "osd": "kizami-osd"
   },
   "settings": {}
 }

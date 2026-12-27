@@ -47,6 +47,10 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
     <td width="50%" valign="top"><img src="docs/media/kizami-music.png" alt="La ventana de música de Kizami, con el mismo escalón que la barra" width="100%" /></td>
     <td width="50%" valign="top"><img src="docs/media/kizami-calendar.png" alt="La ventana del calendario de Kizami, con el mes y el clima" width="100%" /></td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/kizami-launcher.png" alt="El lanzador de Kizami, con los resultados en filas numeradas" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/kizami-notices.png" alt="Tres avisos de Kizami: dos vigas cortas y su clavija" width="100%" /></td>
+  </tr>
 </table>
 
 **Kizami** está cortada como las uniones de la carpintería japonesa y se dibuja en el estilo que elegiste en Ryoku. La ventana de cada módulo se despliega debajo de él.
@@ -56,6 +60,7 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **Derecha.** Bandeja, Bluetooth, actualizaciones, agentes de Tsuba, consumo de Claude, procesador, gráfica, disco, red, volumen y notificaciones.
 - **En el canto.** Una regla que se levanta con el sonido y se ilumina bajo la ventana abierta.
 - **A tu gusto.** Arrastra los módulos a otro lugar o al otro lado.
+- **También trae** lanzador, avisos, volumen y la paleta «Kizami Bronce».
 
 <img src="docs/media/emaki-bar.png" alt="Emaki: una hoja de papel negro con los módulos escritos en tinta y la orilla de abajo quemándose" width="100%" />
 

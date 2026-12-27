@@ -2,9 +2,9 @@
 
 id = "kizami"
 name = "Kizami"
-version = "0.1.0"
+version = "0.2.0"
 summary = "Una barra grabada, con una regla que sigue el sonido y ventanas del mismo corte."
-description = "Kizami son tres vigas cerca del borde superior, la del centro más alta, unidas por cortes en zigzag y dibujadas en el estilo de Ryoku. Su canto es una regla que se levanta con lo que suena y se ilumina bajo la ventana abierta. Música, sistema, Claude y avisos se despliegan debajo del módulo que presionas."
+description = "Kizami son tres vigas cerca del borde superior, la del centro más alta, unidas por cortes en zigzag y dibujadas en el estilo de Ryoku. Su canto es una regla que se levanta con lo que suena y se ilumina bajo la ventana abierta. Música, sistema, Claude y avisos se despliegan debajo del módulo que presionas. También trae lanzador, avisos, volumen y una paleta de colores."
 license = "GPL-3.0-or-later"
 authors = ["Javier Flores"]
 tags = ["subshell", "bar", "lithic"]
@@ -23,6 +23,7 @@ entry = "qml/components/bar/kizami/Main.qml"
 standaloneBar = true
 frameHost = "each"
 owns = []
+shared = ["qml/components/launcher/kizami-launcher/settings.json"]
 modules = []
 barScreenshots = []
 
@@ -30,6 +31,29 @@ barScreenshots = []
 id = "kizami-default"
 name = "Kizami"
 file = "data/presets/kizami-default.json"
+
+[[provides.launcher]]
+id = "kizami-launcher"
+name = "Kizami"
+description = "La hoja escalonada con la búsqueda, sobre una regla que se enciende con lo que escribes."
+entry = "qml/components/launcher/kizami-launcher/Main.qml"
+
+[[provides.notification]]
+id = "kizami-notification"
+name = "Kizami"
+description = "Cada aviso son dos vigas cortas que se ensamblan, con una regla que mide el tiempo que le queda."
+entry = "qml/components/notification/kizami-notification/Main.qml"
+
+[[provides.osd]]
+id = "kizami-osd"
+name = "Kizami"
+description = "El volumen y el brillo se leen en una regla con su marca."
+entry = "qml/components/osd/kizami-osd/Main.qml"
+
+[[provides.colorscheme]]
+id = "kizami-bronce"
+name = "Kizami Bronce"
+file = "data/colorschemes/kizami-bronce.json"
 
 [[provides.settings]]
 id = "kizami-settings"

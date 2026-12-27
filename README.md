@@ -47,6 +47,10 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
     <td width="50%" valign="top"><img src="docs/media/kizami-music.png" alt="Kizami's music window, stepped like the bar" width="100%" /></td>
     <td width="50%" valign="top"><img src="docs/media/kizami-calendar.png" alt="Kizami's calendar window, with the month and the weather" width="100%" /></td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/kizami-launcher.png" alt="Kizami's launcher, with the results as numbered rows" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/kizami-notices.png" alt="Three of Kizami's notices: two short beams and their key" width="100%" /></td>
+  </tr>
 </table>
 
 **Kizami** is cut like Japanese joinery and drawn in the style you chose in Ryoku. The window of each module unfolds below it.
@@ -56,6 +60,7 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 - **Right.** Tray, Bluetooth, updates, Tsuba's agents, Claude usage, processor, graphics card, disk, network, volume and notifications.
 - **Along the edge.** A ruler that rises with the sound and lights up under the open window.
 - **Yours to arrange.** Drag the modules to another place or to the other side.
+- **It also brings** a launcher, notices, a volume display and the «Kizami Bronce» palette.
 
 <img src="docs/media/emaki-bar.png" alt="Emaki: a sheet of black paper with the modules written in ink and its lower edge on fire" width="100%" />
 

@@ -21,11 +21,11 @@ Item {
     property Item origin: null
     // the window was already open, so it changes shape instead of unfolding
     property bool morph: false
-    readonly property var chips: ({ music: musicChip, calendar: dateChip, sys: sysChip, ai: aiChip, notifs: bellChip, tsuba: tsubaChip })
+    readonly property var chips: ({ music: musicChip, calendar: dateChip, sys: sysChip, ai: aiChip, notifs: bellChip, tsuba: tsubaChip, find: dateChip })
 
     function toggle(key) {
         const chip = root.chips[key];
-        if (!chip)
+        if (!chip || key === "find" && !KiFind.engine)
             return;
         if (root.popup === key && root.shown) {
             root.close();
@@ -37,6 +37,14 @@ Item {
         root.popup = key;
         root.shown = true;
         rise.restart();
+    }
+    // the launcher's page takes the keyboard
+    readonly property bool finding: root.shown && root.popup === "find"
+    onFindingChanged: if (!finding) KiFind.left(root.screenName)
+    function find() {
+        if (!root.finding)
+            root.toggle("find");
+        finder.start();
     }
     function close() {
         if (!root.shown)
@@ -158,6 +166,7 @@ Item {
     }
     Component.onCompleted: {
         followFeeds();
+        KiFind.sign(root.screenName, root);
         AudioWatch.users += 1;
         ClaudeUsage.users += 1;
         Disks.users += 1;
@@ -166,6 +175,8 @@ Item {
     Component.onDestruction: {
         Ryoku.Sysinfo.setActive(root, false);
         Ryoku.StatsFeed.setActive(root, false);
+        if (KiFind.boards[root.screenName] === root)
+            KiFind.sign(root.screenName, null);
         AudioWatch.users -= 1;
         ClaudeUsage.users -= 1;
         Disks.users -= 1;
@@ -654,7 +665,8 @@ Item {
             ai: { body: aiPanel, page: 3, place: "Claude", gloss: "知能", code: "CLAUDE", width: 440 },
             sys: { body: sysPanel, page: 4, place: "Sistema", gloss: "系統", code: "SISTEMA", width: 480 },
             notifs: { body: notifPanel, page: 7, place: "Avisos", gloss: "通知", code: "AVISOS", width: 480 },
-            tsuba: { body: tsubaPanel, page: 8, place: "Tsuba", gloss: "鍔", code: "TSUBA", width: 440 }
+            tsuba: { body: tsubaPanel, page: 8, place: "Tsuba", gloss: "鍔", code: "TSUBA", width: 440 },
+            find: { body: finder, page: 9, place: "Buscar", gloss: "探す", code: "BUSCAR", width: 600 }
         })
         readonly property var now: pages[root.popup] || pages.music
         readonly property real middleOf: root.origin ? bar.x + root.origin.parent.x + root.origin.x + root.origin.width / 2 : root.width / 2
@@ -706,6 +718,7 @@ Item {
             SysPanel { id: sysPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "sys" }
             TsubaPanel { id: tsubaPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "tsuba"; onDone: root.close() }
             NotifPanel { id: notifPanel; width: parent.width; y: 8 * content.shift; visible: root.popup === "notifs"; onDone: root.close() }
+            Finder { id: finder; width: parent.width; height: implicitHeight; y: 8 * content.shift; visible: root.popup === "find" }
         }
     }
 }
