@@ -172,7 +172,8 @@ Item {
                     y: 13
                     width: 260
                     Tag { width: parent.width; font.pixelSize: 9; ink: Lithic.fg3; text: root.said.app + " · " + age.text }
-                    Label { width: parent.width; topPadding: 4; typeRole: "body"; font.pixelSize: 15; font.weight: Font.DemiBold; ink: root.said.waits ? Lithic.amber : Lithic.fg; elide: Text.ElideRight; text: root.said.title }
+                    // a question is read whole
+                    Label { width: parent.width; topPadding: 4; typeRole: "body"; font.pixelSize: 15; font.weight: Font.DemiBold; ink: root.said.waits ? Lithic.amber : Lithic.fg; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 4 : 1; elide: Text.ElideRight; text: root.said.title }
                     Label { width: parent.width; topPadding: 2; visible: text !== ""; typeRole: "detail"; wrapMode: Text.Wrap; maximumLineCount: root.said.waits ? 8 : 2; elide: Text.ElideRight; text: root.said.body }
                     Item { width: 1; height: 9 }
                     Flow {
