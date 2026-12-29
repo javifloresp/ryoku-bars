@@ -28,6 +28,18 @@ Singleton {
             property real gap: 6
             property real pillHeight: 38
             property bool clock24: false
+            // a touch past the end when it opens or changes
+            property bool bounce: true
+            property bool showApps: true
+            property bool showMusic: true
+            property bool showSystem: true
+            property bool showAi: true
+            property bool showTsuba: true
+            property bool showWeather: true
+            property bool showNetwork: true
+            property bool showBluetooth: true
+            // the folder of the Claude account to read; empty lets the plugin pick
+            property string claudeFolder: ""
         }
     }
 }

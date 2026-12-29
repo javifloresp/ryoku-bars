@@ -2,12 +2,17 @@ singleton AwCall 1.0 AwCall.qml
 AwCorner 1.0 AwCorner.qml
 singleton AwInk 1.0 AwInk.qml
 AwKey 1.0 AwKey.qml
+AwMark 1.0 AwMark.qml
+AwMeter 1.0 AwMeter.qml
+AwRing 1.0 AwRing.qml
 AwSpring 1.0 AwSpring.qml
 AwText 1.0 AwText.qml
 Blank 1.0 Blank.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
 Island 1.0 Island.qml
 LeftPill 1.0 LeftPill.qml
 Pill 1.0 Pill.qml
 singleton Prefs 1.0 Prefs.qml
 RightPill 1.0 RightPill.qml
 Spaces 1.0 Spaces.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml

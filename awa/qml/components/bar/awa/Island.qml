@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Widgets
 import shell.services as Ryoku
 import Lithic
 
@@ -100,8 +101,8 @@ Item {
         root.aim();
     }
 
-    AwSpring { id: wide; response: root.open ? 0.44 : 0.36; damping: root.open ? 0.82 : 1 }
-    AwSpring { id: tall; response: root.open ? 0.48 : 0.36; damping: root.open ? 0.82 : 1 }
+    AwSpring { id: wide; response: root.open ? 0.44 : 0.36; damping: root.open && Prefs.s.bounce ? 0.82 : 1 }
+    AwSpring { id: tall; response: root.open ? 0.48 : 0.36; damping: root.open && Prefs.s.bounce ? 0.82 : 1 }
 
     function aim() {
         if (!root.ready)
@@ -191,8 +192,18 @@ Item {
                 color: AwInk.field
                 AwText { id: day; anchors.centerIn: parent; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.fg2; text: clock.date.toLocaleDateString(Qt.locale("es_MX"), "ddd d MMM").replace(/\./g, "") }
             }
-            Glyph { anchors.verticalCenter: parent.verticalCenter; visible: song.visible; name: "music_note"; size: 16; filled: true; ink: AwInk.sel }
-            AwText { id: song; anchors.verticalCenter: parent.verticalCenter; visible: Ryoku.Media.present; width: Math.min(180, implicitWidth); color: AwInk.fg2; text: Ryoku.Media.player ? String(Ryoku.Media.player.trackTitle || "") : "" }
+            ClippingRectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: song.visible
+                width: 26
+                height: 26
+                radius: 8
+                color: AwInk.field
+                opacity: Ryoku.Media.playing ? 1 : 0.5
+                Glyph { visible: art.status !== Image.Ready; anchors.centerIn: parent; name: "music_note"; size: 16; filled: true; ink: AwInk.sel }
+                Image { id: art; anchors.fill: parent; source: Ryoku.Media.player ? String(Ryoku.Music.coverFor(Ryoku.Media.player) || "") : ""; sourceSize: Qt.size(64, 64); fillMode: Image.PreserveAspectCrop; asynchronous: true }
+            }
+            AwText { id: song; anchors.verticalCenter: parent.verticalCenter; visible: Prefs.s.showMusic && Ryoku.Media.present; width: Math.min(200, implicitWidth); color: Ryoku.Media.playing ? AwInk.fg2 : AwInk.fg3; text: Ryoku.Media.player ? String(Ryoku.Media.player.trackTitle || "") : "" }
         }
         SystemClock { id: clock; precision: SystemClock.Minutes }
         HoverHandler { enabled: !root.open; cursorShape: Qt.PointingHandCursor }
