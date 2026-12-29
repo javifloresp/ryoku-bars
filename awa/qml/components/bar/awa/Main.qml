@@ -1,0 +1,98 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+import shell.services as Ryoku
+
+// Awa: three loose pills at the top; the middle one grows into a window. Each has
+// a surface that already has room for all it can be, so none changes size.
+Item {
+    id: root
+    required property var modelData
+    readonly property string screenName: modelData ? modelData.name : ""
+
+    Component.onCompleted: Ryoku.Shells.activeBarEdge = "top"
+    Connections {
+        target: AwCall
+        function onPanelAsked(key) {
+            if (root.modelData === Quickshell.screens[0])
+                island.ask(key);
+        }
+    }
+
+    component Piece: PanelWindow {
+        screen: root.modelData
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        WlrLayershell.namespace: "awa-pill"
+    }
+
+    // keeps the windows below the pills
+    PanelWindow {
+        screen: root.modelData
+        color: "transparent"
+        implicitHeight: 1
+        anchors { top: true; left: true; right: true }
+        exclusionMode: ExclusionMode.Normal
+        exclusiveZone: Prefs.s.gap + Prefs.s.pillHeight
+        WlrLayershell.layer: WlrLayer.Bottom
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        WlrLayershell.namespace: "awa-keep"
+        mask: Region {}
+    }
+
+    Piece {
+        id: leftSide
+        anchors { top: true; left: true }
+        implicitWidth: Math.round(root.modelData.width * 0.3)
+        implicitHeight: Prefs.s.gap * 2 + Prefs.s.pillHeight
+        mask: Region { item: left }
+        LeftPill { id: left; x: 10; y: Prefs.s.gap; screenName: root.screenName }
+    }
+    Piece {
+        id: rightSide
+        anchors { top: true; right: true }
+        implicitWidth: Math.round(root.modelData.width * 0.3)
+        implicitHeight: Prefs.s.gap * 2 + Prefs.s.pillHeight
+        mask: Region { item: right }
+        RightPill { id: right; x: parent.width - width - 10; y: Prefs.s.gap; section: island.section; onAsked: key => island.ask(key) }
+    }
+    Piece {
+        anchors { top: true }
+        implicitWidth: island.needWide
+        implicitHeight: island.needTall
+        WlrLayershell.namespace: "awa-island"
+        WlrLayershell.keyboardFocus: island.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        mask: Region { x: island.reach.x; y: island.reach.y; width: island.reach.width; height: island.reach.height }
+        Island {
+            id: island
+            screenName: root.screenName
+            roomWide: root.modelData.width
+            roomTall: root.modelData.height
+            // the big surface below comes and goes only when nothing moves
+            onMovingChanged: if (!moving) outside.visible = open
+        }
+    }
+
+    // hears the press outside that closes the window
+    PanelWindow {
+        id: outside
+        screen: root.modelData
+        visible: false
+        color: "transparent"
+        anchors { top: true; left: true; right: true; bottom: true }
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        WlrLayershell.namespace: "awa-outside"
+        mask: Region {
+            width: island.open ? area.width : 0
+            height: island.open ? area.height : 0
+            Region { x: left.x; y: left.y; width: left.width; height: left.height; intersection: Intersection.Subtract }
+            Region { x: area.width - rightSide.width + right.x; y: right.y; width: right.width; height: right.height; intersection: Intersection.Subtract }
+            Region { x: (area.width - island.width) / 2 + island.reach.x; y: island.reach.y; width: island.reach.width; height: island.reach.height; intersection: Intersection.Subtract }
+        }
+        MouseArea { id: area; anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: island.close() }
+    }
+}
