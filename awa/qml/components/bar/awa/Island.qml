@@ -15,6 +15,8 @@ Item {
     property string screenName: ""
     property real roomWide: 2560
     property real roomTall: 1480
+    // a full-screen window hides it
+    property bool covered: false
 
     readonly property var sections: [
         { key: "home", name: "Inicio", icon: "home", page: homePage },
@@ -316,7 +318,7 @@ Item {
                 cover: Tune.cover
                 opacity: Ryoku.Media.playing ? 1 : 0.5
                 // its rim goes six pixels in a second: more frames would not show
-                Timer { interval: 66; repeat: true; running: disc.visible && root.quiet && Prefs.s.spin && !Prefs.calm && Ryoku.Media.playing; onTriggered: disc.turn = (disc.turn + 0.03) % (Math.PI * 2) }
+                Timer { interval: 66; repeat: true; running: disc.visible && root.quiet && !root.covered && Prefs.s.spin && !Prefs.calm && Ryoku.Media.playing; onTriggered: disc.turn = (disc.turn + 0.03) % (Math.PI * 2) }
             }
             AwText { id: song; anchors.verticalCenter: parent.verticalCenter; visible: Prefs.s.showMusic && Ryoku.Media.present; width: Math.min(200, implicitWidth); color: Ryoku.Media.playing ? AwInk.fg2 : AwInk.fg3; text: Ryoku.Media.player ? String(Ryoku.Media.player.trackTitle || "") : "" }
         }

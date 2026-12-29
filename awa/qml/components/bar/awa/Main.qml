@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import shell.services as Ryoku
+import Ryoku.Ui.Singletons
 
 // Awa: three loose pills at the top; the middle one grows into a window. Each has
 // a surface that already has room for all it can be, so none changes size.
@@ -73,7 +74,7 @@ Item {
         Lava {
             readonly property real edge: (root.modelData.width - island.restWide) / 2 - 10
             anchors.fill: parent
-            on: drops.visible && island.quiet && Ryoku.Media.playing
+            on: drops.visible && island.quiet && !island.covered && Ryoku.Media.playing
             down: Prefs.s.lava === "down"
             pillWide: island.restWide
             pillTall: Prefs.s.pillHeight
@@ -83,6 +84,21 @@ Item {
         }
     }
     Piece {
+        id: home
+        // Under a full-screen window the compositor asks for no frames, and a surface
+        // that was waiting for one does nothing more, not even come above it. So to
+        // come above it is put up again.
+        property bool again: false
+        visible: !again
+        Connections {
+            target: island
+            function onRaisedChanged() {
+                if (!island.raised || !island.covered)
+                    return;
+                home.again = true;
+                Qt.callLater(() => home.again = false);
+            }
+        }
         anchors { top: true }
         implicitWidth: island.needWide
         implicitHeight: island.needTall
@@ -97,6 +113,7 @@ Item {
         Island {
             id: island
             screenName: root.screenName
+            covered: Wm.outputHasFullscreen(root.screenName)
             roomWide: root.modelData.width
             roomTall: root.modelData.height
             // the big surface below comes and goes only when nothing moves

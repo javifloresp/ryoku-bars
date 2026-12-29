@@ -53,7 +53,11 @@ Item {
     property bool due: false
     readonly property var plates: [plateA, plateB]
     readonly property string song: playingNow.title + "\n" + Tune.cover
-    onSongChanged: settle.restart()
+    onSongChanged: {
+        // with a new title and the cover of before, its own may be on the way
+        settle.interval = playingNow.title !== shown.title && String(plates[front].cover) === Tune.cover ? 900 : 250;
+        settle.restart();
+    }
     onPlayingNowChanged: if (shown && playingNow.title === shown.title) shown = playingNow
     Component.onCompleted: plateA.cover = Tune.cover
     // the title and the cover of a song do not come together
@@ -61,8 +65,10 @@ Item {
         id: settle
         interval: 250
         onTriggered: {
-            if (root.playingNow.title === root.shown.title && String(root.plates[root.front].cover) === Tune.cover)
+            if (root.playingNow.title === root.shown.title && String(root.plates[root.front].cover) === Tune.cover) {
+                root.due = false;
                 return;
+            }
             root.plates[1 - root.front].cover = Tune.cover;
             root.due = true;
             root.roll();
@@ -81,11 +87,14 @@ Item {
     }
     function skip(to) {
         root.way = to;
+        forget.restart();
         if (to > 0)
             root.player.next();
         else
             root.player.previous();
     }
+    // «back» can start the same song again, and then nothing rolls
+    Timer { id: forget; interval: 3000; onTriggered: if (shift.still && !settle.running && !root.due) root.way = 1 }
     AwSpring { id: shift; value: 1; to: 1; response: 0.62; damping: 0.92; grain: 0.002; onStillChanged: if (still) root.way = 1 }
     AwSpring { id: puff; response: 0.3; damping: 0.5; grain: 0.001; to: root.listening ? Tune.bass * 0.07 : 0 }
 
