@@ -1,11 +1,10 @@
 import QtQuick
-import Quickshell
-import Quickshell.Widgets
 import shell.services as Ryoku
 import Lithic
 
-// What plays, in the colour of its cover: a wave that follows the sound, the
-// controls, and beside them the words as they are sung, or each program's volume
+// What plays, in the colour of its cover: the cover turns as a record inside a
+// bubble that the bass swells, with the wave around it. Then the controls, and
+// beside them the words as they are sung, or each program's volume
 // and where the sound comes out when there are none.
 Item {
     id: root
@@ -16,7 +15,6 @@ Item {
     implicitHeight: 400
     readonly property var player: Ryoku.Media.player
     readonly property bool playing: Ryoku.Media.playing === true
-    readonly property string cover: player ? String(Ryoku.Music.coverFor(player) || "") : ""
     readonly property real length: player && player.lengthSupported ? Number(player.length) || 0 : 0
     // by halves of a second, so nothing is drawn more often than that
     readonly property real position: Math.floor((Number(Ryoku.Music.elapsed) || 0) * 2) / 2
@@ -27,9 +25,9 @@ Item {
         if (event.key === Qt.Key_Space)
             Ryoku.Media.toggle();
         else if (event.key === Qt.Key_Left && root.player)
-            root.player.previous();
+            root.skip(-1);
         else if (event.key === Qt.Key_Right && root.player)
-            root.player.next();
+            root.skip(1);
         else if ((event.key === Qt.Key_Up || event.key === Qt.Key_Down) && root.sink)
             root.sink.volume = Math.max(0, Math.min(Math.max(1, Number(root.sink.volume)), Number(root.sink.volume) + (event.key === Qt.Key_Up ? 1 : -1) * Ryoku.Audio.volumeStep / 100));
         else
@@ -37,44 +35,109 @@ Item {
         return true;
     }
 
-    // the liveliest colour of the cover, light enough to be read
-    ColorQuantizer { id: quant; source: root.cover; depth: 3; rescaleSize: 48 }
-    readonly property color accent: {
-        let best = null, most = 0.14;
-        for (const c of quant.colors) {
-            const worth = c.hslSaturation * (1 - Math.abs(c.hslLightness - 0.55));
-            if (worth > most) {
-                most = worth;
-                best = c;
-            }
-        }
-        return best ? Qt.hsla(best.hslHue, Math.min(0.85, best.hslSaturation), Math.max(0.68, best.hslLightness), 1) : AwInk.sel;
-    }
-
-    // the wave: quick to rise, slow to fall, and it stops once it is flat
-    readonly property int bars: 64
-    property var heat: new Array(bars).fill(0)
-    readonly property bool listening: live && calm && playing && !Lithic.reduceMotion
+    readonly property color accent: Tune.accent
+    readonly property bool listening: live && calm && playing && !Prefs.calm
     onListeningChanged: Ryoku.AudioBars.setActive(root, listening)
     Component.onDestruction: { Ryoku.AudioBars.setActive(root, false); Ryoku.Music.holdClock(root, false); }
+
+    // The song that is on the screen. The next one waits for its cover, and then
+    // rolls in as the other rolls out, on the side you went.
+    readonly property var playingNow: ({
+        title: player ? player.trackTitle || "Sin título" : "Nada sonando",
+        by: player ? Ryoku.Theme.joinArtists(player.trackArtists, player.trackArtist) : "Pon algo y aparece aquí",
+        album: String(Ryoku.Music.album || "")
+    })
+    property var shown: playingNow
+    property int way: 1
+    property int front: 0
+    property bool due: false
+    readonly property var plates: [plateA, plateB]
+    readonly property string song: playingNow.title + "\n" + Tune.cover
+    onSongChanged: settle.restart()
+    onPlayingNowChanged: if (shown && playingNow.title === shown.title) shown = playingNow
+    Component.onCompleted: plateA.cover = Tune.cover
+    // the title and the cover of a song do not come together
     Timer {
-        property bool flat: true
-        interval: 33
-        repeat: true
-        running: root.visible && root.live && (root.listening || !flat)
+        id: settle
+        interval: 250
         onTriggered: {
-            const src = Ryoku.AudioBars.levels, n = root.listening ? src.length : 0;
-            let peak = 0;
-            root.heat = root.heat.map((was, i) => {
-                // the bass in the middle, the same on both sides
-                const at = Math.abs(i - (root.bars - 1) / 2) / (root.bars / 2);
-                const want = n > 0 ? Math.min(1, (Number(src[Math.floor(at * (n * 0.8 - 1))]) || 0) * 1.5) : 0;
-                const now = was + (want - was) * (want > was ? 0.5 : 0.16);
-                peak = Math.max(peak, now);
-                return now < 0.004 ? 0 : now;
-            });
-            flat = peak < 0.004;
+            if (root.playingNow.title === root.shown.title && String(root.plates[root.front].cover) === Tune.cover)
+                return;
+            root.plates[1 - root.front].cover = Tune.cover;
+            root.due = true;
+            root.roll();
         }
+    }
+    function roll() {
+        if (!root.due || root.plates[1 - root.front].loading)
+            return;
+        root.due = false;
+        root.front = 1 - root.front;
+        root.shown = root.playingNow;
+        shift.value = shift.speed = 0;
+        if (!root.live || Prefs.calm)
+            shift.snap();
+        root.rest = false;
+    }
+    function skip(to) {
+        root.way = to;
+        if (to > 0)
+            root.player.next();
+        else
+            root.player.previous();
+    }
+    AwSpring { id: shift; value: 1; to: 1; response: 0.62; damping: 0.92; grain: 0.002; onStillChanged: if (still) root.way = 1 }
+    AwSpring { id: puff; response: 0.3; damping: 0.5; grain: 0.001; to: root.listening ? Tune.bass * 0.07 : 0 }
+
+    // the wave around the bubble: the bass at the foot, the same on both sides,
+    // quick to rise and slow to fall. Once all is flat and quiet the clock stops.
+    readonly property int bars: 72
+    property var heat: new Array(bars).fill(0)
+    property real spin: 0
+    property real turn: 0
+    property bool rest: true
+    property real heard: 0
+    property bool rising: false
+    function step(dt) {
+        const near = tau => 1 - Math.exp(-dt / tau), src = Ryoku.AudioBars.levels, n = root.listening ? src.length : 0;
+        const full = Math.max(0, Math.min(1, shift.value));
+        let peak = 0;
+        root.heat = root.heat.map((was, i) => {
+            const at = 1 - Math.abs((i + 0.5) / root.bars * 2 - 1);
+            const want = n > 0 ? Math.min(1, (Number(src[Math.floor((1 - at) * (n * 0.8 - 1))]) || 0) * 1.3) * full : 0;
+            const now = was + (want - was) * near(want > was ? 0.035 : 0.16);
+            peak = Math.max(peak, now);
+            return now < 0.004 ? 0 : now;
+        });
+        root.spin += ((root.listening ? Math.PI / 7 : 0) - root.spin) * near(0.5);
+        if (!root.listening && root.spin < 0.006)
+            root.spin = 0;
+        root.turn = (root.turn + root.spin * dt) % (Math.PI * 2);
+        shift.step(dt);
+        puff.step(dt);
+
+        // a strong beat lets a few bubbles go
+        const rise = Tune.bass - root.heard, beat = rise > 0.03 && !root.rising;
+        if (Tune.bass !== root.heard)
+            root.rising = rise > 0.03;
+        root.heard = Tune.bass;
+        let free = beat && root.listening ? 2 : 0, afloat = false;
+        for (let i = 0; i < bubbles.count; i++) {
+            const b = bubbles.itemAt(i);
+            if (b.age >= b.life && free > 0) {
+                free--;
+                b.launch();
+            }
+            if (b.age < b.life) {
+                b.rise(root.listening ? dt : dt * 4, dt);
+                afloat = true;
+            }
+        }
+        root.rest = !root.listening && peak < 0.004 && root.spin === 0 && shift.still && puff.still && !afloat;
+    }
+    FrameAnimation {
+        running: root.visible && root.live && (root.listening || !root.rest)
+        onTriggered: root.step(Math.max(0.002, Math.min(1 / 30, frameTime)))
     }
 
     Rectangle {
@@ -85,68 +148,127 @@ Item {
             GradientStop { position: 0; color: Qt.tint(AwInk.card, Qt.alpha(root.accent, 0.26)) }
             GradientStop { position: 0.7; color: AwInk.card }
         }
-        ClippingRectangle {
-            x: 20
-            y: 20
-            width: 168
-            height: 168
-            radius: 14
-            color: AwInk.field
-            Glyph { visible: art.status !== Image.Ready; anchors.centerIn: parent; name: "music_note"; size: 64; filled: true; ink: AwInk.fg3 }
-            Image { id: art; anchors.fill: parent; source: root.cover; sourceSize: Qt.size(336, 336); fillMode: Image.PreserveAspectCrop; asynchronous: true }
+        // the bubble, and what goes around it
+        Item {
+            id: bubble
+            x: 140
+            y: 148
+            readonly property real r: 80
+            readonly property real come: Math.max(0, Math.min(1, shift.value))
+            Repeater {
+                id: bubbles
+                model: 8
+                Rectangle {
+                    id: drop
+                    property real age: 1
+                    property real life: 1
+                    property real size: 0
+                    property real speed: 0
+                    property real phase: 0
+                    readonly property real part: Math.min(1, age / life)
+                    function launch() {
+                        const a = (Math.random() - 0.5) * 2.5 - Math.PI / 2;
+                        size = 6 + Math.random() * 12;
+                        speed = 26 + Math.random() * 20;
+                        phase = Math.random() * 6;
+                        x = Math.cos(a) * 102 - size / 2;
+                        y = Math.sin(a) * 102 - size / 2;
+                        life = 1.6 + Math.random();
+                        age = 0;
+                    }
+                    function rise(older, dt) {
+                        age += older;
+                        x += Math.sin(phase + age * 3) * 9 * dt;
+                        y -= speed * dt;
+                    }
+                    visible: age < life
+                    width: size
+                    height: size
+                    radius: size / 2
+                    scale: 0.6 + 0.5 * part
+                    // gone by the edge of the card
+                    opacity: Math.min(1, part * 6) * Math.pow(1 - part, 0.6) * Math.max(0, Math.min(1, (y + 144) / 26))
+                    color: Qt.alpha(root.accent, 0.16)
+                    border.width: 1.4
+                    border.color: Qt.alpha(root.accent, 0.85)
+                    Rectangle { x: parent.width * 0.24; y: x; width: parent.width * 0.2; height: width; radius: width / 2; color: "white"; opacity: 0.8 }
+                }
+            }
+            Item {
+                scale: 1 + puff.value
+                Rectangle { anchors.centerIn: parent; width: 2 * bubble.r + 20 + 400 * Math.max(0, puff.value); height: width; radius: width / 2; opacity: bubble.come; color: Qt.alpha(root.accent, 0.1 + 1.7 * Math.max(0, puff.value)) }
+                Repeater {
+                    model: root.bars
+                    Item {
+                        id: ray
+                        required property int index
+                        rotation: (index + 0.5) * 360 / root.bars
+                        opacity: bubble.come
+                        Rectangle {
+                            x: -2
+                            y: -bubble.r - 8 - height
+                            width: 4
+                            height: 4 + 32 * root.heat[ray.index]
+                            radius: 2
+                            antialiasing: true
+                            // it lights up around as the song goes
+                            color: root.length > 0 && ray.index / root.bars > root.position / root.length ? AwInk.lift : root.accent
+                        }
+                    }
+                }
+            }
+            component Side: Plate {
+                required property int index
+                readonly property bool front: root.front === index
+                // it rolls as far as it moves
+                readonly property real off: front ? root.way * 170 * (1 - shift.value) : -root.way * 250 * shift.value
+                width: bubble.r * 2
+                x: off - bubble.r
+                y: -bubble.r
+                turn: root.turn + off / bubble.r
+                visible: front || shift.value < 0.53
+                scale: front ? (0.55 + 0.45 * shift.value) * (1 + puff.value) : 1
+                opacity: front ? Math.min(1, bubble.come * 1.6) : Math.max(0, 1 - shift.value * 1.9)
+                onLoadingChanged: root.roll()
+            }
+            Side { id: plateA; index: 0 }
+            Side { id: plateB; index: 1 }
         }
         Column {
-            x: 208
-            width: parent.width - 228
-            y: 104 - height / 2
+            // the name waits until the one before is out
+            readonly property real come: Math.max(0, Math.min(1, (shift.value - 0.4) / 0.6))
+            x: 290 + root.way * 28 * (1 - come)
+            width: 232
+            y: 148 - height / 2
+            opacity: come
             spacing: 6
             Row {
                 spacing: 6
                 Glyph { anchors.verticalCenter: parent.verticalCenter; name: root.playing ? "graphic_eq" : "pause"; size: 16; ink: root.accent }
                 AwTag { anchors.verticalCenter: parent.verticalCenter; color: AwInk.fg2; text: !root.player ? "Sin reproductor" : (root.playing ? "Suena en " : "En pausa en ") + (root.player.identity || "tu equipo") }
             }
-            AwText { width: parent.width; font.pixelSize: 24; font.weight: Font.Bold; wrapMode: Text.Wrap; maximumLineCount: 2; text: root.player ? root.player.trackTitle || "Sin título" : "Nada sonando" }
-            AwText { width: parent.width; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.accent; text: root.player ? Ryoku.Theme.joinArtists(root.player.trackArtists, root.player.trackArtist) : "Pon algo y aparece aquí" }
-            AwText { width: parent.width; visible: text !== ""; font.pixelSize: 12; color: AwInk.fg2; text: Ryoku.Music.album }
-        }
-        Row {
-            id: wave
-            x: 20
-            y: 202
-            height: 64
-            spacing: 3
-            readonly property real thick: (500 + 3) / root.bars - 3
-            Repeater {
-                model: root.bars
-                Rectangle {
-                    required property int index
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: wave.thick
-                    height: 4 + 60 * root.heat[index]
-                    radius: width / 2
-                    // what was already played is lit
-                    color: root.length > 0 && index / root.bars > root.position / root.length ? AwInk.lift : root.accent
-                }
-            }
+            AwText { width: parent.width; font.pixelSize: 23; font.weight: Font.Bold; wrapMode: Text.Wrap; maximumLineCount: 3; text: root.shown.title }
+            AwText { width: parent.width; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.accent; text: root.shown.by }
+            AwText { width: parent.width; visible: text !== ""; font.pixelSize: 12; color: AwInk.fg2; text: root.shown.album }
         }
         AwPull {
             x: 20
-            y: 272
+            y: 284
             width: 500
             ink: root.accent
             part: root.length > 0 ? root.position / root.length : 0
             enabled: root.player !== null && root.player.canSeek && root.length > 0
             onMoved: part => Ryoku.Music.seek(part * root.length)
         }
-        AwText { x: 20; y: 294; font.pixelSize: 12; color: AwInk.fg2; font.features: { "tnum": 1 }; text: Ryoku.Music.stamp(root.position) }
-        AwText { anchors.right: parent.right; anchors.rightMargin: 20; y: 294; font.pixelSize: 12; color: AwInk.fg2; font.features: { "tnum": 1 }; text: root.length > 0 ? Ryoku.Music.stamp(root.length) : "En vivo" }
+        AwText { x: 20; y: 306; font.pixelSize: 12; color: AwInk.fg2; font.features: { "tnum": 1 }; text: Ryoku.Music.stamp(root.position) }
+        AwText { anchors.right: parent.right; anchors.rightMargin: 20; y: 306; font.pixelSize: 12; color: AwInk.fg2; font.features: { "tnum": 1 }; text: root.length > 0 ? Ryoku.Music.stamp(root.length) : "En vivo" }
         Row {
             x: 20
             y: 332
             spacing: 8
-            AwRound { height: 48; width: 50; enabled: root.player !== null; icon: "skip_previous"; onClicked: root.player.previous() }
+            AwRound { height: 48; width: 50; enabled: root.player !== null; icon: "skip_previous"; onClicked: root.skip(-1) }
             AwRound { objectName: "pausa"; height: 48; width: 80; main: true; tone: root.accent; enabled: root.player !== null; icon: root.playing ? "pause" : "play_arrow"; onClicked: Ryoku.Media.toggle() }
-            AwRound { height: 48; width: 50; enabled: root.player !== null; icon: "skip_next"; onClicked: root.player.next() }
+            AwRound { height: 48; width: 50; enabled: root.player !== null; icon: "skip_next"; onClicked: root.skip(1) }
         }
         AwGauge { x: 228; y: 332; width: 292; height: 48; title: Ryoku.Audio.sink ? Ryoku.Audio.nodeLabel(Ryoku.Audio.sink) || "Volumen" : "Volumen"; tone: root.accent; audio: root.sink; on: "volume_up"; off: "volume_off" }
     }

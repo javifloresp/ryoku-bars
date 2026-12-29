@@ -30,6 +30,7 @@ Finder 1.0 Finder.qml
 HomePage 1.0 HomePage.qml
 singleton Hungry 1.0 Hungry.qml
 Island 1.0 Island.qml
+Lava 1.0 Lava.qml
 LeftPill 1.0 LeftPill.qml
 LevelRow 1.0 LevelRow.qml
 singleton Levels 1.0 Levels.qml
@@ -39,6 +40,7 @@ NoticeRow 1.0 NoticeRow.qml
 NoticesPage 1.0 NoticesPage.qml
 singleton Notices 1.0 Notices.qml
 Pill 1.0 Pill.qml
+Plate 1.0 Plate.qml
 singleton Prefs 1.0 Prefs.qml
 RightPill 1.0 RightPill.qml
 singleton Sky 1.0 Sky.qml
@@ -46,3 +48,4 @@ Spaces 1.0 Spaces.qml
 SystemPage 1.0 SystemPage.qml
 singleton TsubaAgents 1.0 TsubaAgents.qml
 TsubaPage 1.0 TsubaPage.qml
+singleton Tune 1.0 Tune.qml

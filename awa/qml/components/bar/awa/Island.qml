@@ -73,6 +73,8 @@ Item {
     property bool raised: false
     onCallingChanged: if (calling) raised = true; else if (!moving) raised = false
     readonly property alias moving: beat.running
+    // a pill and nothing else
+    readonly property bool quiet: !open && !telling && !levelling && !moving
     // for the test: the last step and what it moved
     readonly property alias tick: beat.tick
     readonly property var edges: [wide, tall]
@@ -305,16 +307,16 @@ Item {
                 color: AwInk.field
                 AwText { id: day; anchors.centerIn: parent; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.fg2; text: clock.date.toLocaleDateString(Qt.locale("es_MX"), "ddd d MMM").replace(/\./g, "") }
             }
-            ClippingRectangle {
+            Plate {
+                id: disc
                 anchors.verticalCenter: parent.verticalCenter
                 visible: song.visible
                 width: 26
-                height: 26
-                radius: 8
-                color: AwInk.field
+                record: false
+                cover: Tune.cover
                 opacity: Ryoku.Media.playing ? 1 : 0.5
-                Glyph { visible: art.status !== Image.Ready; anchors.centerIn: parent; name: "music_note"; size: 16; filled: true; ink: AwInk.sel }
-                Image { id: art; anchors.fill: parent; source: Ryoku.Media.player ? String(Ryoku.Music.coverFor(Ryoku.Media.player) || "") : ""; sourceSize: Qt.size(64, 64); fillMode: Image.PreserveAspectCrop; asynchronous: true }
+                // its rim goes six pixels in a second: more frames would not show
+                Timer { interval: 66; repeat: true; running: disc.visible && root.quiet && Prefs.s.spin && !Prefs.calm && Ryoku.Media.playing; onTriggered: disc.turn = (disc.turn + 0.03) % (Math.PI * 2) }
             }
             AwText { id: song; anchors.verticalCenter: parent.verticalCenter; visible: Prefs.s.showMusic && Ryoku.Media.present; width: Math.min(200, implicitWidth); color: Ryoku.Media.playing ? AwInk.fg2 : AwInk.fg3; text: Ryoku.Media.player ? String(Ryoku.Media.player.trackTitle || "") : "" }
         }

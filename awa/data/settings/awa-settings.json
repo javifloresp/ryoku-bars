@@ -118,6 +118,36 @@
           "default": true
         },
         {
+          "id": "spin",
+          "section": "modules",
+          "label": "La carátula gira mientras suena",
+          "control": "toggle",
+          "key": "spin",
+          "default": true
+        },
+        {
+          "id": "lava",
+          "section": "modules",
+          "label": "Gotas que suelta la píldora con los bajos",
+          "control": "segmented",
+          "key": "lava",
+          "default": "sides",
+          "options": [
+            {
+              "label": "A los lados",
+              "value": "sides"
+            },
+            {
+              "label": "Hacia abajo",
+              "value": "down"
+            },
+            {
+              "label": "Ninguna",
+              "value": "off"
+            }
+          ]
+        },
+        {
           "id": "showSystem",
           "section": "modules",
           "label": "Procesador, gráfica y memoria",

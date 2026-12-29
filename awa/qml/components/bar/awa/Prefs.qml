@@ -19,6 +19,9 @@ Singleton {
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
+        // a file that is not there cannot be watched: without this, the first change
+        // made in Ryoku Settings would wait for the next start
+        onLoadFailed: error => { if (error === FileViewError.FileNotFound) setText("{}\n"); }
         adapter: JsonAdapter {
             id: store
             // "night" or "wall"
@@ -32,6 +35,10 @@ Singleton {
             property bool bounce: true
             property bool showApps: true
             property bool showMusic: true
+            // the cover in the pill turns while it plays, and where the drops of the
+            // bass go: "sides", "down" or "off"
+            property bool spin: true
+            property string lava: "sides"
             property bool showSystem: true
             property bool showAi: true
             property bool showTsuba: true

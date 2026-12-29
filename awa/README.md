@@ -6,8 +6,10 @@ Three loose pills at the top of the screen; the one in the middle grows like a b
 - **Middle.** The time, the date and the song. Press it to open the island.
 - **Right.** Processor, graphics card and memory, Claude usage, Tsuba's agents, weather, network, Bluetooth, volume and notices. Each one opens its section.
 - **Eight sections:** home, music, Tsuba, Claude, system, notices, network and control center. Tab and Shift+Tab go from one to the next, and the foot shows the keys that work in each.
+- **The music is a bubble.** The cover turns as a record, the wave goes around it and lights up as the song goes, and the bass swells it. The next song rolls in from the side you went.
+- **A lava lamp, closed.** The bass pushes drops out of the pill, in the colour of the cover. They go to the sides, down, or nowhere: you choose in the settings.
 - **Change your mind halfway.** Everything moves on springs that keep their speed, so opening, changing and closing bend instead of starting over.
-- **Closed and in silence** it only redraws when a reading changes.
+- **Closed and in silence** it only redraws when a reading changes. While music plays, the drops and the cover do move; both can be turned off.
 
 ## The launcher, the notices and the volume
 
@@ -34,9 +36,17 @@ ryoku-shell shells apply awa awa-default
 
 ## Settings
 
-Ryoku Settings → Desktop → Subshell settings → Awa: colour (the wallpaper's or a night blue), speed, the bounce, the size of the pills, a 24-hour clock and what the pills show.
+Ryoku Settings → Desktop → Subshell settings → Awa: colour (the wallpaper's or a night blue), speed, the bounce, the size of the pills, a 24-hour clock and what the pills show, whether the cover turns and where the drops go.
 
 On a narrow screen the right pill makes room by itself: first the weather goes, then the words, Bluetooth and last the figures.
+
+## Shaders
+
+If you change `lava.frag` or `plate.frag`, compile it again:
+
+```sh
+/usr/lib/qt6/bin/qsb --glsl "100 es,120,150,300 es" --hlsl 50 --msl 12 -o lava.frag.qsb lava.frag
+```
 
 ## Credits
 

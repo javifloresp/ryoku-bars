@@ -60,6 +60,28 @@ Item {
         mask: Region { item: right }
         RightPill { id: right; room: root.beside; x: parent.width - width - 10; y: Prefs.s.gap; section: island.section; onAsked: key => island.ask(key) }
     }
+    // the drops of the bass, on a small surface of their own: they move while the
+    // song plays, and the island's is large
+    Piece {
+        id: drops
+        anchors { top: true }
+        visible: Prefs.s.lava !== "off" && Prefs.s.showMusic && !Prefs.calm && Ryoku.Media.present
+        implicitWidth: Math.min(root.modelData.width, 820)
+        implicitHeight: Prefs.s.gap * 2 + Prefs.s.pillHeight + (Prefs.s.lava === "down" ? 100 : 0)
+        WlrLayershell.namespace: "awa-lava"
+        mask: Region {}
+        Lava {
+            readonly property real edge: (root.modelData.width - island.restWide) / 2 - 10
+            anchors.fill: parent
+            on: drops.visible && island.quiet && Ryoku.Media.playing
+            down: Prefs.s.lava === "down"
+            pillWide: island.restWide
+            pillTall: Prefs.s.pillHeight
+            pillTop: Prefs.s.gap
+            roomLeft: edge - left.width
+            roomRight: edge - right.width
+        }
+    }
     Piece {
         anchors { top: true }
         implicitWidth: island.needWide

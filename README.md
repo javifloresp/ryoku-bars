@@ -120,6 +120,8 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 **Awa** is Japanese for bubble. The pill in the middle grows into a window with eight sections.
 
 - **One movement for everything.** It opens, changes size and slides on springs, and bends if you change your mind.
+- **The music is a bubble.** The cover turns as a record, the wave goes around it and the bass swells it.
+- **Closed, it is a lava lamp.** The bass pushes out drops in the colour of the cover, to the sides or down. It can be turned off.
 - **The launcher, the notices and the volume** come out of it too.
 - **It also brings** the «Awa Espuma» palette.
 

@@ -120,6 +120,8 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 **Awa** es burbuja en japonés. La píldora del centro crece y se vuelve una ventana con ocho secciones.
 
 - **Un solo movimiento para todo.** Abre, cambia de tamaño y se desliza con resortes, y se curva si cambias de idea.
+- **La música es una burbuja.** La carátula gira como disco, la onda la rodea y los bajos la inflan.
+- **Cerrada, es una lámpara de lava.** Los bajos sueltan gotas del color de la carátula, a los lados o hacia abajo. Se puede apagar.
 - **El lanzador, los avisos y el volumen** también salen de ella.
 - **También trae** la paleta «Awa Espuma».
 
