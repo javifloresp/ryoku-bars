@@ -8,7 +8,8 @@ Item {
     property bool live: false
     property bool calm: false
     readonly property var hints: [["R", "Actualizar"]]
-    onLiveChanged: if (live) ClaudeUsage.refresh()
+    // once nothing moves: starting a program costs a frame
+    onCalmChanged: if (live && calm) ClaudeUsage.refresh()
     function key(event) {
         if (event.key !== Qt.Key_R)
             return false;

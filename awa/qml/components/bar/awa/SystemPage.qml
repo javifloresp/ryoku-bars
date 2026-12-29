@@ -12,15 +12,24 @@ Item {
     readonly property var hints: []
     implicitWidth: 860
     implicitHeight: 464
-    function follow(on) {
-        const n = on ? 1 : -1;
-        Hungry.users += n;
-        Disks.users += n;
-        Ryoku.Sysinfo.setActive(root, on);
-        Ryoku.StatsFeed.setActive(root, on);
+    // what reads the disks and the programs is started once nothing moves: starting
+    // a program costs a frame
+    property bool reading: false
+    function read(on) {
+        if (on === reading)
+            return;
+        reading = on;
+        Hungry.users += on ? 1 : -1;
+        Disks.users += on ? 1 : -1;
     }
-    onLiveChanged: follow(live)
-    Component.onDestruction: if (live) follow(false)
+    onCalmChanged: if (live && calm) read(true)
+    onLiveChanged: {
+        if (!live)
+            read(false);
+        Ryoku.Sysinfo.setActive(root, live);
+        Ryoku.StatsFeed.setActive(root, live);
+    }
+    Component.onDestruction: { read(false); Ryoku.Sysinfo.setActive(root, false); Ryoku.StatsFeed.setActive(root, false); }
 
     // The readings go on for the pill while the island is closed. The page keeps
     // the last ones it showed, so nothing here is drawn again in the meantime.
