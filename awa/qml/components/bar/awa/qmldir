@@ -3,6 +3,7 @@ singleton AwCall 1.0 AwCall.qml
 AwCard 1.0 AwCard.qml
 AwCorner 1.0 AwCorner.qml
 AwFact 1.0 AwFact.qml
+singleton AwFind 1.0 AwFind.qml
 AwFlow 1.0 AwFlow.qml
 AwGauge 1.0 AwGauge.qml
 AwGraph 1.0 AwGraph.qml
@@ -25,13 +26,18 @@ CenterPage 1.0 CenterPage.qml
 ClaudePage 1.0 ClaudePage.qml
 singleton ClaudeUsage 1.0 ClaudeUsage.qml
 singleton Disks 1.0 Disks.qml
+Finder 1.0 Finder.qml
 HomePage 1.0 HomePage.qml
 singleton Hungry 1.0 Hungry.qml
 Island 1.0 Island.qml
 LeftPill 1.0 LeftPill.qml
+LevelRow 1.0 LevelRow.qml
+singleton Levels 1.0 Levels.qml
 MusicPage 1.0 MusicPage.qml
 NetPage 1.0 NetPage.qml
+NoticeRow 1.0 NoticeRow.qml
 NoticesPage 1.0 NoticesPage.qml
+singleton Notices 1.0 Notices.qml
 Pill 1.0 Pill.qml
 singleton Prefs 1.0 Prefs.qml
 RightPill 1.0 RightPill.qml

@@ -14,7 +14,7 @@ Item {
     id: root
     property string screenName: ""
     property real roomWide: 2560
-    property real roomTall: 1440
+    property real roomTall: 1480
 
     readonly property var sections: [
         { key: "home", name: "Inicio", icon: "home", page: homePage },
@@ -42,13 +42,36 @@ Item {
     readonly property real tallest: Math.min(root.roomTall - headTall - footTall - 60, 500)
     // the surface: the largest a section can be, and what a spring goes past it
     readonly property real needWide: Math.min(root.roomWide, most + flare * 2 + 40)
-    readonly property real needTall: tallest + headTall + footTall + 30
+    // and room below for what comes out from under it
+    readonly property real under: 210
+    readonly property real needTall: Math.min(root.roomTall, tallest + headTall + footTall + 30 + under)
     width: needWide
     height: needTall
 
     property bool open: false
     property int at: 0
-    readonly property string section: open ? sections[at].key : ""
+    readonly property string section: open && !search ? sections[at].key : ""
+    // it opened, or is about to, as the launcher
+    property bool search: false
+    readonly property bool finding: open && search
+    // closed, it says by itself what has just arrived or changed. Open, that comes
+    // out from under it, so nothing you were doing moves
+    readonly property var ids: Notices.mine ? Array.from(Ryoku.Notifs.popupsOn(root.screenName)).map(n => n.id) : []
+    property var lastIds: []
+    onIdsChanged: if (ids.length > 0) lastIds = ids
+    readonly property bool telling: !open && ids.length > 0
+    readonly property bool levelling: !open && !telling && Levels.shown
+    // two sections have the volume in plain sight
+    readonly property string below: open && ids.length > 0 ? "notice" : Levels.shown && (telling || open && section !== "music" && section !== "center") ? "level" : ""
+    property string lastBelow: ""
+    onBelowChanged: { if (below !== "") lastBelow = below; aim(); }
+    onTellingChanged: aim()
+    onLevellingChanged: aim()
+    onFindingChanged: if (!finding) AwFind.left(root.screenName)
+    // over a full-screen window too, until it is a quiet pill again
+    readonly property bool calling: finding || ids.length > 0 || Levels.shown
+    property bool raised: false
+    onCallingChanged: if (calling) raised = true; else if (!moving) raised = false
     readonly property alias moving: beat.running
     // for the test: the last step and what it moved
     readonly property alias tick: beat.tick
@@ -58,11 +81,15 @@ Item {
     // where it is going, even: a middle on half a pixel looks soft
     readonly property real restWide: Math.ceil((face.implicitWidth + 28) / 2) * 2
     readonly property real restTall: Prefs.s.pillHeight
-    readonly property real goalWide: open ? (page ? page.wide : 600) : restWide
-    readonly property real goalTall: open ? (page ? page.tall : 300) + headTall + footTall : restTall
+    readonly property real goalWide: finding ? 640 : open ? (page ? page.wide : 600) : telling ? 480 : levelling ? 300 : restWide
+    readonly property real goalTall: finding ? Math.min(tallest + headTall, Math.ceil(finder.implicitHeight / 2) * 2 + 36)
+        : open ? (page ? page.tall : 300) + headTall + footTall
+        : telling ? Math.min(tallest, Math.ceil(news.implicitHeight / 2) * 2 + 6) : restTall
+    readonly property real belowTall: lastBelow === "level" ? 44 : Math.min(under - 20, lone.implicitHeight + 6)
     // the part that hears the pointer. It is where the island will be, not where
     // it is, so the surface tells it once and not on each frame.
-    readonly property rect reach: Qt.rect((width - goalWide) / 2, open ? 0 : Prefs.s.gap, goalWide, goalTall)
+    readonly property rect reach: Qt.rect((width - goalWide) / 2, open || telling ? 0 : Prefs.s.gap, goalWide, goalTall)
+    readonly property rect reachBelow: below === "notice" ? Qt.rect((width - 480) / 2, goalTall + 10, 480, belowTall) : Qt.rect(0, 0, 0, 0)
 
     onGoalWideChanged: aim()
     onGoalTallChanged: aim()
@@ -71,20 +98,20 @@ Item {
         const i = root.sections.findIndex(s => s.key === key);
         if (i < 0)
             return;
-        if (root.open && root.at === i)
+        if (root.open && !root.search && root.at === i)
             root.close();
         else
             root.go(i, i > root.at ? 1 : -1);
     }
     function turn(way) {
         const n = root.sections.length;
-        if (root.open)
+        if (root.open && !root.search)
             root.go((root.at + way + n) % n, way);
     }
     function go(i, way) {
         const next = pages.itemAt(i), last = pages.itemAt(root.at);
-        if (!root.open && root.over === 0) {
-            // from the pill there is nothing to slide from
+        if (win.value < 0.02 || root.search) {
+            // from the pill or the launcher there is nothing to slide from
             for (let n = 0; n < pages.count; n++) {
                 const p = pages.itemAt(n);
                 p.show.to = p.lit.to = n === i ? 1 : 0;
@@ -103,13 +130,28 @@ Item {
             last.show.to = last.lit.to = 0;
         }
         root.at = i;
+        root.search = false;
         root.open = true;
         keys.forceActiveFocus();
         root.aim();
     }
     function close() {
         root.open = false;
+        keys.forceActiveFocus();
         root.aim();
+    }
+    // the launcher asks for it through AwFind, where each island signs in
+    function find() {
+        root.search = true;
+        root.open = true;
+        finder.start();
+        root.aim();
+    }
+    readonly property string popup: search && (open || moving) ? "find" : ""
+    Component.onDestruction: {
+        Notices.users -= 1;
+        if (AwFind.boards[root.screenName] === root)
+            AwFind.sign(root.screenName, null);
     }
     // closes, and does it once the island is a pill again: a capture does not
     // catch it halfway, and what opens gets the keyboard
@@ -119,6 +161,8 @@ Item {
         root.close();
     }
     onMovingChanged: {
+        if (!root.moving && !root.calling)
+            root.raised = false;
         if (root.moving || !root.after)
             return;
         const then = root.after;
@@ -127,18 +171,36 @@ Item {
             then();
     }
 
-    AwSpring { id: wide; response: root.open ? 0.44 : 0.36; damping: root.open && Prefs.s.bounce ? 0.82 : 1 }
-    AwSpring { id: tall; response: root.open ? 0.48 : 0.36; damping: root.open && Prefs.s.bounce ? 0.82 : 1 }
+    readonly property bool growing: open || telling
+    AwSpring { id: wide; response: root.growing ? 0.44 : 0.36; damping: root.growing && Prefs.s.bounce ? 0.82 : 1 }
+    AwSpring { id: tall; response: root.growing ? 0.48 : 0.36; damping: root.growing && Prefs.s.bounce ? 0.82 : 1 }
+    // what shows: the window, the launcher in it, the notices, the level, and what
+    // comes out from under it
+    AwSpring { id: win; response: 0.3; grain: 0.004 }
+    AwSpring { id: seek; response: 0.3; grain: 0.004 }
+    AwSpring { id: note; response: 0.3; grain: 0.004 }
+    AwSpring { id: gauge; response: 0.26; grain: 0.004 }
+    AwSpring { id: drop; response: 0.42; damping: Prefs.s.bounce ? 0.84 : 1; grain: 0.002 }
+    readonly property var fades: [win, seek, note, gauge, drop]
 
     function aim() {
         if (!root.ready)
             return;
         wide.to = root.goalWide;
         tall.to = root.goalTall;
+        win.to = root.open ? 1 : 0;
+        // closing, it stays what it was until it is gone
+        if (root.open)
+            seek.to = root.search ? 1 : 0;
+        note.to = root.telling ? 1 : 0;
+        gauge.to = root.levelling ? 1 : 0;
+        drop.to = root.below !== "" ? 1 : 0;
         beat.start();
     }
     property bool ready: false
     Component.onCompleted: {
+        Notices.users += 1;
+        AwFind.sign(root.screenName, root);
         wide.to = root.goalWide;
         tall.to = root.goalTall;
         wide.snap();
@@ -168,6 +230,7 @@ Item {
             const step = s => { s.step(dt); still = still && s.still; };
             step(wide);
             step(tall);
+            root.fades.forEach(step);
             for (let i = 0; i < pages.count; i++)
                 pages.itemAt(i).springs.forEach(step);
             if (still)
@@ -193,6 +256,23 @@ Item {
     AwCorner { r: root.flare; x: box.x; visible: root.spread > 0; transform: Scale { xScale: -root.spread; yScale: root.spread } }
     AwCorner { r: root.flare; x: box.x + box.width; visible: root.spread > 0; transform: Scale { xScale: root.spread; yScale: root.spread } }
 
+    // what comes while it is open hides behind the island until then
+    Rectangle {
+        id: hung
+        objectName: "colgada"
+        visible: drop.value > 0
+        width: root.lastBelow === "level" ? 300 : 480
+        height: root.belowTall
+        x: (root.width - width) / 2
+        y: box.y + box.height - height + (height + 10) * drop.value
+        radius: 22
+        color: AwInk.ground
+        opacity: Math.min(1, drop.value * 2)
+        HoverHandler { enabled: root.lastBelow === "notice"; onHoveredChanged: Notices.held = hovered }
+        LevelRow { visible: root.lastBelow === "level"; anchors.fill: parent }
+        NoticeRow { id: lone; visible: root.lastBelow === "notice"; width: parent.width; nid: root.lastIds.length > 0 ? root.lastIds[0] : -1 }
+    }
+
     Rectangle {
         id: box
         objectName: "isla"
@@ -214,7 +294,7 @@ Item {
             x: (box.width - width) / 2
             height: root.restTall
             spacing: 10
-            opacity: 1 - root.part(10, 110)
+            opacity: (1 - root.part(10, 110)) * (1 - note.value) * (1 - Math.min(1, gauge.value * 1.6))
             visible: opacity > 0
             AwText { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 20; font.weight: Font.Bold; font.features: { "tnum": 1 }; text: { const h = clock.date.getHours(); return String(Prefs.s.clock24 ? h : h % 12 || 12) + ":" + String(clock.date.getMinutes()).padStart(2, "0"); } }
             Rectangle {
@@ -239,16 +319,57 @@ Item {
             AwText { id: song; anchors.verticalCenter: parent.verticalCenter; visible: Prefs.s.showMusic && Ryoku.Media.present; width: Math.min(200, implicitWidth); color: Ryoku.Media.playing ? AwInk.fg2 : AwInk.fg3; text: Ryoku.Media.player ? String(Ryoku.Media.player.trackTitle || "") : "" }
         }
         SystemClock { id: clock; precision: SystemClock.Minutes }
-        HoverHandler { enabled: !root.open; cursorShape: Qt.PointingHandCursor }
-        TapHandler { enabled: !root.open; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.go(0, 1) }
+        HoverHandler { enabled: !root.open && !root.telling; cursorShape: Qt.PointingHandCursor }
+        TapHandler { enabled: !root.open && !root.telling; gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.go(0, 1) }
+
+        LevelRow { x: (box.width - width) / 2; height: root.restTall; visible: gauge.value > 0; opacity: Math.max(0, gauge.value * 1.6 - 0.6) }
+
+        // what has just arrived, one under the other
+        Item {
+            objectName: "noticias"
+            // over the window: even hidden, its tabs hear where the pointer is
+            z: 1
+            x: (box.width - width) / 2
+            width: 480
+            height: box.height
+            visible: note.value > 0
+            enabled: root.telling
+            opacity: note.value
+            HoverHandler { onHoveredChanged: Notices.held = hovered }
+            Column {
+                id: news
+                y: 2
+                width: parent.width
+                move: Transition { NumberAnimation { property: "y"; duration: Prefs.ms(260); easing.type: Easing.OutCubic } }
+                Repeater {
+                    model: ScriptModel { values: root.lastIds }
+                    NoticeRow { required property int modelData; nid: modelData; width: 480 }
+                }
+            }
+        }
+
+        // the launcher
+        Finder {
+            id: finder
+            z: 1
+            visible: root.search && (root.open || opacity > 0)
+            x: (box.width - width) / 2
+            y: 18
+            width: 604
+            height: implicitHeight
+            enabled: root.finding
+            // it can be short, so it does not wait for the height of a section
+            opacity: root.part(20, 100) * win.value * seek.value
+            onLeave: then => { AwFind.dismissed(); root.leave(then); }
+        }
 
         // the window. Its things hang from the middle of the island, which does
         // not move, so the ones that stay are not dragged by the edges.
         Item {
             id: window
             anchors.fill: parent
-            enabled: root.open
-            opacity: root.warming ? Math.max(1 / 255, root.inside) : root.inside
+            enabled: root.open && !root.search
+            opacity: root.warming ? 1 / 255 : root.inside * win.value * (1 - seek.value)
 
             Row {
                 id: tabs

@@ -63,8 +63,13 @@ Item {
         implicitWidth: island.needWide
         implicitHeight: island.needTall
         WlrLayershell.namespace: "awa-island"
+        // over a full-screen window only while it has something to say
+        WlrLayershell.layer: island.raised ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: island.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        mask: Region { x: island.reach.x; y: island.reach.y; width: island.reach.width; height: island.reach.height }
+        mask: Region {
+            x: island.reach.x; y: island.reach.y; width: island.reach.width; height: island.reach.height
+            Region { x: island.reachBelow.x; y: island.reachBelow.y; width: island.reachBelow.width; height: island.reachBelow.height }
+        }
         Island {
             id: island
             screenName: root.screenName
@@ -83,7 +88,7 @@ Item {
         color: "transparent"
         anchors { top: true; left: true; right: true; bottom: true }
         exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: island.raised ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         WlrLayershell.namespace: "awa-outside"
         mask: Region {
@@ -92,6 +97,7 @@ Item {
             Region { x: left.x; y: left.y; width: left.width; height: left.height; intersection: Intersection.Subtract }
             Region { x: area.width - rightSide.width + right.x; y: right.y; width: right.width; height: right.height; intersection: Intersection.Subtract }
             Region { x: (area.width - island.width) / 2 + island.reach.x; y: island.reach.y; width: island.reach.width; height: island.reach.height; intersection: Intersection.Subtract }
+            Region { x: (area.width - island.width) / 2 + island.reachBelow.x; y: island.reachBelow.y; width: island.reachBelow.width; height: island.reachBelow.height; intersection: Intersection.Subtract }
         }
         MouseArea { id: area; anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: island.close() }
     }
