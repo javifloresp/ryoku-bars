@@ -30,10 +30,10 @@ Item {
     Component { id: musicPage; MusicPage {} }
     Component { id: tsubaPage; TsubaPage { onDone: root.close() } }
     Component { id: claudePage; ClaudePage {} }
-    Component { id: systemPage; Blank { implicitWidth: 860; implicitHeight: 440; blocks: [[0, 0, 4, 5], [4, 0, 4, 5], [8, 0, 4, 5], [0, 5, 12, 7]] } }
-    Component { id: noticesPage; Blank { implicitWidth: 520; implicitHeight: 480; blocks: [[0, 0, 12, 3], [0, 3, 12, 3], [0, 6, 12, 3], [0, 9, 12, 3]] } }
-    Component { id: netPage; Blank { implicitWidth: 740; implicitHeight: 380; blocks: [[0, 0, 7, 12], [7, 0, 5, 12]] } }
-    Component { id: centerPage; Blank { implicitWidth: 800; implicitHeight: 460; blocks: [[0, 0, 6, 5], [6, 0, 6, 5], [0, 5, 12, 3], [0, 8, 12, 4]] } }
+    Component { id: systemPage; SystemPage {} }
+    Component { id: noticesPage; NoticesPage { onLeave: then => root.leave(then) } }
+    Component { id: netPage; NetPage { onLeave: then => root.leave(then) } }
+    Component { id: centerPage; CenterPage { screenName: root.screenName; onLeave: then => root.leave(then) } }
     readonly property real side: 20
     readonly property real headTall: 58
     readonly property real footTall: 44
@@ -110,6 +110,21 @@ Item {
     function close() {
         root.open = false;
         root.aim();
+    }
+    // closes, and does it once the island is a pill again: a capture does not
+    // catch it halfway, and what opens gets the keyboard
+    property var after: null
+    function leave(then) {
+        root.after = then;
+        root.close();
+    }
+    onMovingChanged: {
+        if (root.moving || !root.after)
+            return;
+        const then = root.after;
+        root.after = null;
+        if (!root.open)
+            then();
     }
 
     AwSpring { id: wide; response: root.open ? 0.44 : 0.36; damping: root.open && Prefs.s.bounce ? 0.82 : 1 }
@@ -270,64 +285,73 @@ Item {
                 width: box.width - 24
                 height: Math.max(0, box.height - root.footTall)
                 clip: true
-                Repeater {
-                    id: pages
-                    model: root.sections.length
-                    Item {
-                        id: page
-                        required property int index
-                        readonly property var info: root.sections[index]
-                        // its place in the strip: 0 is in view, 1 is one island to the right
-                        readonly property AwSpring slot: AwSpring { response: 0.46; damping: 0.94; grain: 0.0005 }
-                        readonly property AwSpring show: AwSpring { response: 0.34; grain: 0.004 }
-                        readonly property AwSpring lit: AwSpring { response: 0.4; grain: 0.004 }
-                        readonly property var springs: [slot, show, lit]
-                        objectName: "sección-" + info.key
-                        readonly property real wide: Math.min(root.most, (body.item ? body.item.implicitWidth : 560) + root.side * 2)
-                        readonly property real tall: Math.ceil(Math.min(root.tallest, body.item ? body.item.implicitHeight : 300) / 2) * 2
-                        readonly property bool live: root.open && root.at === index
-                        x: (view.width - width) / 2 + slot.value * root.most
-                        y: root.headTall
-                        width: wide - root.side * 2
-                        height: tall
-                        // they stay made and laid out, so the first time does not cost a frame
-                        opacity: root.warming ? 1 : show.value
-                        enabled: root.at === index
-                        readonly property alias item: body.item
-                        Loader { id: body; anchors.fill: parent; sourceComponent: page.info.page }
-                        Binding { target: body.item; property: "live"; value: page.live; when: body.status === Loader.Ready }
-                        Binding { target: body.item; property: "calm"; value: root.warming || page.live && !root.moving; when: body.status === Loader.Ready }
+                // one point moves with the edges and all the pages hang from it: the
+                // ones that do not show stay where they are
+                Item {
+                    x: view.width / 2
+                    Repeater {
+                        id: pages
+                        model: root.sections.length
+                        Item {
+                            id: page
+                            required property int index
+                            readonly property var info: root.sections[index]
+                            // its place in the strip: 0 is in view, 1 is one island to the right
+                            readonly property AwSpring slot: AwSpring { response: 0.46; damping: 0.94; grain: 0.0005 }
+                            readonly property AwSpring show: AwSpring { response: 0.34; grain: 0.004 }
+                            readonly property AwSpring lit: AwSpring { response: 0.4; grain: 0.004 }
+                            readonly property var springs: [slot, show, lit]
+                            objectName: "sección-" + info.key
+                            readonly property real wide: Math.min(root.most, (body.item ? body.item.implicitWidth : 560) + root.side * 2)
+                            readonly property real tall: Math.ceil(Math.min(root.tallest, body.item ? body.item.implicitHeight : 300) / 2) * 2
+                            readonly property bool live: root.open && root.at === index
+                            x: slot.value * root.most - width / 2
+                            y: root.headTall
+                            width: wide - root.side * 2
+                            height: tall
+                            // they stay made and laid out, so the first time does not cost a frame
+                            opacity: root.warming ? 1 : show.value
+                            enabled: root.at === index
+                            readonly property alias item: body.item
+                            Loader { id: body; anchors.fill: parent; sourceComponent: page.info.page }
+                            Binding { target: body.item; property: "live"; value: page.live; when: body.status === Loader.Ready }
+                            Binding { target: body.item; property: "calm"; value: root.warming || page.live && !root.moving; when: body.status === Loader.Ready }
+                        }
                     }
                 }
             }
 
             // the keys that work in the section
-            Repeater {
-                model: root.sections.length
-                Row {
-                    id: foot
-                    required property int index
-                    readonly property Item page: pages.count > index ? pages.itemAt(index) : null
-                    x: (box.width - width) / 2
-                    y: box.height - height - 12
-                    spacing: 18
-                    // the last ones are gone before the next ones come
-                    opacity: root.warming ? 1 : page ? Math.max(0, page.show.value * 2 - 1) : 0
-                    visible: opacity > 0
-                    Repeater {
-                        model: (foot.page && foot.page.item && foot.page.item.hints || []).concat([["Tab", "Siguiente"], ["Mayús Tab", "Anterior"], ["Esc", "Cerrar"]])
-                        Row {
-                            id: hint
-                            required property var modelData
-                            spacing: 7
-                            Rectangle {
-                                width: cap.implicitWidth + 12
-                                height: 20
-                                radius: 6
-                                color: AwInk.field
-                                AwText { id: cap; anchors.centerIn: parent; font.pixelSize: 11; font.weight: Font.DemiBold; color: AwInk.fg2; text: hint.modelData[0] }
+            Item {
+                x: box.width / 2
+                y: box.height - 12
+                Repeater {
+                    model: root.sections.length
+                    Row {
+                        id: foot
+                        required property int index
+                        readonly property Item page: pages.count > index ? pages.itemAt(index) : null
+                        x: -width / 2
+                        y: -height
+                        spacing: 18
+                        // the last ones are gone before the next ones come
+                        opacity: root.warming ? 1 : page ? Math.max(0, page.show.value * 2 - 1) : 0
+                        visible: opacity > 0
+                        Repeater {
+                            model: (foot.page && foot.page.item && foot.page.item.hints || []).concat([["Tab", "Siguiente"], ["Mayús Tab", "Anterior"], ["Esc", "Cerrar"]])
+                            Row {
+                                id: hint
+                                required property var modelData
+                                spacing: 7
+                                Rectangle {
+                                    width: cap.implicitWidth + 12
+                                    height: 20
+                                    radius: 6
+                                    color: AwInk.field
+                                    AwText { id: cap; anchors.centerIn: parent; font.pixelSize: 11; font.weight: Font.DemiBold; color: AwInk.fg2; text: hint.modelData[0] }
+                                }
+                                AwText { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; quiet: true; text: hint.modelData[1] }
                             }
-                            AwText { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; quiet: true; text: hint.modelData[1] }
                         }
                     }
                 }
