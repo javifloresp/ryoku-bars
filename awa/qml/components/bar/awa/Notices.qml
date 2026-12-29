@@ -127,10 +127,12 @@ Singleton {
             return;
         const act = key === "" ? null : Array.from(n.actions || []).find(a => a.identifier === key);
         const waits = root.waits(n);
-        root.shut(n);
+        // before it is shut: a passing one, such as Tsuba's, is destroyed there and
+        // its answer with it
         if (act)
             act.invoke();
-        else if (key === "" && !waits)
+        root.shut(n);
+        if (key === "" && !waits)
             Ryoku.Notifs.dismiss(n);
     }
 
