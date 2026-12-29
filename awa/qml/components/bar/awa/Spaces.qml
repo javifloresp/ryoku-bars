@@ -11,6 +11,14 @@ Row {
     id: root
     property string screenName: ""
     spacing: 2
+    // what is left beside the open island; with little, fewer icons for each
+    property real room: 10000
+    function appsOn(n) { return Prefs.s.showApps ? [...new Set(Array.from(Wm.windows || []).filter(w => w && w.appId && Number(w.workspace) === n).map(w => String(w.appId)))] : []; }
+    readonly property int most: {
+        const counts = rows.map((r, i) => appsOn(i + 1).length);
+        const wide = most => 12 + counts.reduce((sum, n) => sum + 32 + (n === 0 ? 0 : n > most ? Math.max(0, most - 1) * 23 + 26 : n * 23 + 3), 0);
+        return [4, 2, 1].find(most => wide(most) <= root.room) ?? 0;
+    }
 
     readonly property var rows: {
         const live = Wm.workspaces || [], byNum = ({});
@@ -39,8 +47,8 @@ Row {
             required property int index
             readonly property var row: root.rows[index] || ({})
             // one icon for each app, however many windows it has
-            readonly property var apps: Prefs.s.showApps ? [...new Set(Array.from(Wm.windows || []).filter(w => w && w.appId && Number(w.workspace) === index + 1).map(w => String(w.appId)))] : []
-            readonly property int over: apps.length > 4 ? apps.length - 3 : 0
+            readonly property var apps: root.most > 0 ? root.appsOn(index + 1) : []
+            readonly property int over: apps.length > root.most ? apps.length - Math.max(0, root.most - 1) : 0
             width: 30 + (icons.width > 0 ? icons.width + 6 : 0)
             height: 30
             radius: 15
@@ -64,7 +72,7 @@ Row {
                 spacing: 3
                 opacity: cell.row.active ? 1 : 0.72
                 Repeater {
-                    model: ScriptModel { values: cell.over > 0 ? cell.apps.slice(0, 3) : cell.apps }
+                    model: ScriptModel { values: cell.over > 0 ? cell.apps.slice(0, cell.apps.length - cell.over) : cell.apps }
                     Item {
                         id: app
                         required property string modelData

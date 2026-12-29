@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Awa",
+      "icon": "bubble_chart",
+      "sections": [
+        {
+          "id": "island",
+          "title": "Isla"
+        },
+        {
+          "id": "modules",
+          "title": "Qué se muestra"
+        },
+        {
+          "id": "claude",
+          "title": "Claude"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ink",
+          "section": "island",
+          "label": "Color",
+          "control": "segmented",
+          "key": "ink",
+          "default": "wall",
+          "options": [
+            {
+              "label": "Con el fondo",
+              "value": "wall"
+            },
+            {
+              "label": "Noche",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "section": "island",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "default": "normal",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ]
+        },
+        {
+          "id": "bounce",
+          "section": "island",
+          "label": "Rebote al abrir y cambiar",
+          "control": "toggle",
+          "key": "bounce",
+          "default": true
+        },
+        {
+          "id": "gap",
+          "section": "island",
+          "label": "Separación del borde",
+          "control": "slider",
+          "key": "gap",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "id": "pillHeight",
+          "section": "island",
+          "label": "Alto de las píldoras",
+          "control": "slider",
+          "key": "pillHeight",
+          "min": 34,
+          "max": 46,
+          "step": 2,
+          "unit": "px",
+          "default": 38
+        },
+        {
+          "id": "clock24",
+          "section": "modules",
+          "label": "Hora de 24 horas",
+          "control": "toggle",
+          "key": "clock24",
+          "default": false
+        },
+        {
+          "id": "showApps",
+          "section": "modules",
+          "label": "Íconos de las apps en los escritorios",
+          "control": "toggle",
+          "key": "showApps",
+          "default": true
+        },
+        {
+          "id": "showMusic",
+          "section": "modules",
+          "label": "Música",
+          "control": "toggle",
+          "key": "showMusic",
+          "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador, gráfica y memoria",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Clima",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        },
+        {
+          "id": "showNetwork",
+          "section": "modules",
+          "label": "Red",
+          "control": "toggle",
+          "key": "showNetwork",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "claudeFolder",
+          "section": "claude",
+          "label": "Carpeta de la cuenta (vacío: la más reciente)",
+          "control": "text",
+          "key": "claudeFolder",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

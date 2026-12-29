@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "awa",
+    "launcher": "awa-launcher",
+    "notification": "",
+    "osd": ""
+  },
+  "settings": {}
+}

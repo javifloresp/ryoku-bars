@@ -31,7 +31,8 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 | [**Kizami**](kizami/) 刻み | Three beams held by stepped joints, over a ruler that follows the sound | On Hyprland, Ryoku 2.0.7 |
 | [**Emaki**](emaki/) 絵巻 | A black sheet that comes down from the edge and burns with the music | On Hyprland, Ryoku 2.0.7 |
 | [**Tsuki**](tsuki/) 月 | A black hole in the middle of the edge, with the modules in islands at each side | On Hyprland, Ryoku 2.1 |
-| [**Shoji**](shoji/) 障子 | A lattice of wood and paper that lights up with the music | New, on Hyprland, Ryoku 2.1 |
+| [**Shoji**](shoji/) 障子 | A lattice of wood and paper that lights up with the music | On Hyprland, Ryoku 2.1 |
+| [**Awa**](awa/) 泡 | Three loose pills; the middle one grows into a window | New, for Ryoku 2.1 |
 
 **Nami** keeps the top of the screen almost empty. Click an island and its panel grows out of it.
 
@@ -107,6 +108,21 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 - **Every window comes down closed** and slides its doors open.
 - **It also brings** a launcher, notices, a volume display and the «Shoji Papel» palette.
 
+<img src="docs/media/awa-bar.png" alt="Awa: three loose pills with the workspaces and their apps, the time and the song, and the machine" width="100%" />
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/awa-music.png" alt="Awa open on the music, in the colour of the cover and with the words of the song" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/awa-launcher.png" alt="Awa's launcher inside the island" width="100%" /></td>
+  </tr>
+</table>
+
+**Awa** is Japanese for bubble. The pill in the middle grows into a window with eight sections.
+
+- **One movement for everything.** It opens, changes size and slides on springs, and bends if you change your mind.
+- **The launcher, the notices and the volume** come out of it too.
+- **It also brings** the «Awa Espuma» palette.
+
 All the interfaces are in Spanish.
 
 ## // Install
@@ -120,7 +136,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-For another bar, use its name, such as `kizami`, `emaki`, `tsuki` or `shoji`, instead of `nami` in the last three lines.
+For another bar, use its name, such as `kizami`, `emaki`, `tsuki`, `shoji` or `awa`, instead of `nami` in the last three lines.
 
 To go back: `ryoku-shell barstyle <name>`. To update: `git pull` and `ryostore test .` again.
 
@@ -142,6 +158,8 @@ Kizami has the same three commands, with `kizami` instead of `nami`. Its panels 
 
 Emaki, Tsuki and Shoji have them too, each with its own name. They add the `tsuba` panel.
 
+Awa only has `panel`: `home`, `music`, `tsuba`, `claude`, `system`, `notices`, `net` and `center`.
+
 ## // Settings
 
 In Ryoku Settings → Desktop → Subshell settings → Nami: size and roundness of the islands, opacity, speed and bounce,
@@ -155,11 +173,13 @@ In Subshell settings → Tsuki: the colour of the disc (the wallpaper's, fire or
 
 In Subshell settings → Shoji: the paper (the wallpaper's colour, washi or a lantern), speed, how strongly it follows the sound, and what the bar shows.
 
+In Subshell settings → Awa: the colour, speed, the bounce, the size of the pills, and what they show.
+
 ## // What it touches
 
 - Nami captures the strip behind the bar with `grim` to choose the audio bars' color. The picture is never saved.
 - They read the disks with `lsblk`, and mount them with `udisksctl` when you ask. Nami also unmounts them.
-- They show and dismiss notifications, and change the volume. Nami also changes the network and Bluetooth.
+- They show and dismiss notifications, and change the volume. Nami and Awa also change the network and Bluetooth.
 - Claude usage only shows up with the `claude-uso` plugin, which is not included.
 
 ## // Art and license

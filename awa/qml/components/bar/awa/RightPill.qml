@@ -10,6 +10,22 @@ Pill {
     // the open section, or nothing
     property string section: ""
     signal asked(string key)
+    // what is left beside the open island. When it does not all fit, the weather
+    // goes first, then the words, then Bluetooth, whose section is the network's,
+    // and last the figures of the machine
+    property real room: 10000
+    readonly property int tight: {
+        const meters = Prefs.s.showSystem ? (Ryoku.StatsFeed.gpuAvailable ? 3 : 2) : 0;
+        const calls = tsubaKey.calls > 0, busy = tsubaKey.busy > 0;
+        // each thing with the space after it, as wide as it is drawn
+        const wide = level => 12 + meters * (level > 3 ? 34 : 76) + 64
+            + (Prefs.s.showNetwork ? 32 : 0)
+            + (level < 3 && Prefs.s.showBluetooth && Ryoku.BluetoothPower.available ? 32 : 0)
+            + (level < 1 && Prefs.s.showWeather && Ryoku.Weather.available ? 66 : 0)
+            + (aiKey.has ? 74 + (level < 2 ? 50 : 0) : 0)
+            + (tsubaKey.has ? 32 + (calls || busy ? 28 : 0) + (level < 2 ? (calls ? 48 : 0) + (busy ? 50 : 0) : 0) : 0);
+        return [0, 1, 2, 3].find(level => wide(level) <= root.room) ?? 4;
+    }
 
     // the readings are only taken while they show
     function follow(on) {
@@ -25,9 +41,9 @@ Pill {
     readonly property real volume: sinkAudio ? Number(sinkAudio.volume) || 0 : 0
     readonly property bool muted: sinkAudio ? sinkAudio.muted === true : false
 
-    AwMeter { objectName: "seña-cpu"; visible: Prefs.s.showSystem; open: root.section === "system"; icon: "memory"; part: Ryoku.Sysinfo.cpu; alarm: part >= 0.9 || Ryoku.Sysinfo.hasTemp && Ryoku.Sysinfo.tempC >= 88; onActivated: root.asked("system") }
-    AwMeter { visible: Prefs.s.showSystem && Ryoku.StatsFeed.gpuAvailable; open: root.section === "system"; icon: "developer_board"; part: Ryoku.StatsFeed.gpuPct / 100; alarm: Ryoku.StatsFeed.gpuTempC >= 85; onActivated: root.asked("system") }
-    AwMeter { visible: Prefs.s.showSystem; open: root.section === "system"; icon: "memory_alt"; part: Ryoku.Sysinfo.mem; alarm: part >= 0.9; onActivated: root.asked("system") }
+    AwMeter { bare: root.tight > 3; objectName: "seña-cpu"; visible: Prefs.s.showSystem; open: root.section === "system"; icon: "memory"; part: Ryoku.Sysinfo.cpu; alarm: part >= 0.9 || Ryoku.Sysinfo.hasTemp && Ryoku.Sysinfo.tempC >= 88; onActivated: root.asked("system") }
+    AwMeter { bare: root.tight > 3; visible: Prefs.s.showSystem && Ryoku.StatsFeed.gpuAvailable; open: root.section === "system"; icon: "developer_board"; part: Ryoku.StatsFeed.gpuPct / 100; alarm: Ryoku.StatsFeed.gpuTempC >= 85; onActivated: root.asked("system") }
+    AwMeter { bare: root.tight > 3; visible: Prefs.s.showSystem; open: root.section === "system"; icon: "memory_alt"; part: Ryoku.Sysinfo.mem; alarm: part >= 0.9; onActivated: root.asked("system") }
 
     // Claude and the agents, on their own ground
     Rectangle {
@@ -46,7 +62,7 @@ Pill {
                 open: root.section === "claude"
                 part: ClaudeUsage.session ? Number(ClaudeUsage.session.pct) / 100 : 0
                 // "Sesión (5 h)" or "Semana"
-                note: ClaudeUsage.session ? String(ClaudeUsage.session.nombre).split(" ")[0].toLowerCase() : ""
+                note: ClaudeUsage.session && root.tight < 2 ? String(ClaudeUsage.session.nombre).split(" ")[0].toLowerCase() : ""
                 alarm: ClaudeUsage.session !== null && Number(ClaudeUsage.session.pct) >= ClaudeUsage.warn
                 onActivated: root.asked("claude")
                 // a spark of eight rays
@@ -73,8 +89,8 @@ Pill {
                     x: 30
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 6
-                    AwText { visible: tsubaKey.calls > 0; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.amber; text: tsubaKey.calls + (tsubaKey.calls === 1 ? " espera" : " esperan") }
-                    AwText { visible: tsubaKey.busy > 0; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.fg; text: tsubaKey.busy + (tsubaKey.busy === 1 ? " trabaja" : " trabajan") }
+                    AwText { visible: tsubaKey.calls > 0; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.amber; text: tsubaKey.calls + (root.tight > 1 ? "" : tsubaKey.calls === 1 ? " espera" : " esperan") }
+                    AwText { visible: tsubaKey.busy > 0; font.pixelSize: 12; font.weight: Font.DemiBold; color: AwInk.fg; text: tsubaKey.busy + (root.tight > 1 ? "" : tsubaKey.busy === 1 ? " trabaja" : " trabajan") }
                 }
                 HoverHandler { id: over; cursorShape: Qt.PointingHandCursor }
                 TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.asked("tsuba") }
@@ -85,7 +101,7 @@ Pill {
 
     AwKey {
         objectName: "seña-clima"
-        visible: Prefs.s.showWeather && Ryoku.Weather.available
+        visible: Prefs.s.showWeather && Ryoku.Weather.available && root.tight < 1
         open: root.section === "home"
         icon: WeatherGlyph.name(Ryoku.Weather.current ? Ryoku.Weather.current.icon : "")
         value: String(Ryoku.Weather.temp).replace(/[CF]$/, "")
@@ -103,7 +119,7 @@ Pill {
     }
     AwKey {
         objectName: "seña-bluetooth"
-        visible: Prefs.s.showBluetooth && Ryoku.BluetoothPower.available
+        visible: Prefs.s.showBluetooth && Ryoku.BluetoothPower.available && root.tight < 3
         open: root.section === "net"
         icon: !Ryoku.Toggles.btOn ? "bluetooth_disabled" : Ryoku.BluetoothPower.devices.some(d => d.connected) ? "bluetooth_connected" : "bluetooth"
         ink: Ryoku.Toggles.btOn ? AwInk.fg2 : AwInk.fg3

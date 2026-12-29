@@ -1,0 +1,49 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "awa"
+name = "Awa"
+version = "0.1.0"
+summary = "Tres píldoras sueltas arriba; la del centro crece y se vuelve una ventana con ocho secciones."
+description = "Awa pone tres píldoras en el borde de arriba: tus escritorios con sus apps, la hora con la música, y el estado del equipo. La del centro crece como una burbuja y se vuelve una ventana con Inicio, Música, Tsuba, Claude, Sistema, Avisos, Red y Centro de control. El lanzador, los avisos y el volumen salen de ella con el mismo movimiento."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "island", "dashboard", "music"]
+origin = "ryoku-original"
+ryoku = "2.1"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen, la salida de sonido, la red Wi-Fi, el Bluetooth, la luz nocturna y el modo no molestar cuando los usas en la isla."
+commands = "Bloquea, suspende, cierra la sesión, reinicia o apaga si lo pides; conecta equipos Bluetooth; cambia el fondo al azar si lo pides; lee los discos con lsblk y los monta con udisksctl; lee cuánta memoria usa cada programa; lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que elijas."
+notifications = "Dibuja los avisos que llegan, muestra el historial y descarta los que indiques."
+
+[shell]
+entry = "qml/components/bar/awa/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = ["osd", "notifications"]
+shared = ["qml/components/launcher/awa-launcher/settings.json"]
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "awa-default"
+name = "Awa"
+file = "data/presets/awa-default.json"
+
+[[provides.launcher]]
+id = "awa-launcher"
+name = "Awa"
+description = "La píldora del centro crece con la búsqueda adentro."
+entry = "qml/components/launcher/awa-launcher/Main.qml"
+
+[[provides.colorscheme]]
+id = "awa-espuma"
+name = "Awa Espuma"
+file = "data/colorschemes/awa-espuma.json"
+
+[[provides.settings]]
+id = "awa-settings"
+name = "Awa"
+file = "data/settings/awa-settings.json"

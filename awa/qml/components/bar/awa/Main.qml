@@ -9,6 +9,8 @@ Item {
     id: root
     required property var modelData
     readonly property string screenName: modelData ? modelData.name : ""
+    // from the edge to the island at its widest, less what is left between them
+    readonly property real beside: Math.max(260, (modelData.width - island.most) / 2 - 22)
 
     Component.onCompleted: Ryoku.Shells.activeBarEdge = "top"
     Connections {
@@ -45,18 +47,18 @@ Item {
     Piece {
         id: leftSide
         anchors { top: true; left: true }
-        implicitWidth: Math.round(root.modelData.width * 0.3)
+        implicitWidth: Math.ceil(root.beside) + 30
         implicitHeight: Prefs.s.gap * 2 + Prefs.s.pillHeight
         mask: Region { item: left }
-        LeftPill { id: left; x: 10; y: Prefs.s.gap; screenName: root.screenName }
+        LeftPill { id: left; room: root.beside; x: 10; y: Prefs.s.gap; screenName: root.screenName }
     }
     Piece {
         id: rightSide
         anchors { top: true; right: true }
-        implicitWidth: Math.round(root.modelData.width * 0.3)
+        implicitWidth: Math.ceil(root.beside) + 30
         implicitHeight: Prefs.s.gap * 2 + Prefs.s.pillHeight
         mask: Region { item: right }
-        RightPill { id: right; x: parent.width - width - 10; y: Prefs.s.gap; section: island.section; onAsked: key => island.ask(key) }
+        RightPill { id: right; room: root.beside; x: parent.width - width - 10; y: Prefs.s.gap; section: island.section; onAsked: key => island.ask(key) }
     }
     Piece {
         anchors { top: true }
