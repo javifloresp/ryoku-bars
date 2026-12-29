@@ -5,6 +5,8 @@ import QtQuick
 Item {
     id: root
     property var blocks: []
+    property bool live: false
+    property bool calm: false
     readonly property real gap: 12
     Repeater {
         model: root.blocks

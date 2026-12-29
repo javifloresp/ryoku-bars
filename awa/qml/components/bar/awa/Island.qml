@@ -17,22 +17,32 @@ Item {
     property real roomTall: 1440
 
     readonly property var sections: [
-        { key: "home", name: "Inicio", icon: "home", wide: 900, tall: 380, blocks: [[0, 0, 12, 6], [0, 6, 7, 6], [7, 6, 5, 6]] },
-        { key: "music", name: "Música", icon: "music_note", wide: 720, tall: 260, blocks: [[0, 0, 4, 12], [4, 0, 8, 7], [4, 7, 8, 5]] },
-        { key: "tsuba", name: "Tsuba", icon: "terminal", wide: 640, tall: 400, blocks: [[0, 0, 12, 4], [0, 4, 12, 4], [0, 8, 12, 4]] },
-        { key: "claude", name: "Claude", icon: "auto_awesome", wide: 600, tall: 300, blocks: [[0, 0, 6, 7], [6, 0, 6, 7], [0, 7, 12, 5]] },
-        { key: "system", name: "Sistema", icon: "monitoring", wide: 880, tall: 440, blocks: [[0, 0, 4, 5], [4, 0, 4, 5], [8, 0, 4, 5], [0, 5, 12, 7]] },
-        { key: "notices", name: "Avisos", icon: "notifications", wide: 560, tall: 500, blocks: [[0, 0, 12, 3], [0, 3, 12, 3], [0, 6, 12, 3], [0, 9, 12, 3]] },
-        { key: "net", name: "Red", icon: "wifi", wide: 780, tall: 380, blocks: [[0, 0, 7, 12], [7, 0, 5, 12]] },
-        { key: "center", name: "Centro de control", icon: "tune", wide: 840, tall: 460, blocks: [[0, 0, 6, 5], [6, 0, 6, 5], [0, 5, 12, 3], [0, 8, 12, 4]] }]
+        { key: "home", name: "Inicio", icon: "home", page: homePage },
+        { key: "music", name: "Música", icon: "music_note", page: musicPage },
+        { key: "tsuba", name: "Tsuba", icon: "terminal", page: tsubaPage },
+        { key: "claude", name: "Claude", icon: "auto_awesome", page: claudePage },
+        { key: "system", name: "Sistema", icon: "monitoring", page: systemPage },
+        { key: "notices", name: "Avisos", icon: "notifications", page: noticesPage },
+        { key: "net", name: "Red", icon: "wifi", page: netPage },
+        { key: "center", name: "Centro de control", icon: "tune", page: centerPage }]
+    // each page says how large it is; live is that it shows, calm that nothing moves either
+    Component { id: homePage; HomePage {} }
+    Component { id: musicPage; MusicPage {} }
+    Component { id: tsubaPage; TsubaPage { onDone: root.close() } }
+    Component { id: claudePage; ClaudePage {} }
+    Component { id: systemPage; Blank { implicitWidth: 860; implicitHeight: 440; blocks: [[0, 0, 4, 5], [4, 0, 4, 5], [8, 0, 4, 5], [0, 5, 12, 7]] } }
+    Component { id: noticesPage; Blank { implicitWidth: 520; implicitHeight: 480; blocks: [[0, 0, 12, 3], [0, 3, 12, 3], [0, 6, 12, 3], [0, 9, 12, 3]] } }
+    Component { id: netPage; Blank { implicitWidth: 740; implicitHeight: 380; blocks: [[0, 0, 7, 12], [7, 0, 5, 12]] } }
+    Component { id: centerPage; Blank { implicitWidth: 800; implicitHeight: 460; blocks: [[0, 0, 6, 5], [6, 0, 6, 5], [0, 5, 12, 3], [0, 8, 12, 4]] } }
     readonly property real side: 20
     readonly property real headTall: 58
     readonly property real footTall: 44
     readonly property real flare: 20
-    readonly property real most: Math.min(root.roomWide - flare * 2, Math.max(...sections.map(s => s.wide)))
-    // the surface: the largest section, and what a spring goes past it
+    readonly property real most: Math.min(root.roomWide - flare * 2, 900)
+    readonly property real tallest: Math.min(root.roomTall - headTall - footTall - 60, 500)
+    // the surface: the largest a section can be, and what a spring goes past it
     readonly property real needWide: Math.min(root.roomWide, most + flare * 2 + 40)
-    readonly property real needTall: Math.min(root.roomTall, Math.max(...sections.map(s => s.tall)) + headTall + footTall + 30)
+    readonly property real needTall: tallest + headTall + footTall + 30
     width: needWide
     height: needTall
 
@@ -44,11 +54,12 @@ Item {
     readonly property alias tick: beat.tick
     readonly property var edges: [wide, tall]
 
+    readonly property Item page: pages.count > at ? pages.itemAt(at) : null
     // where it is going, even: a middle on half a pixel looks soft
     readonly property real restWide: Math.ceil((face.implicitWidth + 28) / 2) * 2
     readonly property real restTall: Prefs.s.pillHeight
-    readonly property real goalWide: open ? Math.min(most, sections[at].wide) : restWide
-    readonly property real goalTall: open ? Math.min(needTall - 30, sections[at].tall + headTall + footTall) : restTall
+    readonly property real goalWide: open ? (page ? page.wide : 600) : restWide
+    readonly property real goalTall: open ? (page ? page.tall : 300) + headTall + footTall : restTall
     // the part that hears the pointer. It is where the island will be, not where
     // it is, so the surface tells it once and not on each frame.
     readonly property rect reach: Qt.rect((width - goalWide) / 2, open ? 0 : Prefs.s.gap, goalWide, goalTall)
@@ -149,6 +160,13 @@ Item {
         }
     }
 
+    // Letters, icons and curves cost the most the first time they are drawn. They
+    // are all drawn once, too faint to be seen, soon after the bar comes up, so
+    // that the first time it opens is like the others.
+    property bool warming: false
+    Timer { interval: 900; running: true; onTriggered: { root.warming = !root.open; cooled.start(); } }
+    Timer { id: cooled; interval: 500; onTriggered: root.warming = false }
+
     // how far it is from being the pill, in pixels, and what follows from it
     readonly property real over: Math.max(0, tall.value - restTall)
     function part(from, to) { return Math.max(0, Math.min(1, (over - from) / (to - from))); }
@@ -215,7 +233,7 @@ Item {
             id: window
             anchors.fill: parent
             enabled: root.open
-            opacity: root.inside
+            opacity: root.warming ? Math.max(1 / 255, root.inside) : root.inside
 
             Row {
                 id: tabs
@@ -265,36 +283,52 @@ Item {
                         readonly property AwSpring lit: AwSpring { response: 0.4; grain: 0.004 }
                         readonly property var springs: [slot, show, lit]
                         objectName: "sección-" + info.key
+                        readonly property real wide: Math.min(root.most, (body.item ? body.item.implicitWidth : 560) + root.side * 2)
+                        readonly property real tall: Math.ceil(Math.min(root.tallest, body.item ? body.item.implicitHeight : 300) / 2) * 2
+                        readonly property bool live: root.open && root.at === index
                         x: (view.width - width) / 2 + slot.value * root.most
                         y: root.headTall
-                        width: Math.min(root.most, info.wide) - root.side * 2
-                        height: info.tall
+                        width: wide - root.side * 2
+                        height: tall
                         // they stay made and laid out, so the first time does not cost a frame
-                        opacity: show.value
+                        opacity: root.warming ? 1 : show.value
                         enabled: root.at === index
-                        Blank { anchors.fill: parent; blocks: page.info.blocks }
+                        readonly property alias item: body.item
+                        Loader { id: body; anchors.fill: parent; sourceComponent: page.info.page }
+                        Binding { target: body.item; property: "live"; value: page.live; when: body.status === Loader.Ready }
+                        Binding { target: body.item; property: "calm"; value: root.warming || page.live && !root.moving; when: body.status === Loader.Ready }
                     }
                 }
             }
 
-            Row {
-                x: (box.width - width) / 2
-                y: box.height - height - 12
-                spacing: 18
-                Repeater {
-                    model: [["Tab", "Siguiente"], ["Mayús Tab", "Anterior"], ["Esc", "Cerrar"]]
-                    Row {
-                        id: hint
-                        required property var modelData
-                        spacing: 7
-                        Rectangle {
-                            width: cap.implicitWidth + 12
-                            height: 20
-                            radius: 6
-                            color: AwInk.field
-                            AwText { id: cap; anchors.centerIn: parent; font.pixelSize: 11; font.weight: Font.DemiBold; color: AwInk.fg2; text: hint.modelData[0] }
+            // the keys that work in the section
+            Repeater {
+                model: root.sections.length
+                Row {
+                    id: foot
+                    required property int index
+                    readonly property Item page: pages.count > index ? pages.itemAt(index) : null
+                    x: (box.width - width) / 2
+                    y: box.height - height - 12
+                    spacing: 18
+                    // the last ones are gone before the next ones come
+                    opacity: root.warming ? 1 : page ? Math.max(0, page.show.value * 2 - 1) : 0
+                    visible: opacity > 0
+                    Repeater {
+                        model: (foot.page && foot.page.item && foot.page.item.hints || []).concat([["Tab", "Siguiente"], ["Mayús Tab", "Anterior"], ["Esc", "Cerrar"]])
+                        Row {
+                            id: hint
+                            required property var modelData
+                            spacing: 7
+                            Rectangle {
+                                width: cap.implicitWidth + 12
+                                height: 20
+                                radius: 6
+                                color: AwInk.field
+                                AwText { id: cap; anchors.centerIn: parent; font.pixelSize: 11; font.weight: Font.DemiBold; color: AwInk.fg2; text: hint.modelData[0] }
+                            }
+                            AwText { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; quiet: true; text: hint.modelData[1] }
                         }
-                        AwText { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; quiet: true; text: hint.modelData[1] }
                     }
                 }
             }
@@ -311,7 +345,7 @@ Item {
                 root.turn(event.key === Qt.Key_Backtab || event.modifiers & Qt.ShiftModifier ? -1 : 1);
             else if (event.key === Qt.Key_Escape)
                 root.close();
-            else
+            else if (!(root.page && root.page.item && root.page.item.key && root.page.item.key(event)))
                 return;
             event.accepted = true;
         }
