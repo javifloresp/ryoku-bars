@@ -54,7 +54,8 @@ FocusScope {
         const r = root.row, e = root.engine;
         if (root.asking || !r || !e || !r.primaryAction)
             return [];
-        const names = { Launch: "Abrir", Open: "Abrir", Focus: "Ir a la ventana", Copy: "Copiar", Search: "Buscar", Run: "Ejecutar", Reveal: "Ver en su carpeta", "Show in folder": "Ver en su carpeta" };
+        const names = { Launch: "Abrir", Open: "Abrir", Focus: "Ir a la ventana", Copy: "Copiar", Search: "Buscar", Run: "Ejecutar", Reveal: "Ver en su carpeta", "Show in folder": "Ver en su carpeta",
+            "New Window": "Ventana nueva", "New Incognito Window": "Incógnito", "New Private Window": "Ventana privada", "New Tab": "Pestaña nueva" };
         const out = [r.primaryAction].concat(Array.isArray(r.secondaryActions) ? r.secondaryActions : [])
             .map((a, i) => ({ text: names[a.name] || String(a.name || ""), hint: i === 0 ? "Enter" : "", go: () => e.run(r, a) }));
         const open = e.windowsFor(r) || [];
@@ -203,6 +204,21 @@ FocusScope {
         text: root.asking ? "No conozco ese comando" : root.engine && root.engine.mode === "apps" ? "Ninguna app se llama así. Enter lo busca en internet." : "No encontré nada con ese nombre."
     }
 
+    // the widest an action can be so that they all fit: only the long ones give way
+    FontMetrics { id: small; font.family: AwInk.sans; font.pixelSize: 12 }
+    function deedWidth(text) { return Math.min(220, Math.ceil(small.advanceWidth(text)) + 26); }
+    readonly property real deedMost: {
+        const wide = root.acts.map(a => root.deedWidth(a.text)).sort((a, b) => a - b);
+        let left = root.width - deeds.spacing * (wide.length - 1);
+        for (let i = 0; i < wide.length; i++) {
+            const share = left / (wide.length - i);
+            if (wide[i] > share)
+                return Math.max(64, Math.floor(share));
+            left -= wide[i];
+        }
+        return 220;
+    }
+
     // what the chosen row can do; Tab comes down here
     ListView {
         id: deeds
@@ -222,7 +238,7 @@ FocusScope {
             required property var modelData
             required property int index
             readonly property bool on: root.acting && root.action === index
-            width: Math.min(220, Math.ceil(label.implicitWidth) + 24)
+            width: Math.min(root.deedMost, root.deedWidth(modelData.text))
             height: 28
             radius: 14
             color: on ? AwInk.sel : overAct.hovered ? AwInk.lift : AwInk.field

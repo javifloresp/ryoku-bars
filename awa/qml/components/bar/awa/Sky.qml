@@ -20,12 +20,17 @@ Singleton {
         const h = Math.floor(m / 60), rest = ":" + String(m % 60).padStart(2, "0");
         return Prefs.s.clock24 ? h + rest : (h % 12 || 12) + rest + (m < 720 ? " am" : " pm");
     }
-    // «6:45 AM» or «06:45» as minutes of the day; -1 when it is neither
+    // «kmh winds» as «km/h»
+    function speedUnit(text) {
+        const unit = String(text || "").replace(/\bwinds?\b/i, "").trim();
+        return /^(kmh|kph|)$/i.test(unit) ? "km/h" : unit;
+    }
+    // «6:45 AM», «06:45» or «6 AM» as minutes of the day; -1 when it is neither
     function minutes(text) {
-        const m = String(text || "").match(/(\d{1,2}):(\d{2})\s*([ap])?/i);
+        const m = String(text || "").match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i);
         if (!m)
             return -1;
         const h = m[3] ? Number(m[1]) % 12 + (m[3].toLowerCase() === "p" ? 12 : 0) : Number(m[1]);
-        return h * 60 + Number(m[2]);
+        return h * 60 + Number(m[2] || 0);
     }
 }

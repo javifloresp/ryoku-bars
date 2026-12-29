@@ -94,7 +94,7 @@ Item {
                 spacing: 6
                 AwFact { icon: "rainy"; says: "Lluvia " + (parseFloat(root.sky.precipProb) || 0) + "%" }
                 AwFact { icon: "humidity_percentage"; says: Ryoku.Weather.humidity + "%" }
-                AwFact { icon: "air"; says: Math.round(Ryoku.Weather.wind) + " " + String(root.sky.windUnits || "km/h").replace("winds", "").trim() }
+                AwFact { icon: "air"; says: Math.round(Ryoku.Weather.wind) + " " + Sky.speedUnit(root.sky.windUnits) }
                 AwFact { icon: "sunny"; alarm: root.uv >= 8; says: isFinite(root.uv) ? "UV " + Math.round(root.uv) : "" }
             }
             // the next hours
