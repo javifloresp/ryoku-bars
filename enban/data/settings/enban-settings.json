@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Enban",
+      "icon": "album",
+      "sections": [
+        {
+          "id": "look",
+          "title": "Barra y ventana"
+        },
+        {
+          "id": "modules",
+          "title": "Qué muestra la barra"
+        },
+        {
+          "id": "disc",
+          "title": "Disco del escritorio"
+        },
+        {
+          "id": "sound",
+          "title": "Sonido"
+        },
+        {
+          "id": "claude",
+          "title": "Claude"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ink",
+          "section": "look",
+          "label": "Color",
+          "control": "segmented",
+          "key": "ink",
+          "options": [
+            {
+              "label": "Con el fondo",
+              "value": "wall"
+            },
+            {
+              "label": "Noche",
+              "value": "night"
+            }
+          ],
+          "default": "wall"
+        },
+        {
+          "id": "barOpacity",
+          "section": "look",
+          "label": "Fondo de la barra",
+          "control": "slider",
+          "key": "barOpacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "id": "speed",
+          "section": "look",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ],
+          "default": "normal"
+        },
+        {
+          "id": "bounce",
+          "section": "look",
+          "label": "Rebote al abrir y cambiar",
+          "control": "toggle",
+          "key": "bounce",
+          "default": true
+        },
+        {
+          "id": "clock24",
+          "section": "look",
+          "label": "Hora de 24 horas",
+          "control": "toggle",
+          "key": "clock24",
+          "default": false
+        },
+        {
+          "id": "showApps",
+          "section": "look",
+          "label": "Íconos de las apps en los escritorios",
+          "control": "toggle",
+          "key": "showApps",
+          "default": true
+        },
+        {
+          "id": "discSize",
+          "section": "disc",
+          "label": "Tamaño",
+          "control": "slider",
+          "key": "discSize",
+          "min": 90,
+          "max": 220,
+          "step": 10,
+          "unit": "px",
+          "default": 150
+        },
+        {
+          "id": "discX",
+          "section": "disc",
+          "label": "Distancia del borde izquierdo",
+          "control": "slider",
+          "key": "discX",
+          "min": 14,
+          "max": 2400,
+          "step": 2,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "id": "discY",
+          "section": "disc",
+          "label": "Distancia de la barra",
+          "control": "slider",
+          "key": "discY",
+          "min": 14,
+          "max": 480,
+          "step": 2,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "id": "waves",
+          "section": "sound",
+          "label": "Ondas a los lados del dock",
+          "control": "toggle",
+          "key": "waves",
+          "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador, gráfica y memoria",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Clima",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        },
+        {
+          "id": "showNetwork",
+          "section": "modules",
+          "label": "Red",
+          "control": "toggle",
+          "key": "showNetwork",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "showWalls",
+          "section": "modules",
+          "label": "Fondos de pantalla",
+          "control": "toggle",
+          "key": "showWalls",
+          "default": true
+        },
+        {
+          "id": "showPower",
+          "section": "modules",
+          "label": "Botón de encendido",
+          "control": "toggle",
+          "key": "showPower",
+          "default": true
+        },
+        {
+          "id": "claudeFolder",
+          "section": "claude",
+          "label": "Carpeta de la cuenta (vacío: la más reciente)",
+          "control": "text",
+          "key": "claudeFolder",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}
