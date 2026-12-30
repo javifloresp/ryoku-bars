@@ -98,6 +98,7 @@ Item {
             id: stage
             roomWide: root.modelData.width
             barTall: bar.height
+            dayFrom: bar.dayRect
             netFrom: bar.netRect
             covered: root.covered
             onMovingChanged: if (!moving) outside.visible = open
