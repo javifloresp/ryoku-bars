@@ -126,8 +126,6 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 - **The launcher, the notices and the volume** come out of it too.
 - **It also brings** the «Awa Espuma» palette.
 
-All the interfaces are in Spanish.
-
 <img src="docs/media/enban-bar.png" alt="Enban: a clear strip with the workspaces and the song, the time, and the signs of its sections" width="100%" />
 
 <img src="docs/media/enban-music.png" alt="Enban open on the music: the record with its rays, the controls, the volume and the equalizer" width="60%" />
@@ -138,6 +136,8 @@ All the interfaces are in Spanish.
 - **Music.** The record, the controls and a ten-band equalizer for the whole computer.
 - **The rest.** The day with its weather, the machine, Claude, Tsuba, the network, the notices, the wallpapers and the way out.
 - **It also brings** a launcher, notices, a volume display, and waves at the sides of the dock.
+
+All the interfaces are in Spanish.
 
 ## // Install
 
