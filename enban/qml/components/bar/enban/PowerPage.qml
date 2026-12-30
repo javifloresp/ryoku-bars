@@ -50,6 +50,10 @@ Item {
             go(index);
             return;
         }
+        // each press from the start: many short ones do not add up
+        const fill = tiles[index].fill;
+        fill.to = 0;
+        fill.snap();
         held = index;
     }
     function release() {

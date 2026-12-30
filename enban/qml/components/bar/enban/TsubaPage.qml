@@ -16,11 +16,18 @@ Item {
     signal done()
 
     readonly property var agents: TsubaAgents.agents
-    onAgentsChanged: Qt.callLater(sync)
+    // Closed, it does not follow them: a row out of sight that changes what it says
+    // still costs a frame. It catches up as it opens, with each one in its place
+    // before any of them moves.
+    onAgentsChanged: if (live) Qt.callLater(sync)
+    property bool awake: false
     onLiveChanged: {
         TsubaAgents.dated = live;
+        awake = false;
         if (!live)
             return;
+        sync();
+        Qt.callLater(() => { root.awake = root.live; });
         glide.to = 0;
         glide.snap();
         view.contentY = 0;
@@ -41,7 +48,7 @@ Item {
         return {
             agent: a, gone: false, calls: calls, rank: rank, from: Number(a.desde) || 0, plan: plan, memory: memory,
             name: String(a.nombre || "Sin nombre"), kind: ({ claude: "Claude", codex: "Codex" })[a.agente] || String(a.agente || ""),
-            says: String(a.dice || "") || ["Espera tu respuesta", "Trabajando", "Terminó", "En calma"][rank],
+            says: String(a.dice || "") || (a.estado === "error" ? "Se detuvo con un error" : ["Espera tu respuesta", "Trabajando", "Terminó", "En calma"][rank]),
             sign: a.estado === "error" ? "error" : ["notifications_active", "bolt", "check", "bedtime"][rank],
             since: a.estado === "error" ? "con error" : ["esperando", "trabajando", "desde que acabó", "en calma"][rank]
         };
@@ -96,18 +103,18 @@ Item {
             if (!fact)
                 continue;
             if (fact.gone) {
-                if (!root.live || !r.near || !r.placed)
+                if (!root.awake || !r.near || !r.placed)
                     over.push(k);
                 else if (r.out.to !== 1)
                     r.out.send(1, 0, 0.2, 1);
                 continue;
             }
             const high = root.need(fact);
-            if (!root.live || !r.placed) {
+            if (!root.awake || !r.placed) {
                 [[r.put, place[k]], [r.tall, high]].forEach(p => { p[0].to = p[1]; p[0].snap(); });
                 r.out.to = 0;
                 r.out.snap();
-                if (root.live) {
+                if (root.awake) {
                     r.out.value = 1;
                     r.out.send(0, 0.06, 0.36, 1);
                 }
@@ -126,12 +133,14 @@ Item {
         root.fit(tall);
         if (over.length > 0)
             root.drop(over);
-        root.stirred();
+        // nobody sees it, or it has just opened: everything is already in its place
+        if (root.awake)
+            root.stirred();
     }
     // what is seen goes along with the rows when the list gets too short for it
     function fit(tall) {
         const most = Math.max(0, tall - view.height);
-        if (!root.live && view.contentY > most) {
+        if (!root.awake && view.contentY > most) {
             glide.to = most;
             glide.snap();
             view.contentY = most;
