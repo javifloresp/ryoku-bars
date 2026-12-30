@@ -16,6 +16,7 @@ screenshots = []
 [access]
 settings = "Cambia el volumen, lo silencia y ajusta el ecualizador de todo el equipo cuando los usas en la ventana de música; también desde la barra, donde puedes prender y apagar el Bluetooth y el modo no molestar."
 commands = "Bloquea, suspende, cierra la sesión, reinicia o apaga si lo pides; lee los discos con lsblk y los monta con udisksctl; lee cuánta memoria usa cada programa; lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que elijas. Corre ryoku-eq, el ecualizador de Ryoku: al cambiar una banda, elegir un ajuste, encenderlo o apagarlo; también al arrancar, para recuperar el que dejaste, y al cambiar la salida de sonido. Desde el lanzador abre las apps y corre los comandos que elijas, y cierra a la fuerza la app que confirmes dos veces. Corre ryogami para poner el fondo que elijas, o uno al azar."
+cache = "Lee la lista de tus fondos y las miniaturas que Ryogami ya hizo, para mostrarlas. No escribe nada ahí."
 notifications = "Dibuja los avisos que llegan, muestra el historial y descarta los que indiques."
 
 [shell]
