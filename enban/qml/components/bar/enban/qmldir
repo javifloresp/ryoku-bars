@@ -1,4 +1,5 @@
 Bar 1.0 Bar.qml
+DayPage 1.0 DayPage.qml
 Disc 1.0 Disc.qml
 singleton EnCall 1.0 EnCall.qml
 EnGauge 1.0 EnGauge.qml

@@ -10,7 +10,8 @@ Rectangle {
     property string screenName: ""
     property string section: ""
     signal asked(string key)
-    // where the window of the network comes out of
+    // where the windows of the day and the network come out of
+    readonly property rect dayRect: Qt.rect(dayKey.x, dayKey.y, dayKey.width, dayKey.height)
     readonly property rect netRect: Qt.rect(right.x + netKey.x, right.y + netKey.y, netKey.width, netKey.height)
     height: 40
     color: EnInk.ground
@@ -68,12 +69,20 @@ Rectangle {
         }
     }
     SystemClock { id: clock; precision: SystemClock.Minutes }
-    EnText {
-        anchors.centerIn: parent
-        font.pixelSize: 15
-        font.weight: Font.Bold
-        font.features: { "tnum": 1 }
-        text: Qt.formatDateTime(clock.date, Prefs.s.clock24 ? "HH:mm" : "h:mm AP")
+    Key {
+        id: dayKey
+        objectName: "seña-día"
+        x: Math.round((parent.width - width) / 2)
+        y: 5
+        on: root.section === "day"
+        onPressed: root.asked("day")
+        EnText {
+            anchors.verticalCenter: parent.verticalCenter
+            font.pixelSize: 15
+            font.weight: Font.Bold
+            font.features: { "tnum": 1 }
+            text: Qt.formatDateTime(clock.date, Prefs.s.clock24 ? "HH:mm" : "h:mm AP")
+        }
     }
     Row {
         id: right
