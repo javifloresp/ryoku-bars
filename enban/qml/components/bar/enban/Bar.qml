@@ -1,20 +1,21 @@
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
-import shell.services as Ryoku
-import Lithic
 
-// The strip along the top: workspaces and the song, the time, the notices and
-// the network.
+// The strip along the top: workspaces and the song, the time, and the signs of the
+// sections.
 Rectangle {
     id: root
     property string screenName: ""
     property string section: ""
-    signal asked(string key)
-    // where the windows of the day, the notices and the network come out of
-    readonly property rect dayRect: Qt.rect(dayKey.x, dayKey.y, dayKey.width, dayKey.height)
-    readonly property rect noticesRect: Qt.rect(right.x + bellKey.x, right.y + bellKey.y, bellKey.width, bellKey.height)
-    readonly property rect netRect: Qt.rect(right.x + netKey.x, right.y + netKey.y, netKey.width, netKey.height)
+    // the sign the open one came out of, if it is not its own
+    property string via: ""
+    property bool hidden: false
+    signal asked(string key, string via)
+    // where the windows come out of
+    readonly property var places: Object.assign({ day: Qt.rect(dayKey.x, dayKey.y, dayKey.width, dayKey.height) }, signs.places)
+    // what there is at each side of the time
+    readonly property real side: dayKey.x - 12 - 8
     height: 40
     color: "transparent"
     // a veil that goes out before the lower edge, so the strip draws no line across
@@ -52,12 +53,13 @@ Rectangle {
             height: 30
             radius: 15
             color: EnInk.card
-            Spaces { id: spaces; screenName: root.screenName }
+            Spaces { id: spaces; screenName: root.screenName; room: root.side - song.width - 8 }
         }
         Key {
+            id: song
             objectName: "seña-música"
-            on: root.section === "music"
-            onPressed: root.asked("music")
+            on: root.section === "music" && root.via === ""
+            onPressed: root.asked("music", "music")
             ClippingRectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 22
@@ -90,8 +92,8 @@ Rectangle {
         objectName: "seña-día"
         x: Math.round((parent.width - width) / 2)
         y: 5
-        on: root.section === "day"
-        onPressed: root.asked("day")
+        on: root.section === "day" && root.via === ""
+        onPressed: root.asked("day", "day")
         EnText {
             anchors.verticalCenter: parent.verticalCenter
             font.pixelSize: 15
@@ -100,29 +102,14 @@ Rectangle {
             text: Qt.formatDateTime(clock.date, Prefs.s.clock24 ? "HH:mm" : "h:mm AP")
         }
     }
-    Row {
-        id: right
+    Signs {
+        id: signs
         x: parent.width - width - 8
         y: 5
-        spacing: 8
-        Key {
-            id: bellKey
-            objectName: "seña-avisos"
-            // the ones that came since the last look
-            readonly property int fresh: Array.from(Ryoku.Notifs.inbox || Ryoku.Notifs.history || []).filter(n => (Number((Ryoku.Notifs.arrivalMs || {})[n.id]) || 0) > Ryoku.Notifs.seenMs).length
-            readonly property bool dnd: Ryoku.Toggles.dnd === true
-            on: root.section === "notices"
-            onPressed: root.asked("notices")
-            Glyph { anchors.verticalCenter: parent.verticalCenter; name: bellKey.dnd ? "notifications_off" : "notifications"; size: 17; filled: bellKey.fresh > 0; ink: bellKey.dnd ? EnInk.fg3 : bellKey.fresh > 0 ? EnInk.sel : EnInk.fg2 }
-            EnText { objectName: "pendientes"; anchors.verticalCenter: parent.verticalCenter; visible: bellKey.fresh > 0; font.weight: Font.DemiBold; font.features: { "tnum": 1 }; text: bellKey.fresh > 99 ? "99+" : bellKey.fresh }
-        }
-        Key {
-            id: netKey
-            objectName: "seña-red"
-            on: root.section === "net"
-            onPressed: root.asked("net")
-            Glyph { anchors.verticalCenter: parent.verticalCenter; name: Ryoku.Network.kind === "ethernet" ? "lan" : Ryoku.Network.activeSsid ? "wifi" : "wifi_off"; size: 17; filled: true; ink: EnInk.sel }
-            EnText { anchors.verticalCenter: parent.verticalCenter; width: Math.min(140, implicitWidth); text: Ryoku.Network.kind === "ethernet" ? "Cable" : Ryoku.Network.activeSsid || "Sin conexión" }
-        }
+        room: root.side
+        hidden: root.hidden
+        section: root.section
+        via: root.via
+        onAsked: (key, via) => root.asked(key, via)
     }
 }

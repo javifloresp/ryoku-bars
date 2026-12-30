@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import shell.services as Ryoku
 import Lithic
+import "WeatherGlyph.js" as WeatherGlyph
 
 // The time in the middle and the next twelve hours in orbit, each where the hand
 // of a clock would point to it. Beside it, the month. Without the weather the
@@ -50,14 +51,7 @@ Item {
         const n = parseInt(h.time);
         return /[ap]/i.test(h.time) ? n % 12 + (/p/i.test(h.time) ? 12 : 0) : n;
     }
-    function sign(icon) {
-        return {
-            "clear-day": "sunny", "clear-night": "clear_night", "partly-cloudy-day": "partly_cloudy_day", "partly-cloudy-night": "partly_cloudy_night",
-            "cloudy": "cloud", "overcast": "cloud", "fog": "foggy", "mist": "foggy", "drizzle": "rainy_light", "rain-light": "rainy_light",
-            "rain": "rainy", "rain-heavy": "rainy_heavy", "sleet": "weather_mix", "hail": "weather_hail", "snow-light": "weather_snowy",
-            "snow": "weather_snowy", "snow-heavy": "snowing_heavy", "thunderstorm": "thunderstorm", "windy": "air"
-        }[String(icon || "").replace(/^wx-/, "")] || "thermostat";
-    }
+    function sign(icon) { return WeatherGlyph.name(icon); }
     function mood(icon) {
         const k = String(icon || "");
         const found = [[/thunder/, "tormenta"], [/hail/, "granizo"], [/snow|sleet/, "nieve"], [/rain|drizzle/, "lluvia"], [/fog|mist/, "niebla"], [/partly/, "medio nublado"], [/cloudy|overcast/, "nublado"], [/clear/, "despejado"], [/windy/, "viento"]].find(m => m[0].test(k));

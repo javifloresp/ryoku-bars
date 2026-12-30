@@ -14,9 +14,12 @@ EnHit 1.0 EnHit.qml
 singleton EnInk 1.0 EnInk.qml
 EnLine 1.0 EnLine.qml
 EnMark 1.0 EnMark.qml
+EnPane 1.0 EnPane.qml
 EnPress 1.0 EnPress.qml
 EnPull 1.0 EnPull.qml
+EnRing 1.0 EnRing.qml
 EnRound 1.0 EnRound.qml
+EnSign 1.0 EnSign.qml
 EnSpring 1.0 EnSpring.qml
 EnSwitch 1.0 EnSwitch.qml
 EnTag 1.0 EnTag.qml
@@ -35,6 +38,7 @@ NoticesPage 1.0 NoticesPage.qml
 Piece 1.0 Piece.qml
 singleton Prefs 1.0 Prefs.qml
 Seeker 1.0 Seeker.qml
+Signs 1.0 Signs.qml
 Spaces 1.0 Spaces.qml
 Stage 1.0 Stage.qml
 singleton TsubaAgents 1.0 TsubaAgents.qml

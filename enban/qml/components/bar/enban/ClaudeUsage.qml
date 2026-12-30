@@ -36,12 +36,15 @@ Singleton {
 
     Process {
         id: proc
-        command: [root.bin, "--ttl", "300"]
+        // without the plugin it says so, and does not fail to start every minute
+        command: ["sh", "-c", "[ -x \"$0\" ] || exit 127; exec \"$0\" --ttl 300", root.bin]
         // the plugin keeps one cache for whichever account it picked last, so a
         // fixed account keeps its own
         environment: root.folder === "" ? ({}) : ({ CLAUDE_CONFIG_DIR: root.folder, XDG_RUNTIME_DIR: Quickshell.env("XDG_RUNTIME_DIR") + "/enban" })
         stdout: StdioCollector {
             onStreamFinished: {
+                if (text.trim() === "")
+                    return;
                 try {
                     root.data = JSON.parse(text);
                     root.error = "";
@@ -50,7 +53,7 @@ Singleton {
                 }
             }
         }
-        onExited: code => { if (code !== 0) root.error = "claude-uso terminó con código " + code; }
+        onExited: code => { if (code !== 0) root.error = code === 127 ? "Falta el plugin «Consumo de Claude»" : "claude-uso terminó con código " + code; }
     }
 
     Timer { id: again; interval: 300; onTriggered: proc.running ? again.restart() : root.refresh() }

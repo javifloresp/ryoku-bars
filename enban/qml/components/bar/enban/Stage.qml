@@ -12,10 +12,8 @@ Item {
     id: root
     property real roomWide: 2560
     property real barTall: 40
-    // what was pressed for the day, the notices and the network, in the coordinates of the screen
-    property rect dayFrom: Qt.rect(roomWide / 2 - 45, 5, 90, 30)
-    property rect noticesFrom: Qt.rect(roomWide - 260, 5, 40, 30)
-    property rect netFrom: Qt.rect(roomWide - 200, 5, 120, 30)
+    // the signs of the bar, by name, in the coordinates of the screen
+    property var signs: ({})
     // there are windows over the record on the desktop
     property bool covered: false
     readonly property real gap: 10
@@ -26,12 +24,15 @@ Item {
     property bool open: false
     property string at: "music"
     readonly property string section: open ? at : ""
+    // the sign that was pressed, if it is not the section's own
+    property string via: ""
     // A page has its springs, in the order they come, and takes its keys. If it
     // wants, it also has lead(late), to come in its own way; loose, springs that
     // do not come and go with it; stirred, to ask for the clock; and done, to close.
     readonly property var sheets: ({ music: music, day: day, notices: notices, net: net })
-    // as they are along the bar, which is how Tab goes
-    readonly property var order: ["music", "day", "notices", "net"]
+    // as they are along the bar, which is how Tab goes; a section without its page
+    // yet does not open
+    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"].filter(key => sheets[key])
     readonly property Item page: sheets[at]
     readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
@@ -53,12 +54,15 @@ Item {
     // which hides it, or the sign in the bar
     function origin(key) {
         const s = restSize - 6;
-        return ({ music: Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s), day: dayFrom, notices: noticesFrom, net: netFrom })[key];
+        if (key === "music" && via === "")
+            return Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s);
+        // asked from outside, its sign may not show
+        return signs[via] || signs[key] || Qt.rect(roomWide - 200, 5, 120, 30);
     }
     readonly property rect reach: open ? goal(at) : Qt.rect(0, 0, 0, 0)
-    onDayFromChanged: aim()
-    onNoticesFromChanged: aim()
-    onNetFromChanged: aim()
+    // the signs move with what they say; only the place of this one matters
+    readonly property rect from: origin(at)
+    onFromChanged: aim()
     onRestChanged: aim()
     onRestSizeChanged: aim()
 
@@ -76,16 +80,31 @@ Item {
     EnSpring { id: warm; response: 0.5; grain: 0.004 }
     readonly property var own: [bx, by, bw, bh, full, dx, dy, ds, lift, warm]
 
-    function ask(key) {
+    // sign: the one that was pressed, or nothing if it was asked from outside
+    function ask(key, sign) {
         if (order.indexOf(key) < 0)
             return;
-        if (open && at === key) {
+        const other = sign && sign !== key ? sign : "";
+        // the music stays in its corner whoever asks
+        if (open && at === key && (via === other || key === "music" || !sign)) {
             close();
             return;
         }
-        const from = at, away = full.value > 0.02;
+        const from = at, away = full.value > 0.02, stays = open && from === key;
+        via = other;
         at = key;
         open = true;
+        // each sign of the network shows its side
+        if (key === "net" && sign) {
+            if (stays)
+                net.show(other === "bluetooth" ? 1 : 0);
+            else
+                net.tab = other === "bluetooth" ? 1 : 0;
+        }
+        if (stays) {
+            aim();
+            return;
+        }
         if (!away) {
             const o = origin(key);
             [[bx, o.x], [by, o.y], [bw, o.width], [bh, o.height]].forEach(p => { p[0].to = p[1]; p[0].snap(); });
@@ -190,7 +209,7 @@ Item {
         height: Math.max(1, bh.value)
         visible: full.value > 0
         // from the record it is already whole, hidden behind it; from the bar it fades
-        opacity: root.at === "music" && !root.covered ? 1 : Math.min(1, full.value * 5)
+        opacity: root.at === "music" && root.via === "" && !root.covered ? 1 : Math.min(1, full.value * 5)
         radius: { const round = Math.min(width, height) / 2; return round + (24 - round) * Math.min(1, full.value * 1.15); }
         color: EnInk.ground
         clip: true
