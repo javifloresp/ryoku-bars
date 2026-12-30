@@ -94,6 +94,8 @@ Singleton {
             function onSummaryChanged() { root.hear(modelData); }
             function onBodyChanged() { root.hear(modelData); }
             function onActionsChanged() { root.hear(modelData); }
+            // who starts to wait for you goes up to its place
+            function onUrgencyChanged() { root.hear(modelData); Qt.callLater(root.tidy); }
         }
     }
     // a plain clock, so a notice ends even where nobody is drawing it

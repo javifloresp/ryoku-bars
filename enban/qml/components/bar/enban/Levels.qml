@@ -10,6 +10,8 @@ Singleton {
     readonly property bool mine: Ryoku.Shells.owns("osd") && Ryoku.Shells.selected("osd") === null
     property bool shown: false
     property string kind: "volume"
+    // one more with each change
+    property int times: 0
     readonly property real most: kind === "volume" && value > 1.005 ? 1.5 : 1
     readonly property real value: kind === "brightness" ? Ryoku.OsdFeed.brightness : kind === "mic" ? Ryoku.OsdFeed.micVolume : Ryoku.OsdFeed.volume
     readonly property bool off: kind !== "brightness" && ((kind === "mic" ? Ryoku.OsdFeed.micMuted : Ryoku.OsdFeed.muted) || Math.round(value * 100) === 0)
@@ -24,6 +26,7 @@ Singleton {
         if (!root.armed || !root.mine)
             return;
         root.kind = kind;
+        root.times++;
         root.shown = true;
         hold.restart();
     }

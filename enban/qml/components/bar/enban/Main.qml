@@ -141,7 +141,10 @@ Item {
         }
         Cards {
             id: cards
-            anchors.fill: parent
+            // what the surface asks for, not what it has: it takes its size as the
+            // first card makes it come up, and that card is already being placed
+            width: Math.min(root.modelData.width, 1060)
+            height: root.modelData.height
             screenName: root.screenName
             from: bar.height + 10
             until: height - 60

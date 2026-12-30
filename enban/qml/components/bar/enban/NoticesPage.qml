@@ -59,6 +59,9 @@ Item {
     }
     // each row to its place; with nobody looking, at once
     readonly property real step: 82
+    // the height the rows ask for. It changes here and not with the count, so the
+    // list never closes before its rows do
+    property real room: 0
     function settle() {
         let y = 0, late = 0;
         const over = [];
@@ -86,15 +89,38 @@ Item {
             if (!gone)
                 y += root.step;
         }
+        root.fit();
         if (over.length > 0)
             root.drop(over);
         root.stirred();
+    }
+    // what is seen goes along with the rows when the list gets too short for it
+    function fit() {
+        // the last ones go out from where they are seen
+        if (root.live && root.count === 0 && root.keys.length > 0)
+            return;
+        const tall = Math.max(0, root.count * root.step - 6), most = Math.max(0, tall - view.height);
+        if (!root.live && view.contentY > most) {
+            glide.to = most;
+            glide.snap();
+            view.contentY = most;
+        } else if ((glide.still ? view.contentY : glide.to) > most) {
+            glide.value = view.contentY;
+            glide.send(most, 0, 0.4, Prefs.s.bounce ? 0.86 : 1);
+        }
+        root.room = tall;
     }
     function drop(gone) {
         const facts = Object.assign({}, root.facts);
         gone.forEach(k => delete facts[k]);
         root.keys = root.keys.filter(k => !gone.includes(k));
         root.facts = facts;
+        if (root.keys.length === 0) {
+            glide.to = 0;
+            glide.snap();
+            view.contentY = 0;
+            root.room = 0;
+        }
     }
     // the ones that are already out go all at once
     function sweep() {
@@ -108,7 +134,7 @@ Item {
     readonly property var staying: keys.filter(k => facts[k] && !facts[k].gone)
     EnSpring { id: glide; onValueChanged: view.contentY = value }
     function reveal() {
-        const y = at * step, most = Math.max(0, view.contentHeight - view.height);
+        const y = at * step, most = Math.max(0, room - view.height);
         const to = Math.max(0, Math.min(most, y < view.contentY ? y : y + step > view.contentY + view.height ? y + step - view.height : view.contentY));
         glide.value = view.contentY;
         glide.send(to, 0, 0.3, 1);
@@ -166,7 +192,7 @@ Item {
             objectName: "historial"
             anchors.fill: parent
             clip: true
-            contentHeight: root.count * root.step - 6
+            contentHeight: Math.max(root.room, glide.still ? 0 : glide.value + height)
             interactive: contentHeight > height + 1
             boundsBehavior: Flickable.StopAtBounds
             Repeater {

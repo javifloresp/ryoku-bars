@@ -10,7 +10,14 @@ Item {
     property real from: 50
     // the music window already shows the volume
     property bool hushed: false
-    readonly property bool wanted: Levels.shown && !(hushed && Levels.kind === "volume")
+    // and what changed there is not told again when it closes; the last change can
+    // be heard a moment after
+    property int told: -1
+    function hush() { if (hushed || after.running) told = Levels.times; }
+    onHushedChanged: { if (!hushed) after.restart(); hush(); }
+    Timer { id: after; interval: 300 }
+    Connections { target: Levels; function onTimesChanged() { root.hush(); } }
+    readonly property bool wanted: Levels.shown && !(Levels.kind === "volume" && (hushed || after.running || told === Levels.times))
     readonly property alias moving: beat.running
     // there is something of it to see
     readonly property bool busy: wanted || come.value > 0
