@@ -5,7 +5,9 @@ DockLane 1.0 DockLane.qml
 EnBeat 1.0 EnBeat.qml
 EnBolt 1.0 EnBolt.qml
 singleton EnCall 1.0 EnCall.qml
+singleton EnFind 1.0 EnFind.qml
 EnGauge 1.0 EnGauge.qml
+EnHit 1.0 EnHit.qml
 singleton EnInk 1.0 EnInk.qml
 EnLine 1.0 EnLine.qml
 EnPress 1.0 EnPress.qml
@@ -21,6 +23,7 @@ MusicPage 1.0 MusicPage.qml
 NetPage 1.0 NetPage.qml
 Piece 1.0 Piece.qml
 singleton Prefs 1.0 Prefs.qml
+Seeker 1.0 Seeker.qml
 Spaces 1.0 Spaces.qml
 Stage 1.0 Stage.qml
 singleton Tune 1.0 Tune.qml
