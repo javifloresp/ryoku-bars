@@ -125,7 +125,7 @@ FocusScope {
             return;
         }
         const n = windows.length, known = windows.map(w => Object.assign({ id: String(w.id) }, engine.windowInfo[String(w.id)]));
-        const can = known.filter(w => w.killable !== false), one = can.find(w => w.shared >= n);
+        const can = known.filter(w => w.killable !== false), all = count => known.every(w => w.shared === count);
         // Ryoku says why it cannot
         if (can.length === 0) {
             engine.requestKill(known[0].id);
@@ -135,11 +135,11 @@ FocusScope {
             tell("Aún no sé qué cerraría");
             return;
         }
-        const text = r.providerId !== "apps" ? one.shared > 1 ? "sus " + one.shared + " ventanas" : "la ventana"
-            : one ? "todo " + r.title + (one.shared > n ? " (" + one.shared + " ventanas)" : "")
-            : can.length === n ? "todo " + r.title : can.length + " de " + n + " ventanas";
+        // «shared» counts the windows of other apps too, and not which ones
+        const text = can.length < n ? can.length + " de " + n + " ventanas" : r.providerId !== "apps" ? all(1) ? "la ventana" : "esta y quizá otras ventanas"
+            : all(1) || all(n) ? "todo " + r.title : r.title + " y quizá otras ventanas";
         armedAt = Date.now();
-        armed = { ids: one ? [one.id] : can.map(w => w.id), text: "Otra vez: cierra " + text };
+        armed = { ids: (all(n) ? can.slice(0, 1) : can).map(w => w.id), text: "Otra vez: cierra " + text };
         disarm.restart();
     }
     function tell(text) { flash = text; wipe.restart(); }
