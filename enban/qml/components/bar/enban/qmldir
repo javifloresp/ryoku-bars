@@ -2,6 +2,8 @@ Bar 1.0 Bar.qml
 DayPage 1.0 DayPage.qml
 Disc 1.0 Disc.qml
 DockLane 1.0 DockLane.qml
+EnBeat 1.0 EnBeat.qml
+EnBolt 1.0 EnBolt.qml
 singleton EnCall 1.0 EnCall.qml
 EnGauge 1.0 EnGauge.qml
 singleton EnInk 1.0 EnInk.qml
@@ -10,8 +12,10 @@ EnPress 1.0 EnPress.qml
 EnPull 1.0 EnPull.qml
 EnRound 1.0 EnRound.qml
 EnSpring 1.0 EnSpring.qml
+EnSwitch 1.0 EnSwitch.qml
 EnTag 1.0 EnTag.qml
 EnText 1.0 EnText.qml
+EnTuner 1.0 EnTuner.qml
 Main 1.0 Main.qml
 MusicPage 1.0 MusicPage.qml
 NetPage 1.0 NetPage.qml
