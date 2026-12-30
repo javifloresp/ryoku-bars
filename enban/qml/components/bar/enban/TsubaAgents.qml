@@ -11,7 +11,7 @@ Singleton {
 
     property var data: null
     readonly property bool present: data !== null
-    readonly property var agents: data && Array.isArray(data.agentes) ? data.agentes : []
+    readonly property var agents: data && Array.isArray(data.agentes) ? data.agentes.filter(a => a) : []
     // an error needs you as much as a question does
     readonly property var waiting: agents.filter(a => a.estado === "espera" || a.estado === "error")
     readonly property var working: agents.filter(a => a.estado === "trabaja")

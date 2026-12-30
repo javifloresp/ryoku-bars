@@ -35,8 +35,8 @@ Row {
     readonly property int tight: {
         const word = t => t.implicitWidth + 6, pane = l => { const w = l.filter(n => n > 0); return w.length > 0 ? w.reduce((a, b) => a + b, 8) : 0; };
         const plain = 30, told = 38 - 6;
-        const wide = level => pane(Prefs.s.showSystem ? [cpu, gpu, mem].filter(m => m !== gpu || gpu.has).map(m => level > 4 ? plain : 41 + Math.max(two.width, m.figure.implicitWidth)) : [])
-            + pane([claude.has ? told + word(used) + (level < 2 ? word(span) : 0) : 0,
+        const wide = level => pane(Prefs.s.showSystem ? [cpu, gpu, mem].filter(m => m !== gpu || gpu.has).map(m => level > 4 ? plain : 41 + full.implicitWidth) : [])
+            + pane([claude.has ? told + full.implicitWidth + 6 + (level < 2 ? word(span) : 0) : 0,
                 tsuba.has ? (tsuba.calls + tsuba.busy === 0 ? plain : told + (tsuba.calls > 0 ? word(level < 2 ? callsLong : callsShort) : 0) + (tsuba.busy > 0 ? word(level < 2 ? busyLong : busyShort) : 0)) : 0])
             + pane([weather.has && level < 3 ? told + word(degrees) : 0])
             + pane([plain, bluetooth.has && level < 4 ? plain : 0, Prefs.s.showNetwork ? (level < 1 ? told + 6 + ssid.width : plain) : 0])
@@ -72,6 +72,8 @@ Row {
     }
     component Word: EnText { font.pixelSize: 12; font.weight: Font.DemiBold; font.features: { "tnum": 1 } }
     TextMetrics { id: two; font.family: EnInk.sans; font.pixelSize: 12; font.weight: Font.DemiBold; text: "00%" }
+    // counted for the room even when it is less, so a figure that grows moves nothing
+    Word { id: full; visible: false; text: "100%" }
 
     EnPane {
         id: machine
