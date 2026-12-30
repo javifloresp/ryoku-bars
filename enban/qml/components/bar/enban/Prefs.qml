@@ -4,35 +4,54 @@ import Quickshell
 import Quickshell.Io
 import Lithic
 
-// Enban's settings. It follows the file as it changes.
+// Enban's settings. It follows the file as it changes; what the file does not say,
+// or says wrong, is as it comes.
 Singleton {
-    readonly property alias s: store
-    readonly property real k: store.speed === "slow" ? 1.4 : store.speed === "fast" ? 0.7 : 1
+    id: root
+    readonly property QtObject s: QtObject {
+        // "night" or "wall"
+        property string ink: root.said("ink", "wall")
+        property string speed: root.said("speed", "normal")
+        property bool clock24: root.said("clock24", false)
+        // a touch past the end when it opens or travels
+        property bool bounce: root.said("bounce", true)
+        property bool showApps: root.said("showApps", true)
+        // the record on the desktop: from the left edge, from the bar, and its size,
+        // kept where it fits
+        property real discSize: root.within(root.said("discSize", 150), 90, 220)
+        property real discX: root.within(root.said("discX", 34), root.rays, root.wide - discSize - root.rays)
+        property real discY: root.within(root.said("discY", 34), root.rays, root.tall - discSize - root.rays)
+        // the water that follows the sound at the sides of the dock
+        property bool waves: root.said("waves", true)
+    }
+    readonly property real k: s.speed === "slow" ? 1.4 : s.speed === "fast" ? 0.7 : 1
     // the desktop asks for less motion
     readonly property bool calm: Lithic.duration(100) <= 0
 
-    function ms(value) { return Lithic.duration(value) * k; }
+    // what the longest ray takes around the record
+    readonly property real rays: Math.ceil(s.discSize * 26 / 168)
+    // The room for the record on the smallest screen, under the bar. Past 725 the
+    // surface that carries it to the window would cut it as it bounces.
+    readonly property var screens: Array.from(Quickshell.screens).filter(s => s.width > 0)
+    readonly property real wide: Math.min(...screens.map(s => s.width))
+    readonly property real tall: Math.min(725, ...screens.map(s => s.height - 40))
 
+    function ms(value) { return Lithic.duration(value) * k; }
+    function within(value, least, most) { return Math.max(least, Math.min(most, value)); }
+    function said(key, normal) { return typeof file[key] === typeof normal ? file[key] : normal; }
+
+    property var file: ({})
     FileView {
         path: Quickshell.env("HOME") + "/.config/ryoku/subshells/enban/settings.json"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        adapter: JsonAdapter {
-            id: store
-            // "night" or "wall"
-            property string ink: "wall"
-            property string speed: "normal"
-            property bool clock24: false
-            // a touch past the end when it opens or travels
-            property bool bounce: true
-            property bool showApps: true
-            // the record on the desktop: from the left edge, from the bar, and its size
-            property real discX: 34
-            property real discY: 34
-            property real discSize: 150
-            // the water that follows the sound at the sides of the dock
-            property bool waves: true
+        onLoadFailed: root.file = {}
+        // half written, it waits for the rest
+        onLoaded: {
+            try {
+                root.file = JSON.parse(text()) || {};
+            } catch (e) {}
         }
     }
 }

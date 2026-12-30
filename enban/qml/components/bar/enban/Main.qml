@@ -37,7 +37,7 @@ Item {
         id: desk
         anchors { top: true; left: true }
         // room for the rays around it
-        readonly property real room: 24
+        readonly property real room: Prefs.rays
         margins { left: Prefs.s.discX - room; top: bar.height + Prefs.s.discY - room }
         implicitWidth: Prefs.s.discSize + room * 2
         implicitHeight: implicitWidth

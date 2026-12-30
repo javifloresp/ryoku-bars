@@ -1,0 +1,56 @@
+# Enban 円盤
+
+A record on the desktop that turns with your music and becomes a window, for [Ryoku](https://github.com/Ryoku-dev/ryoku). The interface is in Spanish.
+
+- **The strip along the top.** Workspaces with the icons of their apps and the song on the left, the time in the middle, the network on the right. Press the song, the time or the network to open its section.
+- **The record.** It lies on the desktop, under your windows, with the cover of what plays. It turns with the music and its rays follow the sound. Press it and it becomes the music window; close the window and it goes back to its place.
+- **One window for everything.** From one section to another it does not close and open: it travels there and changes size, and the record leaves it on the way.
+- **Water at the sides of the dock.** Low waves follow the sound under your windows, and presses go through them. They are there only while the dock is up.
+- **Change your mind halfway.** Everything moves on springs that keep their speed, so opening, changing and closing bend instead of starting over.
+- **In silence nothing is drawn.** Paused, or with nobody looking, it only redraws when a reading changes. With reduced motion on in Ryoku nothing turns or bounces.
+
+## The sections
+
+- **Music:** the cover, the progress, the controls, the volume and a ten-band equalizer with eight presets. Choose one and a bolt crosses the bands, which jump as it goes by.
+- **The day:** the month, with the next 24 hours of weather in orbit around the clock.
+- **The network:** the connection in the middle and what is known of it around it; the Bluetooth devices that are connected, on the other side. It only shows them: it does not connect or disconnect anything.
+
+Tab and Shift+Tab go from one to the next, and Esc closes. In the music, Space pauses, the left and right arrows change the song, and up and down the volume. In the day, left and right change the month and Home goes back to today. In the network, they go between the network and Bluetooth.
+
+The equalizer is Ryoku's own, `ryoku-eq`, so it changes the sound of the whole computer, and stays as you left it if you change bars.
+
+## Install
+
+```sh
+cd ryoku-bars/enban
+ryostore test .
+ryoku-shell shells apply enban enban-default
+```
+
+The launcher, the notices and the volume are Ryoku's.
+
+## Commands
+
+`ryoku-shell ipc call enban panel music` opens or closes a section: `music`, `day` or `net`.
+
+## Settings
+
+Ryoku Settings → Desktop → Subshell settings → Enban: colour (the wallpaper's or a night blue), speed, the bounce, a 24-hour clock, the icons in the workspaces, the size of the record and where it lies, and the water beside the dock.
+
+The record always stays whole on the screen: if the place you choose does not fit, it stops at the nearest one that does. With several screens, the smallest one decides.
+
+## Shaders
+
+If you change `bolt.frag`, `thread.frag` or `waves.frag`, compile it again:
+
+```sh
+/usr/lib/qt6/bin/qsb --glsl "100 es,120,150,300 es" --hlsl 50 --msl 12 -o waves.frag.qsb waves.frag
+```
+
+## Credits
+
+The idea of a record that becomes a window, and of one window that travels, comes from [Serpantinum](https://github.com/ilyamiro/serpantinum) by ilyamiro; the code is its own.
+
+## License
+
+The code is GPL-3.0.

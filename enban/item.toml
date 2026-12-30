@@ -1,0 +1,35 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "enban"
+name = "Enban"
+version = "0.1.0"
+summary = "Un disco en el escritorio gira con tu música y se vuelve una ventana que viaja de una sección a otra."
+description = "Enban pone una franja arriba con tus escritorios, la canción, la hora y la red, y un disco en el escritorio con la carátula de lo que suena. Al presionarlo se vuelve la ventana de música, con controles, volumen y ecualizador. La misma ventana viaja a la hora, con el mes y el clima en órbita, y a la red. A los lados del dock, unas ondas siguen el sonido."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "music", "equalizer", "calendar"]
+origin = "ryoku-original"
+ryoku = "2.1"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen, lo silencia y ajusta el ecualizador de todo el equipo cuando los usas en la ventana de música."
+commands = "Corre ryoku-eq, el ecualizador de Ryoku: al cambiar una banda, elegir un ajuste, encenderlo o apagarlo; también al arrancar, para recuperar el que dejaste, y al cambiar la salida de sonido."
+
+[shell]
+entry = "qml/components/bar/enban/Main.qml"
+standaloneBar = true
+frameHost = "each"
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "enban-default"
+name = "Enban"
+file = "data/presets/enban-default.json"
+
+[[provides.settings]]
+id = "enban-settings"
+name = "Enban"
+file = "data/settings/enban-settings.json"
