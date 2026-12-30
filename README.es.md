@@ -33,6 +33,7 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 | [**Tsuki**](tsuki/) 月 | Un agujero negro en medio del borde, con los módulos en islas a cada lado | En Hyprland, Ryoku 2.1 |
 | [**Shoji**](shoji/) 障子 | Una celosía de madera y papel que se enciende con la música | En Hyprland, Ryoku 2.1 |
 | [**Awa**](awa/) 泡 | Tres píldoras sueltas; la del centro crece y se vuelve una ventana | Nueva, para Ryoku 2.1 |
+| [**Enban**](enban/) 円盤 | Un disco en el escritorio que se vuelve ventana y viaja por la barra | Nueva, para Ryoku 2.1 |
 
 **Nami** deja casi vacío el borde de arriba. Haz clic en una isla y su panel crece desde ella.
 
@@ -125,6 +126,17 @@ En este repo guardo las barras que hago para [Ryoku](https://github.com/Ryoku-de
 - **El lanzador, los avisos y el volumen** también salen de ella.
 - **También trae** la paleta «Awa Espuma».
 
+<img src="docs/media/enban-bar.png" alt="Enban: una franja transparente con los escritorios y la canción, la hora y las señas de sus secciones" width="100%" />
+
+<img src="docs/media/enban-music.png" alt="Enban abierta en la música: el disco con sus rayos, los controles, el volumen y el ecualizador" width="60%" />
+
+**Enban** es disco en japonés. Un disco gira en el escritorio con tu música; presiónalo y se vuelve una ventana.
+
+- **Una sola ventana.** Viaja de una sección a otra, en vez de cerrarse y abrirse.
+- **Música.** El disco, los controles y un ecualizador de diez bandas para todo el equipo.
+- **Lo demás.** El día con su clima, el equipo, Claude, Tsuba, la red, los avisos, los fondos y el encendido.
+- **También trae** lanzador, avisos, volumen y ondas a los lados del dock.
+
 ## // Instalar
 
 Necesitas Ryoku 2.0 o posterior con Hyprland.
@@ -136,7 +148,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-Para otra barra, usa su nombre, como `kizami`, `emaki`, `tsuki`, `shoji` o `awa`, en vez de `nami` en las últimas tres líneas.
+Para otra barra, usa su nombre, como `kizami`, `emaki`, `tsuki`, `shoji`, `awa` o `enban`, en vez de `nami` en las últimas tres líneas.
 
 Para volver: `ryoku-shell barstyle <nombre>`. Para actualizar: `git pull` y otra vez `ryostore test .`.
 
@@ -160,6 +172,8 @@ Emaki, Tsuki y Shoji también los tienen, cada una con su nombre. Suman el panel
 
 Awa solo tiene `panel`: `home`, `music`, `tsuba`, `claude`, `system`, `notices`, `net` y `center`.
 
+Enban también: `music`, `day`, `system`, `claude`, `tsuba`, `net`, `notices`, `walls` y `power`.
+
 ## // Ajustes
 
 En Ryoku Settings → Desktop → Subshell settings → Nami: tamaño y redondez de las islas, opacidad, velocidad y rebote,
@@ -175,11 +189,13 @@ En Subshell settings → Shoji: el papel (con el fondo, washi o farol), la veloc
 
 En Subshell settings → Awa: el color, la velocidad, el rebote, el tamaño de las píldoras y qué muestran.
 
+En Subshell settings → Enban: el color, la velocidad, el rebote, qué muestra la barra, el disco y las ondas.
+
 ## // Qué toca
 
 - Nami captura con `grim` la franja detrás de la barra para elegir el color de las barras de audio. La imagen no se guarda.
 - Leen los discos con `lsblk`, y los montan con `udisksctl` cuando lo pides. Nami también los desmonta.
-- Muestran y descartan notificaciones, y cambian el volumen. Nami y Awa también cambian la red y el Bluetooth.
+- Muestran y descartan notificaciones, y cambian el volumen. Nami y Awa también cambian la red y el Bluetooth; Enban, el Bluetooth, el ecualizador y el fondo.
 - El consumo de Claude solo sale con el plugin `claude-uso`, que no viene incluido.
 
 ## // Arte y licencia
