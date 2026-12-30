@@ -1,4 +1,5 @@
 Bar 1.0 Bar.qml
+Cards 1.0 Cards.qml
 DayPage 1.0 DayPage.qml
 Disc 1.0 Disc.qml
 DockLane 1.0 DockLane.qml
@@ -16,9 +17,15 @@ EnSwitch 1.0 EnSwitch.qml
 EnTag 1.0 EnTag.qml
 EnText 1.0 EnText.qml
 EnTuner 1.0 EnTuner.qml
+LevelPill 1.0 LevelPill.qml
+singleton Levels 1.0 Levels.qml
 Main 1.0 Main.qml
 MusicPage 1.0 MusicPage.qml
 NetPage 1.0 NetPage.qml
+NoticeCard 1.0 NoticeCard.qml
+NoticeFace 1.0 NoticeFace.qml
+singleton Notices 1.0 Notices.qml
+NoticesPage 1.0 NoticesPage.qml
 Piece 1.0 Piece.qml
 singleton Prefs 1.0 Prefs.qml
 Spaces 1.0 Spaces.qml

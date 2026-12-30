@@ -12,8 +12,9 @@ Item {
     id: root
     property real roomWide: 2560
     property real barTall: 40
-    // what was pressed for the day and the network, in the coordinates of the screen
+    // what was pressed for the day, the notices and the network, in the coordinates of the screen
     property rect dayFrom: Qt.rect(roomWide / 2 - 45, 5, 90, 30)
+    property rect noticesFrom: Qt.rect(roomWide - 260, 5, 40, 30)
     property rect netFrom: Qt.rect(roomWide - 200, 5, 120, 30)
     // there are windows over the record on the desktop
     property bool covered: false
@@ -27,10 +28,10 @@ Item {
     readonly property string section: open ? at : ""
     // A page has its springs, in the order they come, and takes its keys. If it
     // wants, it also has lead(late), to come in its own way; loose, springs that
-    // do not come and go with it; and stirred, to ask for the clock.
-    readonly property var sheets: ({ music: music, day: day, net: net })
+    // do not come and go with it; stirred, to ask for the clock; and done, to close.
+    readonly property var sheets: ({ music: music, day: day, notices: notices, net: net })
     // as they are along the bar, which is how Tab goes
-    readonly property var order: ["music", "day", "net"]
+    readonly property var order: ["music", "day", "notices", "net"]
     readonly property Item page: sheets[at]
     readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
@@ -52,10 +53,11 @@ Item {
     // which hides it, or the sign in the bar
     function origin(key) {
         const s = restSize - 6;
-        return ({ music: Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s), day: dayFrom, net: netFrom })[key];
+        return ({ music: Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s), day: dayFrom, notices: noticesFrom, net: netFrom })[key];
     }
     readonly property rect reach: open ? goal(at) : Qt.rect(0, 0, 0, 0)
     onDayFromChanged: aim()
+    onNoticesFromChanged: aim()
     onNetFromChanged: aim()
     onRestChanged: aim()
     onRestSizeChanged: aim()
@@ -134,9 +136,13 @@ Item {
         warm.to = at === "music" ? 1 : 0;
         if (held)
             aloft = true;
-        beat.start();
+        // closed, a sign of the bar may move or grow: there is nothing to see go
+        if (!open && !aloft && full.value === 0)
+            own.forEach(s => { s.wait = 0; s.snap(); });
+        else
+            beat.start();
     }
-    Component.onCompleted: { ready = true; aim(); pages.forEach(p => { if (p.stirred) p.stirred.connect(() => beat.start()); }); own.forEach(s => { s.wait = 0; s.snap(); }); }
+    Component.onCompleted: { ready = true; aim(); pages.forEach(p => { if (p.stirred) p.stirred.connect(() => beat.start()); if (p.done) p.done.connect(() => close()); }); own.forEach(s => { s.wait = 0; s.snap(); }); }
 
     // The record is on two surfaces: this one while it moves, and the desktop's
     // when it rests. One is up before the other goes, so it never blinks.
@@ -200,6 +206,7 @@ Item {
         // held by its corner beside the record; the others, by their middle
         MusicPage { id: music; objectName: "música"; live: root.open && root.at === "music"; enabled: live; width: implicitWidth; height: implicitHeight }
         DayPage { id: day; objectName: "día"; live: root.open && root.at === "day"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        NoticesPage { id: notices; objectName: "avisos"; live: root.open && root.at === "notices"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NetPage { id: net; objectName: "red"; live: root.open && root.at === "net"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
     }
 

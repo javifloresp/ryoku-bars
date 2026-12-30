@@ -4,14 +4,16 @@ import Quickshell.Widgets
 import shell.services as Ryoku
 import Lithic
 
-// The strip along the top: workspaces and the song, the time, and the network.
+// The strip along the top: workspaces and the song, the time, the notices and
+// the network.
 Rectangle {
     id: root
     property string screenName: ""
     property string section: ""
     signal asked(string key)
-    // where the windows of the day and the network come out of
+    // where the windows of the day, the notices and the network come out of
     readonly property rect dayRect: Qt.rect(dayKey.x, dayKey.y, dayKey.width, dayKey.height)
+    readonly property rect noticesRect: Qt.rect(right.x + bellKey.x, right.y + bellKey.y, bellKey.width, bellKey.height)
     readonly property rect netRect: Qt.rect(right.x + netKey.x, right.y + netKey.y, netKey.width, netKey.height)
     height: 40
     color: EnInk.ground
@@ -89,6 +91,17 @@ Rectangle {
         x: parent.width - width - 8
         y: 5
         spacing: 8
+        Key {
+            id: bellKey
+            objectName: "seña-avisos"
+            // the ones that came since the last look
+            readonly property int fresh: Array.from(Ryoku.Notifs.inbox || Ryoku.Notifs.history || []).filter(n => (Number((Ryoku.Notifs.arrivalMs || {})[n.id]) || 0) > Ryoku.Notifs.seenMs).length
+            readonly property bool dnd: Ryoku.Toggles.dnd === true
+            on: root.section === "notices"
+            onPressed: root.asked("notices")
+            Glyph { anchors.verticalCenter: parent.verticalCenter; name: bellKey.dnd ? "notifications_off" : "notifications"; size: 17; filled: bellKey.fresh > 0; ink: bellKey.dnd ? EnInk.fg3 : bellKey.fresh > 0 ? EnInk.sel : EnInk.fg2 }
+            EnText { objectName: "pendientes"; anchors.verticalCenter: parent.verticalCenter; visible: bellKey.fresh > 0; font.weight: Font.DemiBold; font.features: { "tnum": 1 }; text: bellKey.fresh > 99 ? "99+" : bellKey.fresh }
+        }
         Key {
             id: netKey
             objectName: "seña-red"
