@@ -4,8 +4,8 @@ import Quickshell.Wayland
 import shell.services as Ryoku
 import Ryoku.Ui.Singletons
 
-// Enban: a strip along the top, a record on the desktop, and one window that goes
-// to whatever is asked for. None of the surfaces changes size while it moves.
+// Enban: a strip along the top, a record on the desktop, one window that goes to
+// whatever is asked for, and the notices on the right. None of the surfaces changes size while it moves.
 Item {
     id: root
     required property var modelData
@@ -81,6 +81,16 @@ Item {
         WlrLayershell.namespace: "enban-bar"
         Bar { id: bar; width: parent.width; screenName: root.screenName; section: stage.section; onAsked: key => stage.ask(key) }
     }
+    // the place where one notice takes its press
+    component Hole: Region {
+        property int i
+        readonly property rect r: cards.reach[i] || Qt.rect(0, 0, 0, 0)
+        x: r.x
+        y: r.y
+        width: r.width
+        height: r.height
+    }
+
     // hears the press outside that closes the window; it comes and goes only when
     // nothing moves
     Surface {
@@ -107,9 +117,62 @@ Item {
             roomWide: root.modelData.width
             barTall: bar.height
             dayFrom: bar.dayRect
+            noticesFrom: bar.noticesRect
             netFrom: bar.netRect
             covered: root.covered
             onMovingChanged: if (!moving) outside.visible = open
+        }
+    }
+    // What shows over everything, a full-screen window too. There it is only up while
+    // it has something to say, so the window has the screen for itself; and it is
+    // taken down a while after the last frame, because Qt crashes if a surface goes
+    // with something still on its way to it.
+    component Above: Surface {
+        id: above
+        property bool busy: false
+        readonly property bool needed: busy || Wm.outputHasFullscreen(root.screenName) !== true
+        property bool up: true
+        onNeededChanged: if (needed) { rest.stop(); up = true; } else rest.restart()
+        property Timer rest: Timer { interval: 500; onTriggered: above.up = false }
+        visible: up
+        WlrLayershell.layer: WlrLayer.Overlay
+    }
+    Above {
+        busy: cards.busy
+        anchors { top: true; right: true }
+        // room for the column at the side of an open window
+        implicitWidth: Math.min(root.modelData.width, 1060)
+        implicitHeight: root.modelData.height
+        WlrLayershell.namespace: "enban-notices"
+        mask: Region {
+            Hole { i: 0 } Hole { i: 1 } Hole { i: 2 } Hole { i: 3 } Hole { i: 4 } Hole { i: 5 } Hole { i: 6 } Hole { i: 7 }
+        }
+        Cards {
+            id: cards
+            // what the surface asks for, not what it has: it takes its size as the
+            // first card makes it come up, and that card is already being placed
+            width: Math.min(root.modelData.width, 1060)
+            height: root.modelData.height
+            screenName: root.screenName
+            from: bar.height + 10
+            until: height - 60
+            avoid: stage.open ? Qt.rect(stage.reach.x - root.modelData.width + width, stage.reach.y, stage.reach.width, stage.reach.height) : Qt.rect(0, 0, 0, 0)
+        }
+    }
+    // the volume, the microphone and the brightness, for a moment; no press is for it
+    Above {
+        busy: pill.busy
+        anchors { top: true }
+        implicitWidth: pill.width + 40
+        implicitHeight: stage.needTall + 70
+        WlrLayershell.namespace: "enban-level"
+        mask: Region {}
+        LevelPill {
+            id: pill
+            x: 20
+            from: bar.height + 10
+            hushed: stage.section === "music"
+            avoid: stage.open ? Qt.rect(stage.reach.x - (root.modelData.width - width) / 2 + x, stage.reach.y, stage.reach.width, stage.reach.height) : Qt.rect(0, 0, 0, 0)
         }
     }
 }
