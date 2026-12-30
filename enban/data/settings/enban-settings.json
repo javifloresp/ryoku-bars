@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Enban",
+      "icon": "album",
+      "sections": [
+        {
+          "id": "look",
+          "title": "Barra y ventana"
+        },
+        {
+          "id": "disc",
+          "title": "Disco del escritorio"
+        },
+        {
+          "id": "sound",
+          "title": "Sonido"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ink",
+          "section": "look",
+          "label": "Color",
+          "control": "segmented",
+          "key": "ink",
+          "options": [
+            {
+              "label": "Con el fondo",
+              "value": "wall"
+            },
+            {
+              "label": "Noche",
+              "value": "night"
+            }
+          ],
+          "default": "wall"
+        },
+        {
+          "id": "speed",
+          "section": "look",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ],
+          "default": "normal"
+        },
+        {
+          "id": "bounce",
+          "section": "look",
+          "label": "Rebote al abrir y cambiar",
+          "control": "toggle",
+          "key": "bounce",
+          "default": true
+        },
+        {
+          "id": "clock24",
+          "section": "look",
+          "label": "Hora de 24 horas",
+          "control": "toggle",
+          "key": "clock24",
+          "default": false
+        },
+        {
+          "id": "showApps",
+          "section": "look",
+          "label": "Íconos de las apps en los escritorios",
+          "control": "toggle",
+          "key": "showApps",
+          "default": true
+        },
+        {
+          "id": "discSize",
+          "section": "disc",
+          "label": "Tamaño",
+          "control": "slider",
+          "key": "discSize",
+          "min": 90,
+          "max": 220,
+          "step": 10,
+          "unit": "px",
+          "default": 150
+        },
+        {
+          "id": "discX",
+          "section": "disc",
+          "label": "Distancia del borde izquierdo",
+          "control": "slider",
+          "key": "discX",
+          "min": 14,
+          "max": 2400,
+          "step": 2,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "id": "discY",
+          "section": "disc",
+          "label": "Distancia de la barra",
+          "control": "slider",
+          "key": "discY",
+          "min": 14,
+          "max": 480,
+          "step": 2,
+          "unit": "px",
+          "default": 34
+        },
+        {
+          "id": "waves",
+          "section": "sound",
+          "label": "Ondas a los lados del dock",
+          "control": "toggle",
+          "key": "waves",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

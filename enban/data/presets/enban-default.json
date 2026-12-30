@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "enban",
+    "launcher": "",
+    "notification": "",
+    "osd": ""
+  },
+  "settings": {}
+}
