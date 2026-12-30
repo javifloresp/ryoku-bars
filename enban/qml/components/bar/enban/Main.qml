@@ -55,6 +55,16 @@ Item {
             TapHandler { onTapped: stage.ask("music") }
         }
     }
+    // under the windows, and every press goes through it
+    Surface {
+        visible: Prefs.s.waves
+        anchors { left: true; right: true; bottom: true }
+        implicitHeight: waves.implicitHeight
+        WlrLayershell.layer: WlrLayer.Bottom
+        WlrLayershell.namespace: "enban-waves"
+        mask: Region {}
+        Waves { id: waves; anchors.fill: parent; screenName: root.screenName }
+    }
     Surface {
         anchors { top: true; left: true; right: true }
         implicitHeight: bar.height

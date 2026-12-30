@@ -31,6 +31,8 @@ Singleton {
             property real discX: 34
             property real discY: 34
             property real discSize: 150
+            // the water that follows the sound at the sides of the dock
+            property bool waves: true
         }
     }
 }
