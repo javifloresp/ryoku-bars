@@ -12,6 +12,8 @@ Singleton {
         // "night" or "wall"
         property string ink: root.said("ink", "wall")
         property string speed: root.said("speed", "normal")
+        // how much ground the bar has: 0 none, 100 solid
+        property real barOpacity: root.within(root.said("barOpacity", 40), 0, 100)
         property bool clock24: root.said("clock24", false)
         // a touch past the end when it opens or travels
         property bool bounce: root.said("bounce", true)
