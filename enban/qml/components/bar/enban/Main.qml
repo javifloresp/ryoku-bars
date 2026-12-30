@@ -138,8 +138,8 @@ Item {
     Above {
         busy: cards.busy
         anchors { top: true; right: true }
-        // room for the column at the side of an open window
-        implicitWidth: Math.min(root.modelData.width, 1060)
+        // as wide as the screen: the column goes to the side of whatever is open
+        implicitWidth: root.modelData.width
         implicitHeight: root.modelData.height
         WlrLayershell.namespace: "enban-notices"
         mask: Region {
@@ -149,7 +149,7 @@ Item {
             id: cards
             // what the surface asks for, not what it has: it takes its size as the
             // first card makes it come up, and that card is already being placed
-            width: Math.min(root.modelData.width, 1060)
+            width: root.modelData.width
             height: root.modelData.height
             screenName: root.screenName
             from: bar.height + 10

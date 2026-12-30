@@ -29,10 +29,10 @@ Item {
     // A page has its springs, in the order they come, and takes its keys. If it
     // wants, it also has lead(late), to come in its own way; loose, springs that
     // do not come and go with it; stirred, to ask for the clock; and done, to close.
-    readonly property var sheets: ({ music: music, day: day, notices: notices, net: net })
-    // as they are along the bar, which is how Tab goes; a section without its page
-    // yet does not open
-    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"].filter(key => sheets[key])
+    readonly property var sheets: ({ music: music, day: day, system: system, claude: claude, tsuba: tsuba, net: net, notices: notices, power: power })
+    // as they are along the bar, which is how Tab goes; it passes over the ones that
+    // have no sign there
+    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"]
     readonly property Item page: sheets[at]
     readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
@@ -45,7 +45,7 @@ Item {
     readonly property point rest: Qt.point(Prefs.s.discX + restSize / 2, barTall + Prefs.s.discY + restSize / 2)
 
     function goal(key) {
-        const p = sheets[key], o = origin(key);
+        const p = sheets[key], o = held;
         // the music keeps to its corner wherever the record is; the rest, under its sign
         const x = key === "music" ? gap : Math.max(gap, Math.min(roomWide - p.implicitWidth - gap, o.x + o.width / 2 - p.implicitWidth / 2));
         return Qt.rect(Math.round(x), barTall + gap, p.implicitWidth, p.implicitHeight);
@@ -56,13 +56,17 @@ Item {
         const s = restSize - 6;
         if (key === "music" && via === "")
             return Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s);
-        // asked from outside, its sign may not show
-        return signs[via] || signs[key] || Qt.rect(roomWide - 200, 5, 120, 30);
+        // a sign that went away meanwhile: back to where it was
+        return signs[via || key] || held;
     }
     readonly property rect reach: open ? goal(at) : Qt.rect(0, 0, 0, 0)
-    // the signs move with what they say; only the place of this one matters
+    // The signs move with what they say. The window stays under where its own was
+    // when it was pressed, and looks for it again to go back.
+    property rect held: Qt.rect(roomWide - 200, 5, 120, 30)
     readonly property rect from: origin(at)
-    onFromChanged: aim()
+    onFromChanged: if (!open) aim()
+    // another screen under it: that place is no more
+    onRoomWideChanged: Qt.callLater(() => { root.held = root.signs[root.via || root.at] || Qt.rect(root.roomWide - 200, 5, 120, 30); root.aim(); })
     onRestChanged: aim()
     onRestSizeChanged: aim()
 
@@ -91,6 +95,8 @@ Item {
             return;
         }
         const from = at, away = full.value > 0.02, stays = open && from === key;
+        // asked from outside, its sign may not show
+        held = signs[other] || signs[key] || Qt.rect(roomWide - 200, 5, 120, 30);
         via = other;
         at = key;
         open = true;
@@ -115,7 +121,12 @@ Item {
         aim();
         keys.forceActiveFocus();
     }
-    function turn(by) { if (open) ask(order[(order.indexOf(at) + by + order.length) % order.length]); }
+    function turn(by) {
+        if (!open)
+            return;
+        const there = order.filter(key => key === at || key === "music" || signs[key]);
+        ask(there[(there.indexOf(at) + by + there.length) % there.length]);
+    }
     function close() {
         if (!open)
             return;
@@ -226,7 +237,11 @@ Item {
         MusicPage { id: music; objectName: "música"; live: root.open && root.at === "music"; enabled: live; width: implicitWidth; height: implicitHeight }
         DayPage { id: day; objectName: "día"; live: root.open && root.at === "day"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NoticesPage { id: notices; objectName: "avisos"; live: root.open && root.at === "notices"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        SystemPage { id: system; objectName: "equipo"; live: root.open && root.at === "system"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        ClaudePage { id: claude; objectName: "claude"; live: root.open && root.at === "claude"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        TsubaPage { id: tsuba; objectName: "tsuba"; live: root.open && root.at === "tsuba"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NetPage { id: net; objectName: "red"; live: root.open && root.at === "net"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        PowerPage { id: power; objectName: "encendido"; live: root.open && root.at === "power"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
     }
 
     Disc {

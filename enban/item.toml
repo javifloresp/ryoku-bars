@@ -4,7 +4,7 @@ id = "enban"
 name = "Enban"
 version = "0.1.0"
 summary = "Un disco en el escritorio gira con tu música y se vuelve una ventana que viaja de una sección a otra."
-description = "Enban pone una franja arriba con tus escritorios, la canción, la hora y la red, y un disco en el escritorio con la carátula de lo que suena. Al presionarlo se vuelve la ventana de música, con controles, volumen y ecualizador. La misma ventana viaja a la hora, con el mes y el clima en órbita, a los avisos y a la red. El lanzador sube desde abajo. A los lados del dock, unas ondas siguen el sonido."
+description = "Enban pone una franja arriba con tus escritorios, la canción, la hora y, a la derecha, el equipo, el consumo de Claude, tus agentes de Tsuba, el clima, el volumen, Bluetooth, la red, los avisos y el encendido, y un disco en el escritorio con la carátula de lo que suena. Al presionarlo se vuelve la ventana de música, con controles, volumen y ecualizador. La misma ventana viaja a la hora, con el mes y el clima en órbita, y a cada una de las demás secciones. El lanzador sube desde abajo. A los lados del dock, unas ondas siguen el sonido."
 license = "GPL-3.0-or-later"
 authors = ["Javier Flores"]
 tags = ["subshell", "bar", "music", "equalizer", "calendar"]
@@ -14,8 +14,8 @@ preview = "preview.webp"
 screenshots = []
 
 [access]
-settings = "Cambia el volumen, lo silencia y ajusta el ecualizador de todo el equipo cuando los usas en la ventana de música; prende y apaga el modo no molestar."
-commands = "Corre ryoku-eq, el ecualizador de Ryoku: al cambiar una banda, elegir un ajuste, encenderlo o apagarlo; también al arrancar, para recuperar el que dejaste, y al cambiar la salida de sonido. Desde el lanzador abre las apps y corre los comandos que elijas, y cierra a la fuerza la app que confirmes dos veces."
+settings = "Cambia el volumen, lo silencia y ajusta el ecualizador de todo el equipo cuando los usas en la ventana de música; también desde la barra, donde puedes prender y apagar el Bluetooth y el modo no molestar."
+commands = "Bloquea, suspende, cierra la sesión, reinicia o apaga si lo pides; lee los discos con lsblk y los monta con udisksctl; lee cuánta memoria usa cada programa; lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que elijas. Corre ryoku-eq, el ecualizador de Ryoku: al cambiar una banda, elegir un ajuste, encenderlo o apagarlo; también al arrancar, para recuperar el que dejaste, y al cambiar la salida de sonido. Desde el lanzador abre las apps y corre los comandos que elijas, y cierra a la fuerza la app que confirmes dos veces."
 notifications = "Dibuja los avisos que llegan, muestra el historial y descarta los que indiques."
 
 [shell]

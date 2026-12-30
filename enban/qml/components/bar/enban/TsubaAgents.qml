@@ -34,7 +34,10 @@ Singleton {
         return m < 1 ? "ahora" : m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " h" : Math.floor(m / 1440) + " d";
     }
 
+    // a file that is not there cannot be watched: until Tsuba leaves it, it is looked for
+    Timer { interval: 20000; repeat: true; running: !root.present && Prefs.s.showTsuba; onTriggered: file.reload() }
     FileView {
+        id: file
         path: root.state + "/tsuba/agentes/ahora.json"
         watchChanges: true
         printErrors: false

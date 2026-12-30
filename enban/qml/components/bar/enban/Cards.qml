@@ -22,10 +22,13 @@ Item {
     property var reach: []
     readonly property var places: Array.from({ length: pool.count }, (_, i) => pool.itemAt(i)).filter(c => c)
 
-    readonly property real side: {
-        const rest = width - wide - gap;
-        return avoid.width > 0 && avoid.x < rest + wide && avoid.x + avoid.width > rest ? Math.max(gap, avoid.x - gap - wide) : rest;
-    }
+    readonly property real corner: width - wide - gap
+    readonly property bool met: avoid.width > 0 && avoid.x < corner + wide && avoid.x + avoid.width > corner
+    readonly property bool beside: avoid.x - gap - wide >= gap
+    readonly property real side: met && beside ? avoid.x - gap - wide : corner
+    // in a narrow screen there is no room beside it: they go under it
+    readonly property real start: met && !beside ? avoid.y + avoid.height + gap : from
+    onStartChanged: arrange()
     EnSpring { id: across }
     EnSpring { id: tail; grain: 0.004 }
     EnSpring { id: foot }
@@ -44,7 +47,7 @@ Item {
         for (const c of places)
             if (c.shown && !ids.includes(c.nid))
                 c.leave();
-        let y = root.from, fresh = 0, out = 0;
+        let y = root.start, fresh = 0, out = 0;
         const taken = [];
         for (const id of ids) {
             const said = Notices.said[id];
