@@ -29,10 +29,10 @@ Item {
     // A page has its springs, in the order they come, and takes its keys. If it
     // wants, it also has lead(late), to come in its own way; loose, springs that
     // do not come and go with it; stirred, to ask for the clock; and done, to close.
-    readonly property var sheets: ({ music: music, day: day, notices: notices, net: net })
-    // as they are along the bar, which is how Tab goes; a section without its page
-    // yet does not open
-    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"].filter(key => sheets[key])
+    readonly property var sheets: ({ music: music, day: day, system: system, claude: claude, tsuba: tsuba, net: net, notices: notices, power: power })
+    // as they are along the bar, which is how Tab goes; it passes over the ones that
+    // have no sign there
+    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"]
     readonly property Item page: sheets[at]
     readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
@@ -115,7 +115,12 @@ Item {
         aim();
         keys.forceActiveFocus();
     }
-    function turn(by) { if (open) ask(order[(order.indexOf(at) + by + order.length) % order.length]); }
+    function turn(by) {
+        if (!open)
+            return;
+        const there = order.filter(key => key === at || key === "music" || signs[key]);
+        ask(there[(there.indexOf(at) + by + there.length) % there.length]);
+    }
     function close() {
         if (!open)
             return;
@@ -226,7 +231,11 @@ Item {
         MusicPage { id: music; objectName: "música"; live: root.open && root.at === "music"; enabled: live; width: implicitWidth; height: implicitHeight }
         DayPage { id: day; objectName: "día"; live: root.open && root.at === "day"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NoticesPage { id: notices; objectName: "avisos"; live: root.open && root.at === "notices"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        SystemPage { id: system; objectName: "equipo"; live: root.open && root.at === "system"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        ClaudePage { id: claude; objectName: "claude"; live: root.open && root.at === "claude"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        TsubaPage { id: tsuba; objectName: "tsuba"; live: root.open && root.at === "tsuba"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NetPage { id: net; objectName: "red"; live: root.open && root.at === "net"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        PowerPage { id: power; objectName: "encendido"; live: root.open && root.at === "power"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
     }
 
     Disc {

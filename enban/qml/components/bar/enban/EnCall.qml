@@ -9,7 +9,7 @@ Singleton {
     signal panelAsked(string key)
     IpcHandler {
         target: "enban"
-        // music, day, notices or net; again to close it
+        // music, day, system, claude, tsuba, net, notices or power; again to close it
         function panel(key: string): void { root.panelAsked(key); }
     }
 }
