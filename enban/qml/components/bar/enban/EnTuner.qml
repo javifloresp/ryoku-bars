@@ -15,7 +15,11 @@ Item {
     readonly property var gains: Array.from({ length: 10 }, (_, i) => Number(eq.gains[i]) || 0)
     readonly property alias moving: beat.running
     // for the test
-    readonly property bool striking: boltA.alive || boltB.alive
+    readonly property bool striking: bolts.some(b => b.alive)
+    // enough for the ones that go out while another runs
+    readonly property var bolts: [boltA, boltB, boltC, boltD]
+    // the one the bands wait for
+    property EnBolt front: boltA
     readonly property var levels: Array.from({ length: bands.count }, (_, i) => bands.itemAt(i)).filter(b => b)
     readonly property real tall: 110
     implicitHeight: tall + 20
@@ -47,18 +51,21 @@ Item {
         }
         if (!bolt)
             return;
-        // the last bolt goes out by itself while this one runs
-        const next = boltA.alive ? boltB : boltA, last = next === boltA ? boltB : boltA;
-        last.drop();
+        // the last bolt goes out by itself while this one runs, in the place of the
+        // faintest of the others
+        const next = bolts.filter(b => b !== front).reduce((a, b) => b.fade < a.fade ? b : a);
+        front.drop();
+        front = next;
         next.strike((curve || gains).map(db => tall * (1 - part(db))));
         beat.start();
     }
     function follow() {
         let any = false;
         levels.forEach((b, i) => {
-            if (b.waiting || b.level.to === gains[i])
+            const to = b.held ? b.hand : gains[i];
+            if (b.waiting || b.level.to === to)
                 return;
-            b.level.send(gains[i], 0, b.held ? 0.1 : 0.32, 1);
+            b.level.send(to, 0, b.held ? 0.1 : 0.32, 1);
             any = true;
         });
         if (!live)
@@ -68,8 +75,7 @@ Item {
     }
     // with nobody looking there is no movement
     function settle() {
-        boltA.drop();
-        boltB.drop();
+        bolts.forEach(b => b.drop());
         levels.forEach((b, i) => { b.waiting = false; b.level.to = gains[i]; b.level.snap(); });
     }
     onGainsChanged: follow()
@@ -81,12 +87,11 @@ Item {
         springs: root.levels.map(b => b.level).concat(root.levels.map(b => b.flash))
         busy: root.striking
         onStepped: dt => {
-            for (const bolt of [boltA, boltB])
+            for (const bolt of root.bolts)
                 if (bolt.alive)
                     bolt.age += dt;
-            const front = boltA.alive && boltA.cut === boltA.cross ? boltA : boltB;
             root.levels.forEach((b, i) => {
-                if (b.waiting && (front.run >= (i + 0.5) / 10 || !front.alive))
+                if (b.waiting && (root.front.run >= (i + 0.5) / 10 || !root.front.alive))
                     b.hit();
             });
         }
@@ -105,8 +110,10 @@ Item {
             readonly property EnSpring flash: EnSpring { grain: 0.01 }
             // the bolt has yet to come by
             property bool waiting: false
+            // while it is held it stays with the hand, whatever comes from outside
             readonly property alias held: pull.pressed
-            readonly property real gain: root.gains[index]
+            property real hand: 0
+            readonly property real gain: held ? hand : root.gains[index]
             readonly property real full: Math.max(0, Math.min(1, root.part(level.value) * Math.max(0, root.at * (1 + index * 0.08) - index * 0.08)))
             function hit() {
                 waiting = false;
@@ -152,7 +159,8 @@ Item {
                 function go(y) {
                     const db = Math.round(root.range * (1 - 2 * Math.max(0, Math.min(1, y / root.tall))));
                     band.waiting = false;
-                    if (db !== band.gain)
+                    band.hand = db;
+                    if (db !== root.gains[band.index])
                         root.eq.setBand(band.index, db);
                     else
                         root.follow();
@@ -160,10 +168,15 @@ Item {
                 // the label is not part of the track
                 onPressed: mouse => { if (mouse.y > root.tall + 6) mouse.accepted = false; else go(mouse.y); }
                 onPositionChanged: mouse => { if (pressed) go(mouse.y); }
+                // what it was left at is what counts
+                onReleased: if (band.hand !== root.gains[band.index]) root.eq.setBand(band.index, band.hand)
+                onCanceled: root.follow()
             }
         }
     }
     component Bolt: EnBolt { x: -pad; y: -pad; width: root.width + 2 * pad; height: root.tall + 2 * pad; ink: root.ink }
     Bolt { id: boltA }
     Bolt { id: boltB }
+    Bolt { id: boltC }
+    Bolt { id: boltD }
 }
