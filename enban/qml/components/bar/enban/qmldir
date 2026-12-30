@@ -40,6 +40,7 @@ NoticeFace 1.0 NoticeFace.qml
 singleton Notices 1.0 Notices.qml
 NoticesPage 1.0 NoticesPage.qml
 Piece 1.0 Piece.qml
+PowerPage 1.0 PowerPage.qml
 singleton Prefs 1.0 Prefs.qml
 Seeker 1.0 Seeker.qml
 Signs 1.0 Signs.qml
@@ -47,5 +48,7 @@ Spaces 1.0 Spaces.qml
 Stage 1.0 Stage.qml
 SystemPage 1.0 SystemPage.qml
 singleton TsubaAgents 1.0 TsubaAgents.qml
+TsubaPage 1.0 TsubaPage.qml
+TsubaRow 1.0 TsubaRow.qml
 singleton Tune 1.0 Tune.qml
 Waves 1.0 Waves.qml
