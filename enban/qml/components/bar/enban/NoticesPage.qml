@@ -92,7 +92,9 @@ Item {
         root.fit();
         if (over.length > 0)
             root.drop(over);
-        root.stirred();
+        // closed, everything is already in its place
+        if (root.live)
+            root.stirred();
     }
     // what is seen goes along with the rows when the list gets too short for it
     function fit() {
