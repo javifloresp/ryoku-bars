@@ -39,5 +39,7 @@ Seeker 1.0 Seeker.qml
 Spaces 1.0 Spaces.qml
 Stage 1.0 Stage.qml
 singleton TsubaAgents 1.0 TsubaAgents.qml
+TsubaPage 1.0 TsubaPage.qml
+TsubaRow 1.0 TsubaRow.qml
 singleton Tune 1.0 Tune.qml
 Waves 1.0 Waves.qml
