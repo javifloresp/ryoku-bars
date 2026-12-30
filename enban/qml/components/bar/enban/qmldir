@@ -1,0 +1,20 @@
+Bar 1.0 Bar.qml
+Disc 1.0 Disc.qml
+singleton EnCall 1.0 EnCall.qml
+EnGauge 1.0 EnGauge.qml
+singleton EnInk 1.0 EnInk.qml
+EnLine 1.0 EnLine.qml
+EnPress 1.0 EnPress.qml
+EnPull 1.0 EnPull.qml
+EnRound 1.0 EnRound.qml
+EnSpring 1.0 EnSpring.qml
+EnTag 1.0 EnTag.qml
+EnText 1.0 EnText.qml
+Main 1.0 Main.qml
+MusicPage 1.0 MusicPage.qml
+NetPage 1.0 NetPage.qml
+Piece 1.0 Piece.qml
+singleton Prefs 1.0 Prefs.qml
+Spaces 1.0 Spaces.qml
+Stage 1.0 Stage.qml
+singleton Tune 1.0 Tune.qml
