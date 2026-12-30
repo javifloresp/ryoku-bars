@@ -23,6 +23,15 @@ Singleton {
         property real discY: root.within(root.said("discY", 34), root.rays, root.tall - discSize - root.rays)
         // the water that follows the sound at the sides of the dock
         property bool waves: root.said("waves", true)
+        // what the bar shows at the right
+        property bool showSystem: root.said("showSystem", true)
+        property bool showAi: root.said("showAi", true)
+        property bool showTsuba: root.said("showTsuba", true)
+        property bool showWeather: root.said("showWeather", true)
+        property bool showNetwork: root.said("showNetwork", true)
+        property bool showBluetooth: root.said("showBluetooth", true)
+        // the folder of the Claude account to read; empty lets the plugin pick
+        property string claudeFolder: root.said("claudeFolder", "")
     }
     readonly property real k: s.speed === "slow" ? 1.4 : s.speed === "fast" ? 0.7 : 1
     // the desktop asks for less motion
