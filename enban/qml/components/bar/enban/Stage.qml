@@ -45,7 +45,7 @@ Item {
     readonly property point rest: Qt.point(Prefs.s.discX + restSize / 2, barTall + Prefs.s.discY + restSize / 2)
 
     function goal(key) {
-        const p = sheets[key], o = origin(key);
+        const p = sheets[key], o = held;
         // the music keeps to its corner wherever the record is; the rest, under its sign
         const x = key === "music" ? gap : Math.max(gap, Math.min(roomWide - p.implicitWidth - gap, o.x + o.width / 2 - p.implicitWidth / 2));
         return Qt.rect(Math.round(x), barTall + gap, p.implicitWidth, p.implicitHeight);
@@ -56,13 +56,17 @@ Item {
         const s = restSize - 6;
         if (key === "music" && via === "")
             return Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s);
-        // asked from outside, its sign may not show
-        return signs[via] || signs[key] || Qt.rect(roomWide - 200, 5, 120, 30);
+        // a sign that went away meanwhile: back to where it was
+        return signs[via || key] || held;
     }
     readonly property rect reach: open ? goal(at) : Qt.rect(0, 0, 0, 0)
-    // the signs move with what they say; only the place of this one matters
+    // The signs move with what they say. The window stays under where its own was
+    // when it was pressed, and looks for it again to go back.
+    property rect held: Qt.rect(roomWide - 200, 5, 120, 30)
     readonly property rect from: origin(at)
-    onFromChanged: aim()
+    onFromChanged: if (!open) aim()
+    // another screen under it: that place is no more
+    onRoomWideChanged: Qt.callLater(() => { root.held = root.signs[root.via || root.at] || Qt.rect(root.roomWide - 200, 5, 120, 30); root.aim(); })
     onRestChanged: aim()
     onRestSizeChanged: aim()
 
@@ -91,6 +95,8 @@ Item {
             return;
         }
         const from = at, away = full.value > 0.02, stays = open && from === key;
+        // asked from outside, its sign may not show
+        held = signs[other] || signs[key] || Qt.rect(roomWide - 200, 5, 120, 30);
         via = other;
         at = key;
         open = true;
