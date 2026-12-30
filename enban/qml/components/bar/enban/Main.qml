@@ -24,6 +24,14 @@ Item {
                 stage.ask(key);
         }
     }
+    // the launcher comes up alone
+    Connections {
+        target: EnFind
+        function onOpened(name) {
+            if (name === root.screenName)
+                stage.close();
+        }
+    }
 
     component Surface: PanelWindow {
         screen: root.modelData

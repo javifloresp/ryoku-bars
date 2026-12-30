@@ -21,6 +21,7 @@ commands = "Corre ryoku-eq, el ecualizador de Ryoku: al cambiar una banda, elegi
 entry = "qml/components/bar/enban/Main.qml"
 standaloneBar = true
 frameHost = "each"
+shared = ["qml/components/launcher/enban-launcher/settings.json"]
 modules = []
 barScreenshots = []
 
@@ -28,6 +29,12 @@ barScreenshots = []
 id = "enban-default"
 name = "Enban"
 file = "data/presets/enban-default.json"
+
+[[provides.launcher]]
+id = "enban-launcher"
+name = "Enban"
+description = "Sube desde abajo con la búsqueda al pie."
+entry = "qml/components/launcher/enban-launcher/Main.qml"
 
 [[provides.settings]]
 id = "enban-settings"

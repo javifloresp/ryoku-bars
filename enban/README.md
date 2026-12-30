@@ -5,19 +5,23 @@ A record on the desktop that turns with your music and becomes a window, for [Ry
 - **The strip along the top.** Workspaces with the icons of their apps and the song on the left, the time in the middle, the network on the right. Press the song, the time or the network to open its section.
 - **The record.** It lies on the desktop, under your windows, with the cover of what plays. It turns with the music and its rays follow the sound. Press it and it becomes the music window; close the window and it goes back to its place.
 - **One window for everything.** From one section to another it does not close and open: it travels there and changes size, and the record leaves it on the way.
-- **Water at the sides of the dock.** Low waves follow the sound under your windows, and presses go through them. They are there only while the dock is up.
+- **Water at the sides of the dock.** Low waves follow the sound under your windows, and presses go through them. They make room for the dock while it is up, and meet in the middle when it hides.
 - **Change your mind halfway.** Everything moves on springs that keep their speed, so opening, changing and closing bend instead of starting over.
 - **In silence nothing is drawn.** Paused, or with nobody looking, it only redraws when a reading changes. With reduced motion on in Ryoku nothing turns or bounces.
 
 ## The sections
 
 - **Music:** the cover, the progress, the controls, the volume and a ten-band equalizer with eight presets. Choose one and a bolt crosses the bands, which jump as it goes by.
-- **The day:** the month, with the next 24 hours of weather in orbit around the clock.
+- **The day:** the month, with the next twelve hours of weather in orbit around the clock.
 - **The network:** the connection in the middle and what is known of it around it; the Bluetooth devices that are connected, on the other side. It only shows them: it does not connect or disconnect anything.
 
 Tab and Shift+Tab go from one to the next, and Esc closes. In the music, Space pauses, the left and right arrows change the song, and up and down the volume. In the day, left and right change the month and Home goes back to today. In the network, they go between the network and Bluetooth.
 
 The equalizer is Ryoku's own, `ryoku-eq`, so it changes the sound of the whole computer, and stays as you left it if you change bars.
+
+## The launcher
+
+It comes up from the lower edge, with the search at its foot. It finds and opens apps, does sums, and `>` lists the commands of the desktop. Tab goes down to what the chosen row can do: another window, going to one that is open, or closing the app by force, which asks for a second press.
 
 ## Install
 
@@ -27,7 +31,7 @@ ryostore test .
 ryoku-shell shells apply enban enban-default
 ```
 
-The launcher, the notices and the volume are Ryoku's.
+The notices and the volume are Ryoku's.
 
 ## Commands
 
