@@ -13,11 +13,16 @@ A record on the desktop that turns with your music and becomes a window, for [Ry
 
 - **Music:** the cover, the progress, the controls, the volume and a ten-band equalizer with eight presets. Choose one and a bolt crosses the bands, which jump as it goes by.
 - **The day:** the month, with the next twelve hours of weather in orbit around the clock.
+- **The notices:** the history, to remove one or all of them, and do not disturb. It comes out of the bell in the bar.
 - **The network:** the connection in the middle and what is known of it around it; the Bluetooth devices that are connected, on the other side. It only shows them: it does not connect or disconnect anything.
 
 Tab and Shift+Tab go from one to the next, and Esc closes. In the music, Space pauses, the left and right arrows change the song, and up and down the volume. In the day, left and right change the month and Home goes back to today. In the network, they go between the network and Bluetooth.
 
 The equalizer is Ryoku's own, `ryoku-eq`, so it changes the sound of the whole computer, and stays as you left it if you change bars.
+
+## Notices, volume and brightness
+
+Notices arrive at the top right and move over as others come and go; the pointer over them stops the clock, and one that waits for an answer shows its whole question. The volume, the microphone and the brightness show for a moment under the time.
 
 ## The launcher
 
@@ -31,11 +36,9 @@ ryostore test .
 ryoku-shell shells apply enban enban-default
 ```
 
-The notices and the volume are Ryoku's.
-
 ## Commands
 
-`ryoku-shell ipc call enban panel music` opens or closes a section: `music`, `day` or `net`.
+`ryoku-shell ipc call enban panel music` opens or closes a section: `music`, `day`, `notices` or `net`.
 
 ## Settings
 
