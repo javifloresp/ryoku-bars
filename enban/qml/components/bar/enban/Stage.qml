@@ -12,7 +12,8 @@ Item {
     id: root
     property real roomWide: 2560
     property real barTall: 40
-    // what was pressed for the network, in the coordinates of the screen
+    // what was pressed for the day and the network, in the coordinates of the screen
+    property rect dayFrom: Qt.rect(roomWide / 2 - 45, 5, 90, 30)
     property rect netFrom: Qt.rect(roomWide - 200, 5, 120, 30)
     // there are windows over the record on the desktop
     property bool covered: false
@@ -24,8 +25,14 @@ Item {
     property bool open: false
     property string at: "music"
     readonly property string section: open ? at : ""
-    readonly property Item page: at === "music" ? music : net
-    readonly property var pages: [music, net]
+    // A page has its springs, in the order they come, and takes its keys. If it
+    // wants, it also has lead(late), to come in its own way; loose, springs that
+    // do not come and go with it; and stirred, to ask for the clock.
+    readonly property var sheets: ({ music: music, day: day, net: net })
+    // as they are along the bar, which is how Tab goes
+    readonly property var order: ["music", "day", "net"]
+    readonly property Item page: sheets[at]
+    readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
     // for the test
     readonly property alias tick: beat.tick
@@ -36,17 +43,19 @@ Item {
     readonly property point rest: Qt.point(Prefs.s.discX + restSize / 2, barTall + Prefs.s.discY + restSize / 2)
 
     function goal(key) {
-        const p = key === "music" ? music : net;
-        const x = key === "music" ? gap : Math.min(roomWide - p.implicitWidth - gap, netFrom.x + netFrom.width / 2 - p.implicitWidth / 2);
+        const p = sheets[key], o = origin(key);
+        // the music keeps to its corner wherever the record is; the rest, under its sign
+        const x = key === "music" ? gap : Math.max(gap, Math.min(roomWide - p.implicitWidth - gap, o.x + o.width / 2 - p.implicitWidth / 2));
         return Qt.rect(Math.round(x), barTall + gap, p.implicitWidth, p.implicitHeight);
     }
     // where it comes out of, and goes back into: a touch less than the record,
     // which hides it, or the sign in the bar
     function origin(key) {
         const s = restSize - 6;
-        return key === "music" ? Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s) : netFrom;
+        return ({ music: Qt.rect(rest.x - s / 2, rest.y - s / 2, s, s), day: dayFrom, net: netFrom })[key];
     }
     readonly property rect reach: open ? goal(at) : Qt.rect(0, 0, 0, 0)
+    onDayFromChanged: aim()
     onNetFromChanged: aim()
     onRestChanged: aim()
     onRestSizeChanged: aim()
@@ -66,7 +75,7 @@ Item {
     readonly property var own: [bx, by, bw, bh, full, dx, dy, ds, lift, warm]
 
     function ask(key) {
-        if (key !== "music" && key !== "net")
+        if (order.indexOf(key) < 0)
             return;
         if (open && at === key) {
             close();
@@ -79,13 +88,13 @@ Item {
             const o = origin(key);
             [[bx, o.x], [by, o.y], [bw, o.width], [bh, o.height]].forEach(p => { p[0].to = p[1]; p[0].snap(); });
         } else if (from !== key) {
-            leave(from === "music" ? music : net);
+            leave(sheets[from]);
         }
         come(page, away && from !== key ? 0.14 : 0.07);
         aim();
         keys.forceActiveFocus();
     }
-    function turn() { if (open) ask(at === "music" ? "net" : "music"); }
+    function turn(by) { if (open) ask(order[(order.indexOf(at) + by + order.length) % order.length]); }
     function close() {
         if (!open)
             return;
@@ -95,8 +104,8 @@ Item {
     }
     // one part after another, and out the other way round and much faster
     function come(p, late) {
-        if (p === net)
-            net.lead(late);
+        if (p.lead)
+            p.lead(late);
         else
             p.springs.forEach((s, i) => s.send(1, late + i * 0.05, 0.46, bouncy ? 0.8 : 1));
     }
@@ -127,7 +136,7 @@ Item {
             aloft = true;
         beat.start();
     }
-    Component.onCompleted: { ready = true; aim(); own.forEach(s => { s.wait = 0; s.snap(); }); }
+    Component.onCompleted: { ready = true; aim(); pages.forEach(p => { if (p.stirred) p.stirred.connect(() => beat.start()); }); own.forEach(s => { s.wait = 0; s.snap(); }); }
 
     // The record is on two surfaces: this one while it moves, and the desktop's
     // when it rests. One is up before the other goes, so it never blinks.
@@ -139,7 +148,6 @@ Item {
     onMovingChanged: if (!moving && aloft && !(open && at === "music")) { up.stop(); grounded = true; down.restart(); }
     onOpenChanged: down.stop()
 
-    Connections { target: net; function onStirred() { beat.start(); } }
     FrameAnimation {
         id: beat
         // The time a frame says it took wobbles even when they reach the screen
@@ -161,8 +169,7 @@ Item {
             let still = true;
             const step = s => { s.step(dt); if (Prefs.calm) { s.wait = 0; s.snap(); } still = still && s.still; };
             root.own.forEach(step);
-            music.springs.forEach(step);
-            net.springs.forEach(step);
+            root.pages.forEach(p => { p.springs.forEach(step); (p.loose || []).forEach(step); });
             if (still)
                 stop();
         }
@@ -190,8 +197,9 @@ Item {
                 GradientStop { position: 0.62; color: Qt.alpha(Tune.accent, 0) }
             }
         }
-        // held by its corner beside the record; the network, by its middle
+        // held by its corner beside the record; the others, by their middle
         MusicPage { id: music; objectName: "música"; live: root.open && root.at === "music"; enabled: live; width: implicitWidth; height: implicitHeight }
+        DayPage { id: day; objectName: "día"; live: root.open && root.at === "day"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NetPage { id: net; objectName: "red"; live: root.open && root.at === "net"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
     }
 
@@ -212,7 +220,7 @@ Item {
         Keys.enabled: root.open
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab)
-                root.turn();
+                root.turn(event.key === Qt.Key_Backtab || event.modifiers & Qt.ShiftModifier ? -1 : 1);
             else if (event.key === Qt.Key_Escape)
                 root.close();
             else if (!root.page.key(event))
