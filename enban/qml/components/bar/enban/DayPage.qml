@@ -18,7 +18,7 @@ Item {
     signal stirred()
 
     readonly property var es: Qt.locale("es")
-    readonly property date today: clock.date
+    property date today: clock.date
     readonly property int hour: today.getHours()
     readonly property point hub: Qt.point(190, 191)
     readonly property real far: 138
@@ -28,11 +28,21 @@ Item {
     function two(n) { return String(n).padStart(2, "0"); }
 
     // the weather
-    readonly property bool sky: Ryoku.Weather.available === true
-    readonly property var hours: sky ? Array.from(Ryoku.Weather.hourly || []) : []
-    // the service may be some hours old: this is where now is in what it sent
-    readonly property int since: hours.findIndex(h => hourOf(h) === hour)
-    readonly property var first: sky && Ryoku.Weather.daily && Ryoku.Weather.daily[0] || null
+    readonly property var hours: Ryoku.Weather.available === true ? Array.from(Ryoku.Weather.hourly || []) : []
+    readonly property var days: Array.from(Ryoku.Weather.daily || [])
+    // What it sends may be old, and the time it says it was sent has no date. The
+    // days do have a name: today's says how many went by since the first, and with
+    // the first hour, where now is among the hours. -1 when it cannot be told.
+    readonly property int gone: days.findIndex(d => String(d.weekday).slice(0, 3) === ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][today.getDay()])
+    readonly property int since: {
+        const at = gone < 0 || hours.length === 0 ? NaN : gone * 24 + hour - hourOf(hours[0]);
+        return at >= 0 ? at : -1;
+    }
+    // all twelve hours or none
+    readonly property bool sky: since >= 0 && since + 12 <= hours.length
+    // the reading of now, or what was expected for this hour if it is an old one
+    readonly property var now: !sky ? null : since === 0 && Ryoku.Weather.current || hours[since]
+    readonly property var first: sky ? days[gone] : null
     // it sends "17", and "05 PM" or "17:00" to be read
     function hourOf(h) {
         if (h.hour !== undefined)
@@ -48,13 +58,31 @@ Item {
             "snow": "weather_snowy", "snow-heavy": "snowing_heavy", "thunderstorm": "thunderstorm", "windy": "air"
         }[String(icon || "").replace(/^wx-/, "")] || "thermostat";
     }
-    // the service names it in the language of the desktop; the bar speaks Spanish
-    readonly property string mood: ({ Clear: "Despejado", Cloudy: "Nublado", Fog: "Niebla", Thunder: "Tormenta", Snow: "Nieve", Rain: "Lluvia" })[Ryoku.Weather.condition] || Ryoku.Weather.conditionText
+    function mood(icon) {
+        const k = String(icon || "");
+        const found = [[/thunder/, "tormenta"], [/hail/, "granizo"], [/snow|sleet/, "nieve"], [/rain|drizzle/, "lluvia"], [/fog|mist/, "niebla"], [/partly/, "medio nublado"], [/cloudy|overcast/, "nublado"], [/clear/, "despejado"], [/windy/, "viento"]].find(m => m[0].test(k));
+        return found ? found[1] : "";
+    }
+    // a temperature, or nothing if it did not come
+    function warm(t) { return typeof t === "number" && isFinite(t) ? Math.round(t) + "°" : ""; }
 
     // the month: how many from this one
     property int shift: 0
     property int weekStart: Qt.locale().firstDayOfWeek
     readonly property date shown: new Date(today.getFullYear(), today.getMonth() + shift, 1)
+    // when the month changes, another one being looked at stays in sight
+    readonly property int monthNow: today.getFullYear() * 12 + today.getMonth()
+    property int monthWas: 0
+    Component.onCompleted: monthWas = monthNow
+    onMonthNowChanged: {
+        const by = monthNow - monthWas;
+        monthWas = monthNow;
+        if (shift === 0)
+            return;
+        shift -= by;
+        roll.value -= by;
+        roll.to -= by;
+    }
     function go(to) {
         if (to === shift)
             return;
@@ -119,7 +147,7 @@ Item {
             // how many hours from now
             readonly property int rank: (index - root.hour % 12 + 12) % 12
             readonly property int at: (root.hour + rank) % 24
-            readonly property var fact: root.since >= 0 ? root.hours[root.since + rank] || null : null
+            readonly property var fact: root.sky ? root.hours[root.since + rank] || null : null
             readonly property real sx: Math.round(root.far * Math.sin(index * Math.PI / 6))
             readonly property real sy: Math.round(-root.far * Math.cos(index * Math.PI / 6))
             // out from the middle, turning less and less until it is there
@@ -146,7 +174,7 @@ Item {
                 anchors.centerIn: parent
                 EnTag { anchors.horizontalCenter: parent.horizontalCenter; font.pixelSize: 10; color: EnInk.fg2; text: mark.rank === 0 ? "Ahora" : Prefs.s.clock24 ? root.two(mark.at) + " h" : (mark.at % 12 || 12) + (mark.at < 12 ? " AM" : " PM") }
                 Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: root.sign(mark.fact ? mark.fact.icon : ""); size: 19; filled: true; ink: EnInk.sel }
-                EnText { anchors.horizontalCenter: parent.horizontalCenter; font.pixelSize: 12; font.weight: Font.DemiBold; text: mark.fact ? Math.round(mark.fact.temp) + "°" : "" }
+                EnText { anchors.horizontalCenter: parent.horizontalCenter; font.pixelSize: 12; font.weight: Font.DemiBold; text: mark.fact ? root.warm(mark.fact.temp) : "" }
             }
         }
     }
@@ -292,14 +320,14 @@ Item {
         width: root.cell * 7
         height: 60
         Rectangle { anchors.fill: parent; radius: 16; color: EnInk.field }
-        Glyph { x: 16; anchors.verticalCenter: parent.verticalCenter; name: root.sky ? root.sign(Ryoku.Weather.current ? Ryoku.Weather.current.icon : "") : "event"; size: 28; filled: true; ink: EnInk.sel }
+        Glyph { x: 16; anchors.verticalCenter: parent.verticalCenter; name: root.now ? root.sign(root.now.icon) : "event"; size: 28; filled: true; ink: EnInk.sel }
         Column {
             x: 56
             width: parent.width - x - 12
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2
-            EnText { objectName: "pie"; width: parent.width; font.weight: Font.DemiBold; text: root.sky ? Ryoku.Weather.temp + ", " + root.mood.toLowerCase() : root.remain === 0 ? "Último día del año" : (root.remain === 1 ? "Falta 1 día" : "Faltan " + root.remain + " días") + " para " + (root.today.getFullYear() + 1) }
-            EnTag { width: parent.width; text: !root.sky ? "Día " + root.yearDay + " de " + root.yearLong : root.first ? "Máxima " + Math.round(root.first.hi) + "°, mínima " + Math.round(root.first.lo) + "°" : Ryoku.Weather.city }
+            EnText { objectName: "pie"; width: parent.width; font.weight: Font.DemiBold; text: root.now ? root.big([root.now.temperature || root.warm(root.now.temp), root.mood(root.now.icon)].filter(w => w).join(", ")) || "Clima" : root.remain === 0 ? "Último día del año" : (root.remain === 1 ? "Falta 1 día" : "Faltan " + root.remain + " días") + " para " + (root.today.getFullYear() + 1) }
+            EnTag { objectName: "pie-nota"; width: parent.width; text: !root.sky ? "Día " + root.yearDay + " de " + root.yearLong : root.first && root.warm(root.first.hi) && root.warm(root.first.lo) ? "Máxima " + root.warm(root.first.hi) + ", mínima " + root.warm(root.first.lo) : Ryoku.Weather.city }
         }
     }
 }
