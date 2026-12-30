@@ -63,22 +63,87 @@ FocusScope {
         return known ? known[1] : "App";
     }
 
-    // what the chosen row can do: its own actions, its open windows, and closing them by force
-    readonly property var acts: {
+    // what a row says of itself
+    function about(r) {
+        const app = r.providerId === "apps" && engine, entry = app ? engine.appEntry(r) : null, windows = app ? engine.windowsFor(r).length : 0;
+        return { entry: entry, kind: windows > 0 ? windows + (windows > 1 ? " ventanas" : " ventana") : kindOf(r, entry) };
+    }
+
+    // What the chosen row can do: its own actions, its open windows, and closing
+    // it by force. Once it goes away it keeps what it had: the search goes empty first.
+    property var acts: []
+    readonly property var found: {
         const r = row, e = engine;
+        if (!open)
+            return null;
         if (asking || !r || !e || !r.primaryAction)
             return [];
         const names = { Launch: "Abrir", Open: "Abrir", Focus: "Ir a la ventana", Copy: "Copiar", Search: "Buscar", Run: "Ejecutar", Reveal: "Ver en su carpeta", "Show in folder": "Ver en su carpeta",
             "New Window": "Ventana nueva", "New Incognito Window": "Incógnito", "New Private Window": "Ventana privada", "New Tab": "Pestaña nueva" };
-        const out = [r.primaryAction].concat(Array.isArray(r.secondaryActions) ? r.secondaryActions : [])
-            .map(a => ({ text: names[a.name] || String(a.name || ""), go: () => e.run(r, a) }));
+        const out = [r.primaryAction].concat(Array.isArray(r.secondaryActions) ? r.secondaryActions : []).slice(0, 8)
+            .map((a, i) => ({ key: "a" + i, text: names[a.name] || String(a.name || ""), go: () => e.run(r, a) }));
         const windows = e.windowsFor(r) || [];
         if (r.providerId === "apps")
-            windows.forEach(w => out.push({ text: "Ir a " + (w.title || "su ventana"), go: () => w.focus() }));
-        windows.forEach(w => out.push({ text: e.armedKill === String(w.id) ? "Presiona otra vez para cerrarla" : windows.length > 1 ? "Cerrar a la fuerza " + w.title : "Cerrar a la fuerza", danger: true, go: () => e.requestKill(String(w.id)) }));
-        return out.slice(0, 8);
+            named(windows.slice(0, tray.count - out.length - 1)).forEach(w => out.push(w));
+        if (windows.length > 0)
+            out.push({ key: "kill", text: armed ? armed.text : "Cerrar a la fuerza", danger: true, go: () => kill(r, windows) });
+        return out;
     }
-    onActsChanged: action = Math.max(0, Math.min(action, acts.length - 1))
+    onFoundChanged: {
+        if (!found)
+            return;
+        // the same one stays chosen if the others come or go
+        const was = acts[action] ? acts[action].key : "", now = found.findIndex(a => a.key === was);
+        acts = found;
+        action = now >= 0 ? now : Math.max(0, Math.min(action, acts.length - 1));
+    }
+    // No two windows read the same: the desk tells apart those with one title, and
+    // those that differ only in the part left out get all the room.
+    function named(windows) {
+        const texts = windows.map(w => "Ir a " + (w.title || "su ventana"));
+        const desks = texts.map((t, i) => texts.filter(o => o === t).length > 1 && windows[i].workspace ? t + " · escritorio " + windows[i].workspace : t);
+        const all = desks.map((t, i) => desks.indexOf(t) === i ? t : t + " · " + (desks.slice(0, i).filter(o => o === t).length + 1));
+        const cut = all.map(t => small.elidedText(t, Text.ElideMiddle, deeds.most - 24));
+        return windows.map((w, i) => ({ key: "w" + w.id, text: all[i], whole: cut.filter(c => c === cut[i]).length > 1, go: () => w.focus() }));
+    }
+
+    // Ryoku closes the whole program of a window, so the first press says how much
+    // goes with it, and only another one, a moment later, does just that.
+    property var armed: null
+    property real armedAt: 0
+    Timer { id: disarm; interval: 3000; onTriggered: root.armed = null }
+    // how many windows each program has is asked once, as the row is chosen
+    readonly property var asked: open && !asking && row && engine ? engine.windowsFor(row).map(w => String(w.id)) : []
+    onAskedChanged: if (asked.length > 0) engine.needWindowInfo(asked)
+    function kill(r, windows) {
+        if (armed) {
+            if (Date.now() - armedAt < 450)
+                return;
+            const ids = armed.ids.filter(id => windows.some(w => String(w.id) === id));
+            armed = null;
+            ids.forEach(id => { engine.armedKill = id; engine.requestKill(id); });
+            return;
+        }
+        const n = windows.length, known = windows.map(w => Object.assign({ id: String(w.id) }, engine.windowInfo[String(w.id)]));
+        const can = known.filter(w => w.killable !== false), one = can.find(w => w.shared >= n);
+        // Ryoku says why it cannot
+        if (can.length === 0) {
+            engine.requestKill(known[0].id);
+            return;
+        }
+        if (known.some(w => !(w.shared > 0))) {
+            tell("Aún no sé qué cerraría");
+            return;
+        }
+        const text = r.providerId !== "apps" ? one.shared > 1 ? "sus " + one.shared + " ventanas" : "la ventana"
+            : one ? "todo " + r.title + (one.shared > n ? " (" + one.shared + " ventanas)" : "")
+            : can.length === n ? "todo " + r.title : can.length + " de " + n + " ventanas";
+        armedAt = Date.now();
+        armed = { ids: one ? [one.id] : can.map(w => w.id), text: "Otra vez: cierra " + text };
+        disarm.restart();
+    }
+    function tell(text) { flash = text; wipe.restart(); }
+    onAskingChanged: { acting = false; armed = null; }
 
     function use(index) {
         if (asking) {
@@ -121,9 +186,11 @@ FocusScope {
             action = Math.max(0, Math.min(acts.length - 1, action + side));
         else if (move !== 0)
             step(move);
-        else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
-            enter();
-        else if (event.key === Qt.Key_Tab && !ctrl) {
+        else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            // held down is not pressed again
+            if (!event.isAutoRepeat)
+                enter();
+        } else if (event.key === Qt.Key_Tab && !ctrl) {
             acting = !acting && acts.length > 0;
             action = 0;
         } else if (event.key === Qt.Key_Backtab)
@@ -150,8 +217,8 @@ FocusScope {
             if (!root.asking && input.text !== root.engine.query)
                 input.text = root.engine.query;
         }
-        function onSelectedKeyChanged() { root.acting = false; }
-        function onFlashed(text) { root.flash = ({ "Copied": "Copiado", "Press again to kill it": "Presiona otra vez para cerrarla", "Killed": "Cerrada" })[text] || text; wipe.restart(); }
+        function onSelectedKeyChanged() { root.acting = false; root.armed = null; }
+        function onFlashed(text) { root.tell(({ "Copied": "Copiado", "Killed": "Cerrada" })[text] || text); }
     }
     Timer { id: wipe; interval: 2500; onTriggered: root.flash = "" }
 
@@ -165,6 +232,8 @@ FocusScope {
     EnSpring { id: roll }
     EnSpring { id: mark }
     EnSpring { id: glow; grain: 0.004 }
+    // how far along the actions are
+    EnSpring { id: slide }
     readonly property bool bouncy: Prefs.s.bounce
     readonly property real listTall: rowTall * Math.max(1, Math.min(most, rows.length))
     readonly property real fullTall: pad + listTall + 10 + 28 + 10 + 46 + pad
@@ -183,7 +252,10 @@ FocusScope {
         if (open) {
             input.text = engine ? engine.query : "";
             acting = false;
+            armed = null;
             flash = "";
+            slide.to = 0;
+            slide.snap();
             input.forceActiveFocus();
             const s = bouncy ? 0.84 : 1;
             up.send(1, 0, 0.36, 1);
@@ -285,7 +357,7 @@ FocusScope {
 
     EnBeat {
         id: beat
-        springs: root.edges.concat([glow], root.pieces.map(p => p.spring), root.slots.map(s => s.place), root.slots.map(s => s.show))
+        springs: root.edges.concat([glow, slide], root.pieces.map(p => p.spring), root.slots.map(s => s.place), root.slots.map(s => s.show))
         onStepped: {
             // less than a pixel left to see: that is all
             if (!root.open && up.value < 0.016)
@@ -337,15 +409,15 @@ FocusScope {
                     model: 24
                     EnHit {
                         id: hit
-                        readonly property int windows: root.engine && row && row.providerId === "apps" ? root.engine.windowsFor(row).length : 0
+                        // on the way out it keeps what it said
+                        readonly property var told: root.open && row ? root.about(row) : null
+                        onToldChanged: if (told) { entry = told.entry; kind = told.kind; }
                         width: list.width
                         y: place.value - roll.value
                         // the one that leaves is under the one that comes
                         z: show.to
                         lit: !root.acting && show.to === 1 && Math.abs(mark.value - place.value) < root.rowTall / 2
-                        entry: root.engine && row && row.providerId === "apps" ? root.engine.appEntry(row) : null
                         sign: row ? row.sign || root.signs[row.providerId] || "apps" : "apps"
-                        kind: !row ? "" : windows > 0 ? windows + (windows > 1 ? " ventanas" : " ventana") : root.kindOf(row, entry)
                         onChosen: root.use(nth)
                     }
                 }
@@ -366,38 +438,56 @@ FocusScope {
                 width: parent.width
                 height: 28
                 FontMetrics { id: small; font.family: EnInk.sans; font.pixelSize: 12 }
-                function need(text) { return Math.min(220, Math.ceil(small.advanceWidth(text)) + 24); }
-                // the widest one can be so that they all fit: only the long ones give way
-                readonly property real widest: {
-                    const wide = root.acts.map(a => need(a.text)).sort((a, b) => a - b);
-                    let left = width - 6 * (wide.length - 1);
-                    for (let i = 0; i < wide.length; i++) {
-                        const share = left / (wide.length - i);
-                        if (wide[i] > share)
-                            return Math.floor(share);
-                        left -= wide[i];
-                    }
-                    return 220;
+                // they keep their size, and what does not fit is further along
+                readonly property real most: 260
+                readonly property var wides: root.acts.map(a => Math.min(a.whole ? width : most, Math.ceil(small.advanceWidth(a.text)) + 24))
+                readonly property var lefts: wides.map((w, i) => wides.slice(0, i).reduce((sum, x) => sum + x + 6, 0))
+                readonly property real over: wides.length > 0 ? Math.max(0, lefts[wides.length - 1] + wides[wides.length - 1] - width) : 0
+                readonly property string of: root.engine ? root.engine.selectedKey : ""
+                onOfChanged: if (root.open) { slide.to = 0; slide.snap(); }
+                // the chosen one in sight, with a bit of its neighbours
+                readonly property var aim: [root.acting, root.action, wides]
+                onAimChanged: {
+                    if (!root.open || !wides[root.action])
+                        return;
+                    const left = lefts[root.action], right = left + wides[root.action];
+                    go(!root.acting ? slide.to : right - left > width - 60 ? (left + right - width) / 2 : left - 30 < slide.to ? left - 30 : Math.max(slide.to, right + 30 - width));
                 }
-                Row {
-                    spacing: 6
+                function go(to) {
+                    to = Math.max(0, Math.min(over, to));
+                    if (to === slide.to)
+                        return;
+                    slide.send(to, 0, 0.26, 1);
+                    beat.start();
+                }
+                WheelHandler { enabled: deeds.over > 0 && root.open; onWheel: event => deeds.go(slide.to - (event.angleDelta.y || event.angleDelta.x)) }
+                Item {
+                    anchors.fill: parent
+                    clip: true
                     Repeater {
-                        model: 8
+                        id: tray
+                        model: 24
                         Rectangle {
                             id: deed
                             required property int index
                             readonly property var act: root.acts[index] || null
                             readonly property bool on: root.acting && root.action === index
                             visible: act !== null
-                            width: act ? Math.min(deeds.widest, deeds.need(act.text)) : 0
+                            // over the fading at the ends
+                            z: on ? 1 : 0
+                            x: (deeds.lefts[index] || 0) - slide.value
+                            width: deeds.wides[index] || 0
                             height: 28
                             radius: 10
                             color: on ? EnInk.sel : over.hovered ? EnInk.lift : EnInk.field
-                            EnText { x: 12; width: parent.width - 23; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; color: deed.on ? EnInk.inkOnSel : deed.act && deed.act.danger ? EnInk.amber : EnInk.fg2; text: deed.act ? deed.act.text : "" }
+                            EnText { x: 12; width: parent.width - 23; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12; elide: Text.ElideMiddle; color: deed.on ? EnInk.inkOnSel : deed.act && deed.act.danger ? EnInk.amber : EnInk.fg2; text: deed.act ? deed.act.text : "" }
                             HoverHandler { id: over; cursorShape: Qt.PointingHandCursor }
                             TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: if (root.open) deed.act.go() }
                         }
                     }
+                    // there is more that way
+                    Rectangle { width: 28; height: 28; opacity: Math.min(1, slide.value / 28); gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: EnInk.ground } GradientStop { position: 1; color: Qt.alpha(EnInk.ground, 0) } } }
+                    Rectangle { x: parent.width - 28; width: 28; height: 28; opacity: Math.max(0, Math.min(1, (deeds.over - slide.value) / 28)); gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: Qt.alpha(EnInk.ground, 0) } GradientStop { position: 1; color: EnInk.ground } } }
                 }
                 EnTag { visible: root.asking && root.rows.length > 0; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "Enter lo hace" }
             }
@@ -428,7 +518,12 @@ FocusScope {
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
                     // read from the text itself: «asking» may still say what it was before
-                    onTextChanged: if (root.engine && root.open && !text.startsWith(">") && root.engine.query !== text) root.engine.query = text
+                    onTextChanged: {
+                        root.flash = "";
+                        root.armed = null;
+                        if (root.engine && root.open && !text.startsWith(">") && root.engine.query !== text)
+                            root.engine.query = text;
+                    }
                     Keys.onPressed: event => root.press(event)
                     cursorDelegate: Rectangle { width: 2; radius: 1; color: EnInk.sel; visible: input.cursorVisible }
                 }
