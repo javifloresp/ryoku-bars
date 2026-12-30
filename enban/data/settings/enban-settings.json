@@ -40,6 +40,18 @@
           "default": "wall"
         },
         {
+          "id": "barOpacity",
+          "section": "look",
+          "label": "Fondo de la barra",
+          "control": "slider",
+          "key": "barOpacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 40
+        },
+        {
           "id": "speed",
           "section": "look",
           "label": "Velocidad",

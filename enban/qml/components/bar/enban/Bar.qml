@@ -16,7 +16,14 @@ Rectangle {
     readonly property rect noticesRect: Qt.rect(right.x + bellKey.x, right.y + bellKey.y, bellKey.width, bellKey.height)
     readonly property rect netRect: Qt.rect(right.x + netKey.x, right.y + netKey.y, netKey.width, netKey.height)
     height: 40
-    color: EnInk.ground
+    color: "transparent"
+    // a veil that goes out before the lower edge, so the strip draws no line across
+    // the wallpaper; past half it starts to close below, and at the end it is solid
+    readonly property real veil: Prefs.s.barOpacity / 100
+    gradient: Gradient {
+        GradientStop { position: 0; color: Qt.alpha(EnInk.ground, root.veil) }
+        GradientStop { position: 1; color: Qt.alpha(EnInk.ground, Math.max(0, root.veil * 2 - 1)) }
+    }
     Component.onCompleted: Tune.watch(root, true)
     Component.onDestruction: Tune.watch(root, false)
 
@@ -39,7 +46,14 @@ Rectangle {
         x: 8
         y: 5
         spacing: 8
-        Spaces { screenName: root.screenName }
+        // on their own ground, to be read over any wallpaper
+        Rectangle {
+            width: spaces.width
+            height: 30
+            radius: 15
+            color: EnInk.card
+            Spaces { id: spaces; screenName: root.screenName }
+        }
         Key {
             objectName: "seña-música"
             on: root.section === "music"
