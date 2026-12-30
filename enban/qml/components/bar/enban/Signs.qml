@@ -1,10 +1,11 @@
 import QtQuick
+import Quickshell
 import shell.services as Ryoku
 import Ryoku.Ui.Singletons
 import "WeatherGlyph.js" as WeatherGlyph
 
 // The right of the bar: the machine, Claude and Tsuba, the weather, what is
-// connected, the notices and the way out. Each sign opens its section.
+// connected, the notices, the wallpapers and the way out. Each sign opens its section.
 Row {
     id: root
     // the section that is open and, if it is not its own, the sign it came out of
@@ -23,7 +24,7 @@ Row {
         return {
             system: machine.visible ? Qt.rect(root.x + machine.x, root.y, machine.width, 30) : undefined,
             claude: at(minds, claude), tsuba: at(minds, tsuba), weather: at(sky, weather),
-            volume: at(links, volume), bluetooth: at(links, bluetooth), net: at(links, net), notices: at(post, bell), power: at(door, power)
+            volume: at(links, volume), bluetooth: at(links, bluetooth), net: at(links, net), notices: at(post, bell), walls: at(door, walls), power: at(door, power)
         };
     }
 
@@ -40,7 +41,7 @@ Row {
                 tsuba.has ? (tsuba.calls + tsuba.busy === 0 ? plain : told + (tsuba.calls > 0 ? word(level < 2 ? callsLong : callsShort) : 0) + (tsuba.busy > 0 ? word(level < 2 ? busyLong : busyShort) : 0)) : 0])
             + pane([weather.has && level < 3 ? told + word(degrees) : 0])
             + pane([plain, bluetooth.has && level < 4 ? plain : 0, Prefs.s.showNetwork ? (level < 1 ? told + 6 + ssid.width : plain) : 0])
-            + pane([bell.fresh > 0 ? told + word(count) : plain]) + pane([Prefs.s.showPower ? plain : 0]) - 8;
+            + pane([bell.fresh > 0 ? told + word(count) : plain]) + pane([Prefs.s.showWalls ? plain : 0, Prefs.s.showPower ? plain : 0]) - 8;
         return [0, 1, 2, 3, 4].find(level => wide(level) <= root.room) ?? 5;
     }
 
@@ -202,7 +203,9 @@ Row {
     }
     EnPane {
         id: door
-        visible: Prefs.s.showPower
-        EnSign { id: power; objectName: "seña-encendido"; on: root.lit("power"); icon: "power_settings_new"; onActivated: root.asked("power", "power") }
+        visible: Prefs.s.showWalls || Prefs.s.showPower
+        // the right button puts any of them
+        EnSign { id: walls; objectName: "seña-fondos"; visible: Prefs.s.showWalls; on: root.lit("walls"); icon: "wallpaper"; onActivated: root.asked("walls", "walls"); onSecondary: Quickshell.execDetached(["ryogami", "wallpaper", "random"]) }
+        EnSign { id: power; visible: Prefs.s.showPower; objectName: "seña-encendido"; on: root.lit("power"); icon: "power_settings_new"; onActivated: root.asked("power", "power") }
     }
 }

@@ -51,4 +51,6 @@ singleton TsubaAgents 1.0 TsubaAgents.qml
 TsubaPage 1.0 TsubaPage.qml
 TsubaRow 1.0 TsubaRow.qml
 singleton Tune 1.0 Tune.qml
+singleton Walls 1.0 Walls.qml
+WallsPage 1.0 WallsPage.qml
 Waves 1.0 Waves.qml

@@ -198,6 +198,14 @@
           "default": true
         },
         {
+          "id": "showWalls",
+          "section": "modules",
+          "label": "Fondos de pantalla",
+          "control": "toggle",
+          "key": "showWalls",
+          "default": true
+        },
+        {
           "id": "showPower",
           "section": "modules",
           "label": "Botón de encendido",

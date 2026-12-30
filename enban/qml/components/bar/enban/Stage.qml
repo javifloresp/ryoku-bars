@@ -29,10 +29,10 @@ Item {
     // A page has its springs, in the order they come, and takes its keys. If it
     // wants, it also has lead(late), to come in its own way; loose, springs that
     // do not come and go with it; stirred, to ask for the clock; and done, to close.
-    readonly property var sheets: ({ music: music, day: day, system: system, claude: claude, tsuba: tsuba, net: net, notices: notices, power: power })
+    readonly property var sheets: ({ music: music, day: day, system: system, claude: claude, tsuba: tsuba, net: net, notices: notices, walls: walls, power: power })
     // as they are along the bar, which is how Tab goes; it passes over the ones that
     // have no sign there
-    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "power"]
+    readonly property var order: ["music", "day", "system", "claude", "tsuba", "net", "notices", "walls", "power"]
     readonly property Item page: sheets[at]
     readonly property var pages: order.map(key => sheets[key])
     readonly property alias moving: beat.running
@@ -241,6 +241,7 @@ Item {
         ClaudePage { id: claude; objectName: "claude"; live: root.open && root.at === "claude"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         TsubaPage { id: tsuba; objectName: "tsuba"; live: root.open && root.at === "tsuba"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         NetPage { id: net; objectName: "red"; live: root.open && root.at === "net"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
+        WallsPage { id: walls; objectName: "página-fondos"; room: root.roomWide; live: root.open && root.at === "walls"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
         PowerPage { id: power; objectName: "encendido"; live: root.open && root.at === "power"; enabled: live; x: (box.width - width) / 2; y: (box.height - height) / 2; width: implicitWidth; height: implicitHeight }
     }
 

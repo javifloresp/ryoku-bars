@@ -32,6 +32,7 @@ Singleton {
         property bool showWeather: root.said("showWeather", true)
         property bool showNetwork: root.said("showNetwork", true)
         property bool showBluetooth: root.said("showBluetooth", true)
+        property bool showWalls: root.said("showWalls", true)
         property bool showPower: root.said("showPower", true)
         // the folder of the Claude account to read; empty lets the plugin pick
         property string claudeFolder: root.said("claudeFolder", "")

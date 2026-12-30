@@ -31,7 +31,7 @@ FocusScope {
     property int at: 0
     onWantedChanged: at = 0
     readonly property var orders: [
-        { title: "Fondo", note: "Cambia el fondo de pantalla", sign: "wallpaper", go: () => Ryoku.ShellState.requestSurface("wallpaper-picker", "") },
+        { title: "Fondo", note: "Cambia el fondo de pantalla", sign: "wallpaper", go: () => EnCall.panelAsked("walls") },
         { title: "Fondo al azar", note: "Pone otro de tus fondos", sign: "casino", go: () => Quickshell.execDetached(["ryogami", "wallpaper", "random"]) },
         { title: "Captura", note: "Toma una foto de la pantalla", sign: "photo_camera", go: () => Ryoku.ShellState.requestSurface("screenshot", "") },
         { title: "No molestar", note: "Prende o apaga los avisos", sign: "notifications_off", go: () => Ryoku.Toggles.toggleDnd() },

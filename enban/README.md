@@ -46,7 +46,7 @@ ryoku-shell shells apply enban enban-default
 
 ## Commands
 
-`ryoku-shell ipc call enban panel music` opens or closes a section: `music`, `day`, `system`, `claude`, `tsuba`, `net`, `notices` or `power`.
+`ryoku-shell ipc call enban panel music` opens or closes a section: `music`, `day`, `system`, `claude`, `tsuba`, `net`, `notices`, `walls` or `power`.
 
 ## Settings
 
