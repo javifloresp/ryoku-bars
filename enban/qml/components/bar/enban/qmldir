@@ -1,7 +1,9 @@
 Bar 1.0 Bar.qml
 Cards 1.0 Cards.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
 DayPage 1.0 DayPage.qml
 Disc 1.0 Disc.qml
+singleton Disks 1.0 Disks.qml
 DockLane 1.0 DockLane.qml
 EnBeat 1.0 EnBeat.qml
 EnBolt 1.0 EnBolt.qml
@@ -11,14 +13,19 @@ EnGauge 1.0 EnGauge.qml
 EnHit 1.0 EnHit.qml
 singleton EnInk 1.0 EnInk.qml
 EnLine 1.0 EnLine.qml
+EnMark 1.0 EnMark.qml
+EnPane 1.0 EnPane.qml
 EnPress 1.0 EnPress.qml
 EnPull 1.0 EnPull.qml
+EnRing 1.0 EnRing.qml
 EnRound 1.0 EnRound.qml
+EnSign 1.0 EnSign.qml
 EnSpring 1.0 EnSpring.qml
 EnSwitch 1.0 EnSwitch.qml
 EnTag 1.0 EnTag.qml
 EnText 1.0 EnText.qml
 EnTuner 1.0 EnTuner.qml
+singleton Hungry 1.0 Hungry.qml
 LevelPill 1.0 LevelPill.qml
 singleton Levels 1.0 Levels.qml
 Main 1.0 Main.qml
@@ -31,7 +38,9 @@ NoticesPage 1.0 NoticesPage.qml
 Piece 1.0 Piece.qml
 singleton Prefs 1.0 Prefs.qml
 Seeker 1.0 Seeker.qml
+Signs 1.0 Signs.qml
 Spaces 1.0 Spaces.qml
 Stage 1.0 Stage.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml
 singleton Tune 1.0 Tune.qml
 Waves 1.0 Waves.qml

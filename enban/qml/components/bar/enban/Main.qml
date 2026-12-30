@@ -79,7 +79,7 @@ Item {
         exclusionMode: ExclusionMode.Normal
         exclusiveZone: bar.height
         WlrLayershell.namespace: "enban-bar"
-        Bar { id: bar; width: parent.width; screenName: root.screenName; section: stage.section; onAsked: key => stage.ask(key) }
+        Bar { id: bar; width: parent.width; screenName: root.screenName; section: stage.section; via: stage.via; hidden: Wm.outputHasFullscreen(root.screenName) === true; onAsked: (key, via) => stage.ask(key, via) }
     }
     // the place where one notice takes its press
     component Hole: Region {
@@ -116,9 +116,7 @@ Item {
             id: stage
             roomWide: root.modelData.width
             barTall: bar.height
-            dayFrom: bar.dayRect
-            noticesFrom: bar.noticesRect
-            netFrom: bar.netRect
+            signs: bar.places
             covered: root.covered
             onMovingChanged: if (!moving) outside.visible = open
         }

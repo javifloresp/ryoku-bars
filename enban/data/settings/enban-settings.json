@@ -12,12 +12,20 @@
           "title": "Barra y ventana"
         },
         {
+          "id": "modules",
+          "title": "Qué muestra la barra"
+        },
+        {
           "id": "disc",
           "title": "Disco del escritorio"
         },
         {
           "id": "sound",
           "title": "Sonido"
+        },
+        {
+          "id": "claude",
+          "title": "Claude"
         }
       ],
       "rows": [
@@ -140,6 +148,70 @@
           "control": "toggle",
           "key": "waves",
           "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador, gráfica y memoria",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Clima",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        },
+        {
+          "id": "showNetwork",
+          "section": "modules",
+          "label": "Red",
+          "control": "toggle",
+          "key": "showNetwork",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "showPower",
+          "section": "modules",
+          "label": "Botón de encendido",
+          "control": "toggle",
+          "key": "showPower",
+          "default": true
+        },
+        {
+          "id": "claudeFolder",
+          "section": "claude",
+          "label": "Carpeta de la cuenta (vacío: la más reciente)",
+          "control": "text",
+          "key": "claudeFolder",
+          "default": ""
         }
       ]
     }
