@@ -1,0 +1,55 @@
+AiPanel 1.0 AiPanel.qml
+Apps 1.0 Apps.qml
+Board 1.0 Board.qml
+BtPanel 1.0 BtPanel.qml
+CalendarPanel 1.0 CalendarPanel.qml
+Center 1.0 Center.qml
+singleton ClaudeUsage 1.0 ClaudeUsage.qml
+DashHome 1.0 DashHome.qml
+DashMusic 1.0 DashMusic.qml
+DashPerf 1.0 DashPerf.qml
+Dash 1.0 Dash.qml
+DashSky 1.0 DashSky.qml
+singleton Disks 1.0 Disks.qml
+Exit 1.0 Exit.qml
+Finder 1.0 Finder.qml
+Level 1.0 Level.qml
+NetPanel 1.0 NetPanel.qml
+Notice 1.0 Notice.qml
+singleton Notices 1.0 Notices.qml
+NotifPanel 1.0 NotifPanel.qml
+singleton Prefs 1.0 Prefs.qml
+Seek 1.0 Seek.qml
+Sheet 1.0 Sheet.qml
+SoundPanel 1.0 SoundPanel.qml
+Spaces 1.0 Spaces.qml
+Stage 1.0 Stage.qml
+TrayRow 1.0 TrayRow.qml
+singleton TsubaAgents 1.0 TsubaAgents.qml
+TsubaPanel 1.0 TsubaPanel.qml
+singleton WkCall 1.0 WkCall.qml
+WkCard 1.0 WkCard.qml
+WkCorner 1.0 WkCorner.qml
+WkDisc 1.0 WkDisc.qml
+singleton WkFind 1.0 WkFind.qml
+WkGauge 1.0 WkGauge.qml
+WkHead 1.0 WkHead.qml
+singleton WkInk 1.0 WkInk.qml
+WkKey 1.0 WkKey.qml
+WkLine 1.0 WkLine.qml
+WkMark 1.0 WkMark.qml
+WkMove 1.0 WkMove.qml
+WkPress 1.0 WkPress.qml
+WkPull 1.0 WkPull.qml
+WkRing 1.0 WkRing.qml
+WkRound 1.0 WkRound.qml
+WkRow 1.0 WkRow.qml
+WkSwitch 1.0 WkSwitch.qml
+WkTag 1.0 WkTag.qml
+WkText 1.0 WkText.qml
+WkTile 1.0 WkTile.qml
+WkMeter 1.0 WkMeter.qml
+WkGraph 1.0 WkGraph.qml
+singleton Hungry 1.0 Hungry.qml
+singleton Sky 1.0 Sky.qml
+singleton Send 1.0 Send.qml

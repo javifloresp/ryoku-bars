@@ -1,0 +1,62 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "waku"
+name = "Waku"
+version = "0.1.0"
+summary = "Un marco alrededor de la pantalla cuyo lado izquierdo es la barra."
+description = "Waku es un marco delgado con una columna a la izquierda: escritorios como puntos, las apps abiertas, la hora y el estado del equipo. Las ventanas salen de la columna como parte del mismo marco."
+license = "GPL-3.0-or-later"
+authors = ["Javier Flores"]
+tags = ["subshell", "bar", "vertical", "minimal"]
+origin = "ryoku-original"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = []
+
+[access]
+settings = "Cambia el volumen, la red Wi-Fi, el Bluetooth y el modo no molestar cuando los usas en la barra."
+commands = "Manda el sonido a los HomePod o a la TV con el programa envio si lo tienes, bloquea, suspende, cierra la sesión, reinicia o apaga si lo pides, conecta equipos Bluetooth, lee el consumo de Claude con el plugin claude-uso si lo tienes, y abre Tsuba en el agente que presiones."
+clipboard = "Copia un tema de colores para Slack cuando lo pides con >slack."
+notifications = "Muestra el historial de notificaciones y descarta las que indiques."
+
+[shell]
+entry = "qml/components/bar/waku/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+shared = ["qml/components/launcher/waku-launcher/settings.json"]
+modules = []
+barScreenshots = []
+
+[[provides.preset]]
+id = "waku-default"
+name = "Waku"
+file = "data/presets/waku-default.json"
+
+[[provides.launcher]]
+id = "waku-launcher"
+name = "Waku"
+description = "La búsqueda sube desde el borde de abajo del marco."
+entry = "qml/components/launcher/waku-launcher/Main.qml"
+
+[[provides.notification]]
+id = "waku-notification"
+name = "Waku"
+description = "Cada aviso es una ventana chica con una línea que se acaba con su tiempo."
+entry = "qml/components/notification/waku-notification/Main.qml"
+
+[[provides.osd]]
+id = "waku-osd"
+name = "Waku"
+description = "El volumen y el brillo en una línea."
+entry = "qml/components/osd/waku-osd/Main.qml"
+
+[[provides.colorscheme]]
+id = "waku-noche"
+name = "Waku Noche"
+file = "data/colorschemes/waku-noche.json"
+
+[[provides.settings]]
+id = "waku-settings"
+name = "Waku"
+file = "data/settings/waku-settings.json"

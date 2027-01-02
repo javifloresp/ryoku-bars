@@ -34,6 +34,7 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 | [**Shoji**](shoji/) 障子 | A lattice of wood and paper that lights up with the music | On Hyprland, Ryoku 2.1 |
 | [**Awa**](awa/) 泡 | Three loose pills; the middle one grows into a window | New, for Ryoku 2.1 |
 | [**Enban**](enban/) 円盤 | A record on the desktop that becomes a window and travels along the bar | New, for Ryoku 2.1 |
+| [**Waku**](waku/) 枠 | A thin frame around the screen; its left side is the bar | New, for Ryoku 2.1 |
 
 **Nami** keeps the top of the screen almost empty. Click an island and its panel grows out of it.
 
@@ -137,6 +138,22 @@ This is where I keep the bars I make for [Ryoku](https://github.com/Ryoku-dev/ry
 - **The rest.** The day with its weather, the machine, Claude, Tsuba, the network, the notices, the wallpapers and the way out.
 - **It also brings** a launcher, notices, a volume display, and waves at the sides of the dock.
 
+<img src="docs/media/waku-day.png" alt="Waku: a thin dark frame with the modules in a column on the left and the dashboard coming down from the top" width="100%" />
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/waku-music.png" alt="Waku's music window, with the words of the song" width="100%" /></td>
+    <td width="50%" valign="top"><img src="docs/media/waku-launcher.png" alt="Waku's launcher, rising from the bottom border" width="100%" /></td>
+  </tr>
+</table>
+
+**Waku** is Japanese for frame. Every window slides out of it as part of the same piece.
+
+- **Left.** Workspaces, the open apps, the machine, Claude, Tsuba, the time and the controls.
+- **Top.** Rest the pointer on the middle of the border: the day, the music with its words, the performance and the forecast.
+- **Right and bottom.** The control center comes out of the right side, and the launcher rises from below.
+- **It also brings** notices, a volume display and the «Waku Noche» palette.
+
 All the interfaces are in Spanish.
 
 ## // Install
@@ -150,7 +167,7 @@ ryostore test .
 ryoku-shell barstyle nami
 ```
 
-For another bar, use its name, such as `kizami`, `emaki`, `tsuki`, `shoji`, `awa` or `enban`, instead of `nami` in the last three lines.
+For another bar, use its name, such as `kizami`, `emaki`, `tsuki`, `shoji`, `awa`, `enban` or `waku`, instead of `nami` in the last three lines.
 
 To go back: `ryoku-shell barstyle <name>`. To update: `git pull` and `ryostore test .` again.
 
@@ -176,6 +193,8 @@ Awa only has `panel`: `home`, `music`, `tsuba`, `claude`, `system`, `notices`, `
 
 So does Enban: `music`, `day`, `system`, `claude`, `tsuba`, `net`, `notices`, `walls` and `power`.
 
+And Waku: `calendar`, `sound`, `net`, `bt`, `notifs`, `power`, `ai`, `tsuba`, `center`, `dash`, `music`, `perf` and `weather`. It also has `slack`, which copies a Slack theme.
+
 ## // Settings
 
 In Ryoku Settings → Desktop → Subshell settings → Nami: size and roundness of the islands, opacity, speed and bounce,
@@ -193,11 +212,13 @@ In Subshell settings → Awa: the colour, speed, the bounce, the size of the pil
 
 In Subshell settings → Enban: the colour, speed, the bounce, what the bar shows, the record and the waves.
 
+In Subshell settings → Waku: the colour, the width of the bar and the border, the corners, speed, the clock and what the bar shows.
+
 ## // What it touches
 
 - Nami captures the strip behind the bar with `grim` to choose the audio bars' color. The picture is never saved.
 - They read the disks with `lsblk`, and mount them with `udisksctl` when you ask. Nami also unmounts them.
-- They show and dismiss notifications, and change the volume. Nami and Awa also change the network and Bluetooth; Enban, Bluetooth, the equalizer and the wallpaper.
+- They show and dismiss notifications, and change the volume. Nami, Awa and Waku also change the network and Bluetooth; Enban, Bluetooth, the equalizer and the wallpaper.
 - Claude usage only shows up with the `claude-uso` plugin, which is not included.
 
 ## // Art and license

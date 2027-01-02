@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "waku",
+    "launcher": "waku-launcher",
+    "notification": "waku-notification",
+    "osd": "waku-osd"
+  },
+  "settings": {}
+}

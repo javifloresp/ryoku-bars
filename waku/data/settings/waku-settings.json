@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Waku",
+      "icon": "crop_square",
+      "sections": [
+        {
+          "id": "frame",
+          "title": "Marco"
+        },
+        {
+          "id": "modules",
+          "title": "Qué se muestra"
+        },
+        {
+          "id": "claude",
+          "title": "Claude"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ink",
+          "section": "frame",
+          "label": "Color",
+          "control": "segmented",
+          "key": "ink",
+          "default": "wall",
+          "options": [
+            {
+              "label": "Con el fondo",
+              "value": "wall"
+            },
+            {
+              "label": "Noche",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "id": "barWidth",
+          "section": "frame",
+          "label": "Ancho de la barra",
+          "control": "slider",
+          "key": "barWidth",
+          "min": 44,
+          "max": 64,
+          "step": 2,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "id": "border",
+          "section": "frame",
+          "label": "Grueso del borde",
+          "control": "slider",
+          "key": "border",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "id": "corner",
+          "section": "frame",
+          "label": "Esquinas de adentro",
+          "control": "slider",
+          "key": "corner",
+          "min": 0,
+          "max": 24,
+          "step": 2,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "id": "speed",
+          "section": "frame",
+          "label": "Velocidad",
+          "control": "segmented",
+          "key": "speed",
+          "default": "normal",
+          "options": [
+            {
+              "label": "Lenta",
+              "value": "slow"
+            },
+            {
+              "label": "Normal",
+              "value": "normal"
+            },
+            {
+              "label": "Rápida",
+              "value": "fast"
+            }
+          ]
+        },
+        {
+          "id": "hoverTop",
+          "section": "frame",
+          "label": "Abrir el tablero con el cursor arriba",
+          "control": "toggle",
+          "key": "hoverTop",
+          "default": true
+        },
+        {
+          "id": "clock24",
+          "section": "modules",
+          "label": "Hora de 24 horas",
+          "control": "toggle",
+          "key": "clock24",
+          "default": false
+        },
+        {
+          "id": "showApps",
+          "section": "modules",
+          "label": "Apps abiertas",
+          "control": "toggle",
+          "key": "showApps",
+          "default": true
+        },
+        {
+          "id": "showTitle",
+          "section": "modules",
+          "label": "Nombre de la ventana",
+          "control": "toggle",
+          "key": "showTitle",
+          "default": true
+        },
+        {
+          "id": "showMusic",
+          "section": "modules",
+          "label": "Música",
+          "control": "toggle",
+          "key": "showMusic",
+          "default": true
+        },
+        {
+          "id": "showTsuba",
+          "section": "modules",
+          "label": "Agentes de Tsuba",
+          "control": "toggle",
+          "key": "showTsuba",
+          "default": true
+        },
+        {
+          "id": "showSystem",
+          "section": "modules",
+          "label": "Procesador, gráfica y memoria",
+          "control": "toggle",
+          "key": "showSystem",
+          "default": true
+        },
+        {
+          "id": "showAi",
+          "section": "modules",
+          "label": "Consumo de Claude",
+          "control": "toggle",
+          "key": "showAi",
+          "default": true
+        },
+        {
+          "id": "showTray",
+          "section": "modules",
+          "label": "Bandeja",
+          "control": "toggle",
+          "key": "showTray",
+          "default": false
+        },
+        {
+          "id": "showNetwork",
+          "section": "modules",
+          "label": "Red",
+          "control": "toggle",
+          "key": "showNetwork",
+          "default": true
+        },
+        {
+          "id": "showBluetooth",
+          "section": "modules",
+          "label": "Bluetooth",
+          "control": "toggle",
+          "key": "showBluetooth",
+          "default": true
+        },
+        {
+          "id": "showBattery",
+          "section": "modules",
+          "label": "Batería, si el equipo tiene",
+          "control": "toggle",
+          "key": "showBattery",
+          "default": true
+        },
+        {
+          "id": "claudeFolder",
+          "section": "claude",
+          "label": "Carpeta de la cuenta (vacío: la más reciente)",
+          "control": "text",
+          "key": "claudeFolder",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}
